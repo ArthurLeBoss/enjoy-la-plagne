@@ -45,9 +45,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
   );
 });
 
-export function ButtonLink({ to, children, kind, size, inline, icon, badge, className, ...rest }: BtnOpts & { to: string; children: ReactNode; className?: string; 'aria-label'?: string }) {
+export function ButtonLink({ to, children, kind, size, inline, icon, badge, className, state, ...rest }: BtnOpts & { to: string; children: ReactNode; className?: string; state?: unknown; 'aria-label'?: string }) {
   return (
-    <Link to={to} className={btnClass({ kind, size, inline }, className)} {...rest}>
+    <Link to={to} state={state} className={btnClass({ kind, size, inline }, className)} {...rest}>
       <BtnInner icon={icon} badge={badge} size={size}>{children}</BtnInner>
     </Link>
   );

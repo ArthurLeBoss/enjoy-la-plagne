@@ -1,0 +1,30 @@
+# Configuration Supabase CLI (supabase start / db push / functions deploy).
+# Le projet hébergé se règle aussi dans le tableau de bord : voir docs/SETUP.md.
+project_id = "enjoy-la-plagne"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["https://localhost:5173"]
+enable_signup = true
+enable_anonymous_sign_ins = true
+jwt_expiry = 3600
+
+[auth.email]
+# Pas d'email réel : les identifiants techniques de récupération ne reçoivent jamais de courrier.
+enable_signup = false
+enable_confirmations = false
+
+[auth.captcha]
+enabled = true
+provider = "turnstile"
+secret = "env(TURNSTILE_SECRET_KEY)"
+
+[realtime]
+enabled = true
+
+[functions.recover]
+verify_jwt = false

@@ -42,7 +42,8 @@
     "config": {
       "title": "App pas encore branchée",
       "text": "Il manque la connexion à la base. Les écrans arrivent dès qu'elle est réglée."
-    }
+    },
+    "demo": "Démo"
   },
   "create": {
     "menu": {
@@ -119,7 +120,8 @@
     },
     "greeting": "Salut {pseudo}",
     "unread_one": "{count} nouveau message",
-    "unread_other": "{count} nouveaux messages"
+    "unread_other": "{count} nouveaux messages",
+    "entriesLabel": "Entrées principales"
   },
   "footer": {
     "privacy": "Confidentialité",
@@ -320,7 +322,9 @@
       "label": "Pseudo",
       "help": "Visible par tout le monde. 3 à 20 caractères.",
       "taken": "{pseudo} est déjà pris. Essaie {suggestion1} ou {suggestion2}.",
-      "invalid": "3 à 20 caractères : lettres, chiffres, point, tiret bas."
+      "invalid": "3 à 20 caractères : lettres, chiffres, point, tiret bas.",
+      "takenShort": "{pseudo} est déjà pris.",
+      "suggestions": "Pseudos libres"
     },
     "zone": {
       "label": "Ta zone"
@@ -471,29 +475,46 @@
     "subscriptions": {
       "_": "Abonnements",
       "zones": "Zones suivies",
-      "questions": "Questions suivies"
+      "questions": "Questions suivies",
+      "none": "Aucune"
     },
     "myActivities": {
       "_": "Mes activités",
-      "limit": "{count} sur {max} en cours"
+      "limit": "{count} sur {max} en cours",
+      "empty": "Aucune sortie prévue pour l'instant.",
+      "organizer": "tu organises"
     },
     "language": {
       "_": "Langue",
-      "soon": "English, bientôt"
+      "soon": "English, bientôt",
+      "fr": "Français",
+      "en": "English"
     },
     "recovery": {
       "_": "Code de récupération",
-      "help": "Il ne s'affiche plus. Si tu l'as perdu, garde ce téléphone."
+      "help": "Il ne s'affiche plus. Si tu l'as perdu, garde ce téléphone.",
+      "newTitle": "Nouveau code ?",
+      "newText": "L'ancien code ne marchera plus. Le nouveau s'affiche une seule fois.",
+      "new": "Générer un nouveau code"
     },
     "delete": {
       "_": "Supprimer mon compte",
-      "help": "Tes messages restent, signés « compte supprimé »."
+      "help": "Tout est effacé : pseudo, messages, réponses, sorties.",
+      "confirmTitle": "Supprimer ton compte ?",
+      "confirmText": "Ton pseudo, tes messages, tes réponses et les sorties que tu organises sont effacés pour de bon. On ne pourra rien récupérer.",
+      "confirm": "Supprimer pour de bon"
     },
     "guest": {
       "title": "Tu n'as pas de compte",
       "text": "Tout se lit sans compte. Il en faut un pour rejoindre, créer ou poser une question.",
       "create": "Créer mon compte",
       "restore": "Retrouver mon compte"
+    },
+    "banned": "Ton compte est suspendu par la modération. Tu peux tout lire, plus rien publier.",
+    "account": "Compte",
+    "notifications": {
+      "_": "Notifications",
+      "help": "Chat, réponses à tes questions, changements de sortie."
     }
   },
   "expired": {
@@ -562,7 +583,7 @@
       "neverText": "Ni email, ni numéro, ni âge, ni employeur.",
       "who": "Qui voit quoi",
       "delete": "Supprimer ton compte",
-      "deleteText": "Depuis ton profil, en un geste. Ton pseudo disparaît.",
+      "deleteText": "Depuis ton profil, en un geste. Tout ce qui est lié à ton compte est effacé.",
       "rows": {
         "pseudo": "Ton pseudo",
         "pseudoWho": "Tout le monde",

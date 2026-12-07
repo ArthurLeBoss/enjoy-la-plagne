@@ -1,0 +1,163 @@
+import type { Category, Level, QCategory, ReportReason, ZoneId } from '../domain/catalog';
+
+export type Lang = 'fr' | 'en';
+export type Status = 'seasonal' | 'visitor';
+export type Role = 'member' | 'moderator' | 'admin';
+
+export type Profile = {
+  id: string;
+  pseudo: string;
+  zone_id: ZoneId;
+  status: Status;
+  stay_from: string | null; // AAAA-MM-JJ
+  stay_to: string | null;
+  level: Level | null;
+  lang: Lang;
+  role: Role;
+  banned_at: string | null;
+  created_at: string;
+};
+
+export type NewProfile = {
+  pseudo: string;
+  zone_id: ZoneId;
+  status: Status;
+  stay_from: string | null;
+  stay_to: string | null;
+  lang: Lang;
+};
+
+export type Author = { id: string; pseudo: string; status: Status };
+
+export type Activity = {
+  id: string;
+  creator_id: string;
+  creator: Author | null;
+  title: string;
+  category: Category;
+  zone_id: ZoneId;
+  place: string;
+  starts_at: string;
+  ends_at: string;
+  capacity: number | null;
+  level: Level;
+  description: string | null;
+  visitors_allowed: boolean;
+  lang: Lang;
+  status: 'active' | 'cancelled';
+  cancel_reason: string | null;
+  going_count: number;
+  waitlist_count: number;
+  hidden: boolean;
+  created_at: string;
+};
+
+export type NewActivity = {
+  title: string;
+  category: Category;
+  zone_id: ZoneId;
+  place: string;
+  starts_at: string; // ISO
+  ends_at: string | null;
+  capacity: number | null;
+  level: Level;
+  description: string | null;
+  external_url: string | null;
+  visitors_allowed: boolean;
+  lang: Lang;
+};
+
+export type MemberState = 'going' | 'waitlist' | 'left' | 'removed';
+export type Membership = { state: MemberState; rank: number | null };
+export type Participant = { user_id: string; pseudo: string; state: MemberState; joined_at: string };
+
+export type ActivityFilter = {
+  zone?: ZoneId | null;
+  category?: Category | null;
+  level?: Level | null;
+  /** 'today' | 'tomorrow' | 'week' | AAAA-MM-JJ */
+  date?: string | null;
+};
+
+export type ChatMessage = {
+  id: string;
+  activity_id: string;
+  author_id: string | null;
+  author: string | null;
+  kind: 'user' | 'system';
+  body: string | null;
+  system_key: 'opened' | 'joined' | 'cancelled' | null;
+  system_pseudo: string | null;
+  lang: Lang;
+  hidden: boolean;
+  created_at: string;
+};
+
+export type Question = {
+  id: string;
+  author_id: string;
+  author: Author | null;
+  title: string;
+  detail: string | null;
+  category: QCategory;
+  zone_id: ZoneId | null;
+  lang: Lang;
+  status: 'open' | 'resolved';
+  chosen_answer_id: string | null;
+  answer_count: number;
+  hidden: boolean;
+  created_at: string;
+};
+
+export type QuestionTab = 'recent' | 'unanswered' | 'resolved';
+export type QuestionFilter = { tab: QuestionTab; category?: QCategory | null; lang?: Lang | null; zone?: ZoneId | null };
+
+export type Comment = { id: string; answer_id: string; author: Author | null; body: string | null; hidden: boolean; created_at: string };
+
+export type Answer = {
+  id: string;
+  question_id: string;
+  author_id: string;
+  author: Author | null;
+  body: string | null;
+  lang: Lang;
+  useful_count: number;
+  hidden: boolean;
+  hidden_reason: 'moderation' | 'reports' | null;
+  created_at: string;
+  comments: Comment[];
+};
+
+export type SimilarQuestion = { id: string; title: string; status: 'open' | 'resolved'; answer_count: number };
+
+export type FaqItem = {
+  id: string;
+  category: QCategory;
+  question: string;
+  answer: string;
+  lang: Lang;
+  pinned: boolean;
+  sort: number;
+  updated_at: string;
+};
+
+export type Subscription = { kind: 'zone' | 'category' | 'question'; target: string };
+
+export type ReportTarget = 'activity' | 'message' | 'question' | 'answer' | 'comment';
+export type QueueItem = {
+  target_type: ReportTarget;
+  target_id: string;
+  reports: number;
+  reasons: ReportReason[];
+  excerpt: string | null;
+  author_id: string | null;
+  author: string | null;
+  context: string | null;
+  hidden: boolean;
+  first_at: string;
+};
+export type BannedUser = { id: string; pseudo: string; banned_at: string; ban_reason: string | null };
+
+export type RecoverResult = { result: 'ok' } | { result: 'invalid' } | { result: 'locked'; retryAfterSeconds: number };
+
+export type Settings = Record<string, number>;

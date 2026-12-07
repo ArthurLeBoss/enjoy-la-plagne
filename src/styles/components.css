@@ -321,3 +321,6 @@ select.field__control { appearance: none; background-image: none; }
   .mobile-only { display: none !important; }
 }
 @media (max-width: 1023.98px) { .desk-only { display: none !important; } }
+
+/* ---------- Mode démo ---------- */
+.demo-flag { position: fixed; top: env(safe-area-inset-top); left: 50%; transform: translateX(-50%); z-index: 40; background: var(--color-sun); color: var(--color-on-sun); font-size: 16px; font-weight: var(--fw-black); padding: 2px 12px; border-radius: 0 0 var(--radius-s) var(--radius-s); pointer-events: none; }
