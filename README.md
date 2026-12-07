@@ -1,25 +1,39 @@
-# CODING AGENTS: READ THIS FIRST
+# Enjoy · La Plagne
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Web app mobile (PWA) des saisonniers de La Plagne : sorties avec chat, questions-réponses, FAQ.
+Nom provisoire « Enjoy ». Lire d'abord `CLAUDE.md`, `docs/plan-build.md` et `docs/brief-design.md`.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Démarrer
 
-## What you should do — IMPORTANT
+```bash
+npm install
+cp .env.example .env.local   # remplir les clés publiques
+npm run dev                  # http://localhost:5173
+```
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+Sans `VITE_FLAG_V1=true`, le site sert la **V0 aiguilleur** (schéma des zones et liens de groupes).
 
-**Read `project/Enjoy Ecrans.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Vérifier
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+```bash
+npm run test:all   # lint, types, textes, tests unitaires, tests de règles en base
+npm run test:e2e   # parcours dans un vrai navigateur (Playwright)
+```
 
-## About the design files
+Les tests de base démarrent un Postgres 16 jetable (`/usr/lib/postgresql/16/bin`, ou `PG_BIN`).
+Pour viser une base existante : `TEST_DATABASE_URL=postgres://... npm run test:db`.
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+## Changer les liens de la V0
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+Éditer `public/config/links.json` (liens `https` seulement). Le fichier est relu à chaque visite :
+pas de code à toucher. Sur Vercel, un simple redéploiement du fichier suffit.
 
-## Bundle contents
+## Dossiers
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `# Web app La Plagne : directions visuelles` project files (HTML prototypes, assets, components)
+| Dossier | Contenu |
+|---|---|
+| `design/` | Export Claude Design : maquettes, tokens, textes de référence |
+| `docs/` | Brief, plan de build, décisions (`DECISIONS.md`) |
+| `src/` | Application (React, TypeScript) |
+| `supabase/` | Migrations SQL (schéma, RLS, déclencheurs) et fonctions serveur |
+| `tests/` | Tests unitaires, tests de règles en base, parcours e2e |
