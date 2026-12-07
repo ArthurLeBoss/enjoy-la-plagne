@@ -12,7 +12,7 @@
     "test": "vitest run --project unit",
     "test:db": "vitest run --project db",
     "test:e2e": "playwright test --trace off",
-    "test:all": "npm run lint && npm run typecheck && npm run check:i18n && npm run test && npm run test:db",
+    "test:all": "./scripts/commit-check.sh",
     "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
