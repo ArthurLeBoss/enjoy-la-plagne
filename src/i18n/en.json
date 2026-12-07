@@ -837,5 +837,19 @@
     "text_one": "{count} person at your level is free {day}",
     "text_other": "{count} people at your level are free {day}",
     "cta": "Suggest a plan"
+  },
+  "passkey": {
+    "title": "Face ID or fingerprint",
+    "intro": "To log back in without typing your code. Your recovery code still works as a backup.",
+    "unsupported": "This phone or browser doesn't support passkeys. Your recovery code is enough.",
+    "error": "Registration didn't go through. Try again, or keep your code.",
+    "device": "This device",
+    "added_on": "Added on {date}",
+    "remove": "Remove this passkey",
+    "add": "Add Face ID or fingerprint",
+    "added": "Saved. You'll be able to log back in with one tap.",
+    "login": "Log back in with Face ID or fingerprint",
+    "loginFailed": "No passkey recognised here. Use your nickname and code.",
+    "orCode": "or with your nickname and code"
   }
 }

@@ -173,3 +173,5 @@ export type CategoryRow = { id: string; name_fr: string; name_en: string; icon: 
 export type MyAvailability = { days: string[]; visible: boolean };
 export type FreePerson = { user_id: string; pseudo: string; zone_id: string; level: string | null };
 export type Suggestion = { day: string; n: number };
+
+export type Passkey = { id: string; label: string | null; created_at: string; last_used_at: string | null };

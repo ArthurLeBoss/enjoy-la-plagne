@@ -1,7 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
   Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
-  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion
+  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion, Passkey
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -110,6 +110,11 @@ export interface Api {
   setAvailabilityVisible(on: boolean): Promise<void>;
   freeOn(day: string, zone: string | null, level: string | null): Promise<FreePerson[]>;
   suggestions(): Promise<Suggestion[]>;
+  // Passkeys (V2)
+  passkeys(): Promise<Passkey[]>;
+  registerPasskey(label: string | null): Promise<void>;
+  loginWithPasskey(): Promise<RecoverResult>;
+  deletePasskey(id: string): Promise<void>;
   // Catégories (V1.5, gérées par un admin)
   categories(): Promise<CategoryRow[]>;
   saveCategory(c: Omit<CategoryRow, 'builtin'>, isNew: boolean): Promise<void>;

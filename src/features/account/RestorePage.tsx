@@ -6,6 +6,8 @@ import { Banner, Button } from '../../ui/primitives';
 import { TextField } from '../../ui/forms';
 import { useSession } from '../../session/SessionProvider';
 import { formatCode, normalizeCode } from './validation';
+import { isEnabled } from '../../flags';
+import { passkeySupported } from './PasskeysSection';
 
 /** E09 · Retrouver mon compte : pseudo + code de 8 caractères. 5 essais, puis attente. */
 export function RestorePage() {
@@ -50,6 +52,16 @@ export function RestorePage() {
     <Screen cta>
       <Header back={<BackButton />} title={t('restore.title')} sub={t('restore.intro')} size="m" />
       <form className="screen__body" onSubmit={submit} noValidate>
+        {isEnabled('v2Passkeys') && (passkeySupported() || api.kind === 'fake') ? (
+          <>
+            <Button kind="brand" icon="key" onClick={async () => {
+              const r = await api.loginWithPasskey().catch(() => ({ result: 'invalid' as const }));
+              if (r.result === 'ok') { await refresh(); navigate(next, { replace: true, state: { toast: 'restore.success' } }); }
+              else setError(t('passkey.loginFailed'));
+            }}>{t('passkey.login')}</Button>
+            <p className="small muted" style={{ textAlign: 'center' }}>{t('passkey.orCode')}</p>
+          </>
+        ) : null}
         {lockedMin ? <Banner kind="danger" icon="lock">{t('restore.tooMany', { count: lockedMin })}</Banner> : null}
         {network ? <Banner kind="danger">{t('account.error.network')}</Banner> : null}
         <TextField label={t('restore.pseudo')} value={pseudo} onChange={(e) => setPseudo(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={20} />

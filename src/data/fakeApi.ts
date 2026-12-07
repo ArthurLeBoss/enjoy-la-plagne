@@ -50,6 +50,9 @@ export type FakeState = {
   notifs: Array<AppNotification & { user: string }>;
   categories: CategoryRow[];
   avail: Array<{ user: string; day: string }>;
+  passkeys: Array<{ id: string; user: string; label: string | null; created_at: string; last_used_at: string | null }>;
+  /** Démo et tests : identifiant de compte que l'authentificateur simulé renvoie. */
+  deviceKey: string | null;
   availVisible: Set<string>;
   settings: Record<string, number>;
   failNext: string | null;
@@ -58,7 +61,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), avail: [], availVisible: new Set(), settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), avail: [], availVisible: new Set(), passkeys: [], deviceKey: null, settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -509,6 +512,24 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       }
       return out;
     },
+    async passkeys() {
+      return s.passkeys.filter((k) => k.user === sess.me).map(({ user: _u, ...k }) => ({ ...k }));
+    },
+    async registerPasskey(label) {
+      if (!sess.me) throw new ApiError('auth_required');
+      s.passkeys.push({ id: id('k'), user: sess.me, label, created_at: nowIso(), last_used_at: null });
+      s.deviceKey = sess.me;
+    },
+    async loginWithPasskey() {
+      const k = s.passkeys.find((x) => x.user === s.deviceKey);
+      const p = k && s.profiles.find((x) => x.id === k.user);
+      if (!k || !p || p.banned_at) return { result: 'invalid' };
+      k.last_used_at = nowIso();
+      sess.me = p.id;
+      listeners.forEach((cb) => cb(sess.me));
+      return { result: 'ok' };
+    },
+    async deletePasskey(kid) { s.passkeys = s.passkeys.filter((k) => !(k.id === kid && k.user === sess.me)); },
     async categories() {
       return s.categories.filter((c) => c.active || isMod()).sort((a, b) => a.sort - b.sort).map((c) => ({ ...c }));
     },

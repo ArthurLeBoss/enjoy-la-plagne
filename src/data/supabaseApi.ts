@@ -294,6 +294,33 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     freeOn: (day, zone, level) => rpc('free_on', { p_day: day, p_zone: zone, p_level: level }),
     suggestions: () => rpc('availability_suggestions'),
 
+    // ---- Passkeys (V2) : cérémonie WebAuthn via la fonction « passkey »
+    async passkeys() {
+      return check(await sb.from('passkeys').select('id,label,created_at,last_used_at').order('created_at')) as never;
+    },
+    async registerPasskey(label) {
+      const { startRegistration } = await import('@simplewebauthn/browser');
+      const o = await sb.functions.invoke('passkey', { body: { action: 'register-options' } });
+      if (o.error) throw toApiError(o.error);
+      const { challengeId, options } = o.data as { challengeId: string; options: never };
+      const response = await startRegistration({ optionsJSON: options });
+      const v = await sb.functions.invoke('passkey', { body: { action: 'register-verify', challengeId, response, label } });
+      if (v.error) throw toApiError(v.error);
+    },
+    async loginWithPasskey() {
+      const { startAuthentication } = await import('@simplewebauthn/browser');
+      const o = await sb.functions.invoke('passkey', { body: { action: 'login-options' } });
+      if (o.error) throw toApiError(o.error);
+      const { challengeId, options } = o.data as { challengeId: string; options: never };
+      const response = await startAuthentication({ optionsJSON: options });
+      const v = await sb.functions.invoke('passkey', { body: { action: 'login-verify', challengeId, response } });
+      if (v.error || !(v.data as { token_hash?: string }).token_hash) return { result: 'invalid' };
+      const r = await sb.auth.verifyOtp({ token_hash: (v.data as { token_hash: string }).token_hash, type: 'magiclink' });
+      if (r.error) throw toApiError(r.error);
+      return { result: 'ok' };
+    },
+    deletePasskey: (id) => rpc('delete_my_passkey', { p_id: id }),
+
     // ---- Catégories
     async categories() {
       return check(await sb.from('categories').select('id,name_fr,name_en,icon,sort,active,builtin').order('sort')) as never;

@@ -837,5 +837,19 @@
     "text_one": "{count} personne de ton niveau est libre {day}",
     "text_other": "{count} personnes de ton niveau sont libres {day}",
     "cta": "Proposer une sortie"
+  },
+  "passkey": {
+    "title": "Face ID ou empreinte",
+    "intro": "Pour te reconnecter sans taper ton code. Ton code de récupération reste valable en secours.",
+    "unsupported": "Ce téléphone ou ce navigateur ne gère pas les passkeys. Ton code de récupération suffit.",
+    "error": "L'enregistrement n'a pas abouti. Réessaie, ou garde ton code.",
+    "device": "Cet appareil",
+    "added_on": "Ajoutée le {date}",
+    "remove": "Retirer cette passkey",
+    "add": "Ajouter Face ID ou empreinte",
+    "added": "C'est enregistré. Tu pourras te reconnecter d'un geste.",
+    "login": "Me reconnecter avec Face ID ou empreinte",
+    "loginFailed": "Pas de passkey reconnue ici. Utilise ton pseudo et ton code.",
+    "orCode": "ou avec ton pseudo et ton code"
   }
 }

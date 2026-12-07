@@ -7,6 +7,7 @@ import { Segmented } from '../../ui/forms';
 import { useSession } from '../../session/SessionProvider';
 import { isEnabled } from '../../flags';
 import { setLanguage } from '../../i18n';
+import { PasskeysSection } from './PasskeysSection';
 import { formatShortDate, formatTime, relativeDay, formatDay } from '../../lib/dates';
 import type { Activity, Membership, Subscription } from '../../data/types';
 
@@ -147,6 +148,8 @@ export function ProfilePage() {
           />
           {english ? null : <p className="muted small">{t('profile.language.soon')}</p>}
         </section>
+
+        {isEnabled('v2Passkeys') ? <PasskeysSection /> : null}
 
         <section className="stack stack--s">
           <SectionTitle>{t('profile.account')}</SectionTitle>

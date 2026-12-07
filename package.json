@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.0",
+    "@simplewebauthn/browser": "^13.1.0",
     "@supabase/supabase-js": "^2.46.2",
     "i18next": "^23.16.8",
     "qrcode": "^1.5.4",
