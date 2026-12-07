@@ -267,7 +267,8 @@
   "chat": {
     "system": {
       "opened": "Salon ouvert ! Les inscrits le rejoignent en cliquant sur « Je viens ».",
-      "joined": "{pseudo} vient."
+      "joined": "{pseudo} vient.",
+      "cancelled": "Sortie annulée. Le salon est fermé."
     },
     "empty": "Dis bonjour, propose un point de rendez-vous.",
     "input": {
@@ -284,7 +285,10 @@
     "report": "Signaler ce message",
     "longPressHint": "Appui long sur un message pour le signaler.",
     "privacy_one": "Visible seulement par l'inscrit.",
-    "privacy_other": "Visible seulement par les {count} inscrits."
+    "privacy_other": "Visible seulement par les {count} inscrits.",
+    "members_one": "{count} inscrit",
+    "members_other": "{count} inscrits",
+    "participants": "Participants"
   },
   "form": {
     "create": {

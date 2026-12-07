@@ -53,11 +53,20 @@ export function emptyState(now: () => Date = () => new Date()): FakeState {
   };
 }
 
-export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeState } {
+export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: boolean } = {}): Api & { state: FakeState } {
+  // Session : partagée avec l'état (tests simples) ou propre à cette instance (deux « navigateurs »).
+  let ownMe = s.me;
+  const sess = {
+    get me(): string | null { return opts.ownSession ? ownMe : s.me; },
+    set me(v: string | null) { if (opts.ownSession) ownMe = v; else s.me = v; }
+  };
+  // Les abonnés au chat sont partagés entre instances qui partagent l'état.
+  const shared = s as FakeState & { __chat?: Map<string, Set<() => void>> };
+  shared.__chat ??= new Map();
   const listeners = new Set<(u: string | null) => void>();
-  const chatListeners = new Map<string, Set<() => void>>();
+  const chatListeners = shared.__chat;
   const nowIso = () => s.now().toISOString();
-  const me = () => s.profiles.find((p) => p.id === s.me) ?? null;
+  const me = () => s.profiles.find((p) => p.id === sess.me) ?? null;
   const author = (uid: string | null) => {
     const p = s.profiles.find((x) => x.id === uid);
     return p ? { id: p.id, pseudo: p.pseudo, status: p.status } : null;
@@ -109,15 +118,15 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
   const api: Api & { state: FakeState } = {
     kind: 'fake',
     state: s,
-    async currentUserId() { await tick(); return s.me; },
+    async currentUserId() { await tick(); return sess.me; },
     onAuthChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     async signUpAnonymously() {
       await tick(); maybeFail();
-      s.me = id('u');
-      listeners.forEach((cb) => cb(s.me));
-      return s.me;
+      sess.me = id('u');
+      listeners.forEach((cb) => cb(sess.me));
+      return sess.me;
     },
-    async signOut() { s.me = null; listeners.forEach((cb) => cb(null)); },
+    async signOut() { sess.me = null; listeners.forEach((cb) => cb(null)); },
     async settings() { return { ...s.settings }; },
     async myProfile() { await tick(); const p = me(); return p ? { ...p } : null; },
     async pseudoAvailable(p) { await tick(); return !s.profiles.some((x) => x.pseudo.toLowerCase() === p.toLowerCase()); },
@@ -128,14 +137,14 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
     },
     async createProfile(p) {
       await tick(); maybeFail();
-      if (!s.me) throw new ApiError('auth_required');
+      if (!sess.me) throw new ApiError('auth_required');
       if (s.profiles.some((x) => x.pseudo.toLowerCase() === p.pseudo.toLowerCase())) throw new ApiError('pseudo_taken');
       if (p.status === 'visitor' && p.stay_from && p.stay_to) {
         if (p.stay_to < localDay(s.now())) throw new ApiError('stay_in_past');
         const days = (Date.parse(p.stay_to) - Date.parse(p.stay_from)) / 86400_000 + 1;
         if (days > (s.settings.visitor_max_days ?? 21)) throw new ApiError('stay_too_long');
       }
-      s.profiles.push({ id: s.me, ...p, level: null, role: 'member', banned_at: null, created_at: nowIso() });
+      s.profiles.push({ id: sess.me, ...p, level: null, role: 'member', banned_at: null, created_at: nowIso() });
     },
     async updateProfile(patch) { const p = canWrite(); Object.assign(p, patch); },
     async regenerateRecoveryCode() {
@@ -152,7 +161,7 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       const t = s.now().getTime();
       if (rc.lockedUntil > t) return { result: 'locked', retryAfterSeconds: Math.ceil((rc.lockedUntil - t) / 1000) };
       if (code.replace(/[\s-]/g, '').toUpperCase() === rc.code) {
-        rc.fails = 0; s.me = p.id; listeners.forEach((cb) => cb(s.me));
+        rc.fails = 0; sess.me = p.id; listeners.forEach((cb) => cb(sess.me));
         return { result: 'ok' };
       }
       rc.fails += 1;
@@ -163,7 +172,7 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       return { result: 'invalid' };
     },
     async deleteAccount() {
-      const uid = s.me; if (!uid) throw new ApiError('auth_required');
+      const uid = sess.me; if (!uid) throw new ApiError('auth_required');
       const mine = s.activities.filter((a) => a.creator_id === uid).map((a) => a.id);
       s.activities = s.activities.filter((a) => a.creator_id !== uid);
       const touched = new Set(s.members.filter((m) => m.user_id === uid).map((m) => m.activity_id));
@@ -195,18 +204,18 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       return a ? { ...a, creator: author(a.creator_id) } : null;
     },
     async myMembership(aid) {
-      const m = s.members.find((x) => x.activity_id === aid && x.user_id === s.me);
+      const m = s.members.find((x) => x.activity_id === aid && x.user_id === sess.me);
       if (!m) return null;
       const rank = m.state === 'waitlist'
-        ? s.members.filter((x) => x.activity_id === aid && x.state === 'waitlist').sort((x, y) => x.joined_at.localeCompare(y.joined_at)).findIndex((x) => x.user_id === s.me) + 1
+        ? s.members.filter((x) => x.activity_id === aid && x.state === 'waitlist').sort((x, y) => x.joined_at.localeCompare(y.joined_at)).findIndex((x) => x.user_id === sess.me) + 1
         : null;
       return { state: m.state, rank };
     },
     async participants(aid) {
-      if (!going(aid, s.me) && !isMod()) return [];
+      if (!going(aid, sess.me) && !isMod()) return [];
       return s.members.filter((m) => m.activity_id === aid && m.state === 'going').map((m) => ({ user_id: m.user_id, pseudo: author(m.user_id)?.pseudo ?? '', state: m.state, joined_at: m.joined_at }));
     },
-    async activityLink(aid) { return going(aid, s.me) || isMod() ? s.links.get(aid) ?? null : null; },
+    async activityLink(aid) { return going(aid, sess.me) || isMod() ? s.links.get(aid) ?? null : null; },
     async activityHasLink(aid) { return s.links.has(aid); },
     async createActivity(n: NewActivity) {
       await tick(); maybeFail();
@@ -230,9 +239,9 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
     async cancelActivity(aid, reason) {
       canWrite();
       const a = s.activities.find((x) => x.id === aid);
-      if (!a || a.creator_id !== s.me) throw new ApiError('not_allowed');
+      if (!a || a.creator_id !== sess.me) throw new ApiError('not_allowed');
       a.status = 'cancelled'; a.cancel_reason = reason;
-      system(aid, 'cancelled', s.me);
+      system(aid, 'cancelled', sess.me);
     },
     async joinActivity(aid) {
       await tick(); maybeFail();
@@ -254,14 +263,14 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
     },
     async leaveActivity(aid) {
       const a = s.activities.find((x) => x.id === aid);
-      if (a?.creator_id === s.me) throw new ApiError('organizer_cannot_leave');
-      const m = s.members.find((x) => x.activity_id === aid && x.user_id === s.me);
+      if (a?.creator_id === sess.me) throw new ApiError('organizer_cannot_leave');
+      const m = s.members.find((x) => x.activity_id === aid && x.user_id === sess.me);
       if (m) m.state = 'left';
       promote(aid);
     },
     async removeMember(aid, uid) {
       const a = s.activities.find((x) => x.id === aid);
-      if (!a || !(a.creator_id === s.me || isMod())) throw new ApiError('not_allowed');
+      if (!a || !(a.creator_id === sess.me || isMod())) throw new ApiError('not_allowed');
       const m = s.members.find((x) => x.activity_id === aid && x.user_id === uid);
       if (m) m.state = 'removed';
       promote(aid);
@@ -272,7 +281,7 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       return out;
     },
     async myActivities() {
-      const mine = s.members.filter((m) => m.user_id === s.me && (m.state === 'going' || m.state === 'waitlist'));
+      const mine = s.members.filter((m) => m.user_id === sess.me && (m.state === 'going' || m.state === 'waitlist'));
       const since = s.now().getTime() - 7 * 86400_000;
       return mine
         .map((m) => ({ m, a: s.activities.find((x) => x.id === m.activity_id) }))
@@ -284,7 +293,7 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
     async chatMessages(aid) {
       await tick();
       const a = s.activities.find((x) => x.id === aid);
-      if (!a || !(going(aid, s.me) || isMod())) return [];
+      if (!a || !(going(aid, sess.me) || isMod())) return [];
       if (s.now().getTime() > new Date(a.ends_at).getTime() + (s.settings.chat_read_days ?? 7) * 86400_000) return [];
       return s.messages.filter((m) => m.activity_id === aid).map((m) => ({ ...m, author: m.author_id ? author(m.author_id)?.pseudo ?? null : null, body: m.hidden ? null : m.body }));
     },
@@ -304,12 +313,12 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       set.add(cb); chatListeners.set(aid, set);
       return () => set.delete(cb);
     },
-    async markRead(aid) { if (s.me) s.reads.set(`${aid}:${s.me}`, nowIso()); },
+    async markRead(aid) { if (sess.me) s.reads.set(`${aid}:${sess.me}`, nowIso()); },
     async myUnread() {
       const out: Record<string, number> = {};
-      for (const m of s.members.filter((x) => x.user_id === s.me && x.state === 'going')) {
-        const since = s.reads.get(`${m.activity_id}:${s.me}`) ?? m.joined_at;
-        const n = s.messages.filter((x) => x.activity_id === m.activity_id && x.kind === 'user' && x.author_id !== s.me && x.created_at > since).length;
+      for (const m of s.members.filter((x) => x.user_id === sess.me && x.state === 'going')) {
+        const since = s.reads.get(`${m.activity_id}:${sess.me}`) ?? m.joined_at;
+        const n = s.messages.filter((x) => x.activity_id === m.activity_id && x.kind === 'user' && x.author_id !== sess.me && x.created_at > since).length;
         if (n) out[m.activity_id] = n;
       }
       return out;
@@ -346,7 +355,7 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
         comments: a.comments.map((c) => ({ ...c, body: c.hidden ? null : c.body }))
       }));
     },
-    async myVotes(qid) { return s.answers.filter((a) => a.question_id === qid && s.votes.has(`${a.id}:${s.me}`)).map((a) => a.id); },
+    async myVotes(qid) { return s.answers.filter((a) => a.question_id === qid && s.votes.has(`${a.id}:${sess.me}`)).map((a) => a.id); },
     async askQuestion(q) {
       await tick(); maybeFail();
       const p = canPublish();
@@ -381,14 +390,14 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
     async resolveQuestion(qid, aid) {
       canWrite();
       const q = s.questions.find((x) => x.id === qid);
-      if (!q || q.author_id !== s.me) throw new ApiError('not_allowed');
+      if (!q || q.author_id !== sess.me) throw new ApiError('not_allowed');
       q.status = aid ? 'resolved' : 'open'; q.chosen_answer_id = aid;
     },
-    async subscriptions() { return s.subs.filter((x) => x.user === s.me).map(({ kind, target }) => ({ kind, target })); },
+    async subscriptions() { return s.subs.filter((x) => x.user === sess.me).map(({ kind, target }) => ({ kind, target })); },
     async follow(kind, target, on) {
       canWrite();
-      s.subs = s.subs.filter((x) => !(x.user === s.me && x.kind === kind && x.target === target));
-      if (on && s.me) s.subs.push({ user: s.me, kind, target });
+      s.subs = s.subs.filter((x) => !(x.user === sess.me && x.kind === kind && x.target === target));
+      if (on && sess.me) s.subs.push({ user: sess.me, kind, target });
     },
 
     async faq() { return s.faq.filter((f) => f.pinned || isMod()).sort((a, b) => a.sort - b.sort); },
@@ -438,9 +447,9 @@ export function createFakeApi(s: FakeState = emptyState()): Api & { state: FakeS
       if (!isMod()) throw new ApiError('not_allowed');
       return s.profiles.filter((p) => p.banned_at).map((p) => ({ id: p.id, pseudo: p.pseudo, banned_at: p.banned_at as string, ban_reason: null }));
     },
-    async savePush(endpoint) { if (!s.me) throw new ApiError('auth_required'); s.push.add(`${s.me}:${endpoint}`); },
-    async deletePush(endpoint) { s.push.delete(`${s.me}:${endpoint}`); },
-    async hasPush() { return [...s.push].some((k) => k.startsWith(`${s.me}:`)); }
+    async savePush(endpoint) { if (!sess.me) throw new ApiError('auth_required'); s.push.add(`${sess.me}:${endpoint}`); },
+    async deletePush(endpoint) { s.push.delete(`${sess.me}:${endpoint}`); },
+    async hasPush() { return [...s.push].some((k) => k.startsWith(`${sess.me}:`)); }
   };
   return api;
 }
