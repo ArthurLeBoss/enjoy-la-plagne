@@ -8,11 +8,16 @@ Les choix faits pendant le build sont dans `docs/DECISIONS.md`, les étapes manu
 
 ## Démarrer en deux minutes
 
+Il faut Node.js 20 ou plus (Windows : `winget install OpenJS.NodeJS.LTS`, puis rouvrir le terminal).
+
 ```bash
 npm install
-VITE_DATA_SOURCE=fake VITE_FLAG_V1=true npm run dev   # app complète sur les données d'exemple
-npm run dev                                           # V0 aiguilleur seule
+npm run demo        # app complète sur les données d'exemple (Windows, Mac, Linux)
+npm run demo:full   # idem, avec V1.5 et V2 allumés
+npm run dev         # V0 aiguilleur seule
 ```
+
+Puis ouvrir http://localhost:5173. Pour tester sur un téléphone du même Wi-Fi : `npm run demo -- --host`.
 
 Pour brancher la vraie base : copier `.env.example` en `.env.local`, remplir les clés publiques Supabase
 (voir `docs/SETUP.md`), retirer `VITE_DATA_SOURCE`.
