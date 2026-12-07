@@ -1,4 +1,7 @@
-import type { Category, Level, QCategory, ReportReason, ZoneId } from '../domain/catalog';
+import type { Level, QCategory, ReportReason, ZoneId } from '../domain/catalog';
+
+/** Identifiant de catégorie : les cinq de la V1, ou une catégorie ajoutée par un admin (V1.5). */
+export type CategoryId = string;
 
 export type Lang = 'fr' | 'en';
 export type Status = 'seasonal' | 'visitor';
@@ -34,7 +37,7 @@ export type Activity = {
   creator_id: string;
   creator: Author | null;
   title: string;
-  category: Category;
+  category: CategoryId;
   zone_id: ZoneId;
   place: string;
   starts_at: string;
@@ -54,7 +57,7 @@ export type Activity = {
 
 export type NewActivity = {
   title: string;
-  category: Category;
+  category: CategoryId;
   zone_id: ZoneId;
   place: string;
   starts_at: string; // ISO
@@ -73,7 +76,7 @@ export type Participant = { user_id: string; pseudo: string; state: MemberState;
 
 export type ActivityFilter = {
   zone?: ZoneId | null;
-  category?: Category | null;
+  category?: CategoryId | null;
   level?: Level | null;
   /** 'today' | 'tomorrow' | 'week' | AAAA-MM-JJ */
   date?: string | null;
@@ -164,3 +167,5 @@ export type Settings = Record<string, number>;
 
 export type NotificationKind = 'chat' | 'answer' | 'cancelled' | 'changed' | 'promoted';
 export type AppNotification = { id: string; kind: NotificationKind; ref_id: string; title: string; count: number; updated_at: string; read_at: string | null };
+
+export type CategoryRow = { id: string; name_fr: string; name_en: string; icon: string | null; sort: number; active: boolean; builtin: boolean };

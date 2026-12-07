@@ -608,7 +608,8 @@
     "tab": {
       "reports": "Reports",
       "faq": "FAQ",
-      "banned": "Banned"
+      "banned": "Banned",
+      "categories": "Categories"
     },
     "report": {
       "reason": "Reason: {reason}",
@@ -665,6 +666,18 @@
     },
     "banned": {
       "empty": "No banned accounts."
+    },
+    "categories": {
+      "add": "Add a category",
+      "adminOnly": "Only admins edit categories.",
+      "active": "Active",
+      "inactive": "Turned off: no longer offered, existing plans keep it",
+      "activeHelp": "When off, it's no longer offered. Existing plans keep it.",
+      "nameFr": "Name in French",
+      "nameEn": "Name in English",
+      "icon": "Icon",
+      "sort": "Order",
+      "saved": "Category saved."
     }
   },
   "legal": {

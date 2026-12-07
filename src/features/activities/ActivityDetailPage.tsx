@@ -7,7 +7,7 @@ import { TextArea } from '../../ui/forms';
 import { Icon } from '../../ui/Icon';
 import { useRequireAccount, useSession } from '../../session/SessionProvider';
 import { useShell } from '../../app/Shell';
-import { CATEGORY_KEY } from '../../domain/catalog';
+import { useCategories } from '../../domain/categories';
 import { formatDay, formatTime, relativeDay } from '../../lib/dates';
 import { toApiError } from '../../data/api';
 import type { Activity, Membership, Participant } from '../../data/types';
@@ -25,6 +25,7 @@ export function ActivityDetailPage() {
   const { toast } = useShell();
   const navigate = useNavigate();
   const requireAccount = useRequireAccount();
+  const cats = useCategories();
   const [data, setData] = useState<Data | null | 'missing'>(null);
   const [busy, setBusy] = useState(false);
   const [sheet, setSheet] = useState<'report' | 'cancel' | 'link' | null>(null);
@@ -141,7 +142,7 @@ export function ActivityDetailPage() {
       <Header
         back={<BackButton to="/activites" label={t('nav.activities')} />}
         right={<LangTag lang={a.lang} />}
-        over={t(CATEGORY_KEY[a.category])}
+        over={cats.get(a.category).label}
         title={a.title}
         size="m"
         sub={a.creator ? t('activity.proposedBy', { pseudo: a.creator.pseudo }) + ` · ${t(`status.${a.creator.status}`)}` : undefined}

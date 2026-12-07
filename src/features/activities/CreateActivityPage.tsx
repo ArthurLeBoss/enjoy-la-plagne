@@ -6,7 +6,8 @@ import { Banner, Button, ButtonLink, CategoryTile, SectionTitle } from '../../ui
 import { Segmented, SelectField, Stepper, TextArea, TextField, Toggle } from '../../ui/forms';
 import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
-import { CATEGORIES, CATEGORY_KEY, LEVELS, ZONE_IDS, type Category, type Level, type ZoneId } from '../../domain/catalog';
+import { LEVELS, ZONE_IDS, type Level, type ZoneId } from '../../domain/catalog';
+import { useCategories } from '../../domain/categories';
 import { addDays, localDay, zonedToUtc } from '../../lib/dates';
 import { toApiError } from '../../data/api';
 import { safeUrl } from '../../v0/links';
@@ -25,7 +26,8 @@ export function CreateActivityPage() {
   const today = localDay(new Date());
 
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState<Category | null>(null);
+  const [category, setCategory] = useState<string | null>(null);
+  const cats = useCategories();
   const [zone, setZone] = useState<ZoneId>(s.profile?.zone_id ?? 'centre');
   const [place, setPlace] = useState('');
   const [dayMode, setDayMode] = useState<'today' | 'tomorrow' | 'other'>('today');
@@ -146,9 +148,9 @@ export function CreateActivityPage() {
           <div className="field">
             <span className="field__label" id="cat-label">{t('form.category.label')}</span>
             <div role="radiogroup" aria-labelledby="cat-label" className="row row--wrap">
-              {CATEGORIES.map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={category === c} className="chip chip--lead" onClick={() => setCategory(c)}>
-                  <CategoryTile cat={c} size={26} />{t(CATEGORY_KEY[c])}
+              {cats.list.filter((c) => c.active).map((c) => (
+                <button key={c.id} type="button" role="radio" aria-checked={category === c.id} className="chip chip--lead" onClick={() => setCategory(c.id)}>
+                  <CategoryTile cat={c.id} size={26} />{c.label}
                 </button>
               ))}
             </div>

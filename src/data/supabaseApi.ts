@@ -277,6 +277,15 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     unban: (userId) => rpc('unban_user', { p_user: userId }),
     bannedUsers: () => rpc('banned_users'),
 
+    // ---- Catégories
+    async categories() {
+      return check(await sb.from('categories').select('id,name_fr,name_en,icon,sort,active,builtin').order('sort')) as never;
+    },
+    async saveCategory(c, isNew) {
+      if (isNew) check(await sb.from('categories').insert(c));
+      else check(await sb.from('categories').update({ name_fr: c.name_fr, name_en: c.name_en, icon: c.icon, sort: c.sort, active: c.active }).eq('id', c.id));
+    },
+
     // ---- Notifications
     async notifications() {
       return check(await sb.from('notifications').select('id,kind,ref_id,title,count,updated_at,read_at').order('updated_at', { ascending: false }).limit(50)) as never;

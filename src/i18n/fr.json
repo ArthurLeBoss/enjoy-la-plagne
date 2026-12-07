@@ -608,7 +608,8 @@
     "tab": {
       "reports": "Signalements",
       "faq": "FAQ",
-      "banned": "Bannis"
+      "banned": "Bannis",
+      "categories": "Catégories"
     },
     "report": {
       "reason": "Motif : {reason}",
@@ -665,6 +666,18 @@
     },
     "banned": {
       "empty": "Aucun compte banni."
+    },
+    "categories": {
+      "add": "Ajouter une catégorie",
+      "adminOnly": "Seuls les admins modifient les catégories.",
+      "active": "Active",
+      "inactive": "Désactivée : plus proposée, les anciennes sorties la gardent",
+      "activeHelp": "Désactivée, elle n'est plus proposée. Les sorties existantes la gardent.",
+      "nameFr": "Nom en français",
+      "nameEn": "Nom en anglais",
+      "icon": "Icône",
+      "sort": "Ordre",
+      "saved": "Catégorie enregistrée."
     }
   },
   "legal": {

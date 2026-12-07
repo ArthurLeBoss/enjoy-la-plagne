@@ -2,7 +2,8 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from './Icon';
-import { CATEGORY_ICON, CATEGORY_KEY, QCATEGORY_ICON, type Category, type QCategory } from '../domain/catalog';
+import { QCATEGORY_ICON, type QCategory } from '../domain/catalog';
+import { useCategories } from '../domain/categories';
 
 type Kind = 'primary' | 'brand' | 'secondary' | 'ghost' | 'danger' | 'dangerFill' | 'sun';
 const KIND_CLASS: Record<Kind, string> = {
@@ -61,20 +62,21 @@ export function IconButton({ icon, label, className, ...rest }: ButtonHTMLAttrib
   );
 }
 
-export function CategoryTile({ cat, size = 28 }: { cat: Category | 'custom'; size?: number }) {
+export function CategoryTile({ cat, size = 28 }: { cat: string; size?: number }) {
+  const c = useCategories().get(cat);
   return (
-    <span className={`cat-tile cat-tile--${cat}`} style={{ width: size, height: size }}>
-      <Icon name={CATEGORY_ICON[cat]} size={Math.round(size * 0.64)} stroke={2.4} />
+    <span className={`cat-tile cat-tile--${c.tone}`} style={{ width: size, height: size }}>
+      <Icon name={c.icon} size={Math.round(size * 0.64)} stroke={2.4} />
     </span>
   );
 }
 
-export function CategoryTag({ cat, label }: { cat: Category | 'custom'; label?: string }) {
-  const { t } = useTranslation();
+export function CategoryTag({ cat, label }: { cat: string; label?: string }) {
+  const c = useCategories().get(cat);
   return (
     <span className="cat-tag">
       <CategoryTile cat={cat} />
-      {label ?? (cat === 'custom' ? '' : t(CATEGORY_KEY[cat]))}
+      {label ?? c.label}
     </span>
   );
 }

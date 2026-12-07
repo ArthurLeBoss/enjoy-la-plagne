@@ -1,7 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
   Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
-  AppNotification, NotificationKind
+  AppNotification, NotificationKind, CategoryRow
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -104,6 +104,9 @@ export interface Api {
   ban(userId: string, reason: string | null): Promise<void>;
   unban(userId: string): Promise<void>;
   bannedUsers(): Promise<BannedUser[]>;
+  // Catégories (V1.5, gérées par un admin)
+  categories(): Promise<CategoryRow[]>;
+  saveCategory(c: Omit<CategoryRow, 'builtin'>, isNew: boolean): Promise<void>;
   // Notifications (boîte dans l'app, repli si le push est refusé)
   notifications(): Promise<AppNotification[]>;
   markNotificationsRead(kind?: NotificationKind, refId?: string): Promise<void>;

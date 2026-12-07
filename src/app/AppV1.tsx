@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Api } from '../data/api';
 import { resolveApi } from '../data';
 import { SessionProvider } from '../session/SessionProvider';
+import { CategoriesProvider } from '../domain/categories';
 import { Shell } from './Shell';
 import { Screen } from '../ui/layout';
 import { EmptyState } from '../ui/primitives';
@@ -48,6 +49,7 @@ export function AppV1({ api: given }: { api?: Api | null }) {
   }
   return (
     <SessionProvider api={api}>
+      <CategoriesProvider api={api}>
       <Shell>
         <Suspense fallback={<div className="screen" role="status" aria-label={t('common.loading')} />}>
         <Routes>
@@ -74,6 +76,7 @@ export function AppV1({ api: given }: { api?: Api | null }) {
         </Routes>
         </Suspense>
       </Shell>
+      </CategoriesProvider>
     </SessionProvider>
   );
 }

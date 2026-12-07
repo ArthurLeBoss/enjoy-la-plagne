@@ -5,7 +5,7 @@
  */
 import { ApiError, type Api } from './api';
 import type {
-  AppNotification, NotificationKind,
+  AppNotification, NotificationKind, CategoryRow,
   Activity, Answer, BannedUser, ChatMessage, Comment, FaqItem, MemberState, NewActivity, Profile, Question, QueueItem,
   ReportTarget, Subscription
 } from './types';
@@ -17,6 +17,14 @@ type Report = { reporter: string; type: ReportTarget; id: string; reason: string
 
 export { DEFAULT_SETTINGS } from './defaults';
 import { DEFAULT_SETTINGS } from './defaults';
+
+export const BUILTIN_CATEGORIES: CategoryRow[] = [
+  { id: 'ski', name_fr: 'Ski / snow', name_en: 'Ski / snowboard', icon: 'ski', sort: 1, active: true, builtin: true },
+  { id: 'sport', name_fr: 'Sport', name_en: 'Sport', icon: 'sport', sort: 2, active: true, builtin: true },
+  { id: 'bar', name_fr: 'Bar', name_en: 'Bar', icon: 'bar', sort: 3, active: true, builtin: true },
+  { id: 'soiree', name_fr: 'Soirée', name_en: 'Night out', icon: 'soiree', sort: 4, active: true, builtin: true },
+  { id: 'autre', name_fr: 'Autre', name_en: 'Other', icon: 'dots', sort: 99, active: true, builtin: true }
+];
 
 let seq = 0;
 const id = (p: string) => `${p}-${(++seq).toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -40,6 +48,7 @@ export type FakeState = {
   reports: Report[];
   push: Set<string>;
   notifs: Array<AppNotification & { user: string }>;
+  categories: CategoryRow[];
   settings: Record<string, number>;
   failNext: string | null;
 };
@@ -47,7 +56,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -227,6 +236,7 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       const active = s.activities.filter((a) => a.creator_id === p.id && a.status === 'active' && new Date(a.ends_at) > s.now()).length;
       if (active >= limit(p, 'max_active_activities')) throw new ApiError('activity_limit');
       if (new Date(n.starts_at).getTime() < s.now().getTime() - 5 * 60_000) throw new ApiError('starts_in_past');
+      if (!s.categories.some((c) => c.id === n.category && c.active)) throw new ApiError('unknown');
       const aid = id('a');
       const ends = n.ends_at ?? new Date(new Date(n.starts_at).getTime() + (s.settings.default_duration_hours ?? 4) * 3600_000).toISOString();
       s.activities.push({
@@ -462,6 +472,15 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
     async bannedUsers(): Promise<BannedUser[]> {
       if (!isMod()) throw new ApiError('not_allowed');
       return s.profiles.filter((p) => p.banned_at).map((p) => ({ id: p.id, pseudo: p.pseudo, banned_at: p.banned_at as string, ban_reason: null }));
+    },
+    async categories() {
+      return s.categories.filter((c) => c.active || isMod()).sort((a, b) => a.sort - b.sort).map((c) => ({ ...c }));
+    },
+    async saveCategory(c, isNew) {
+      if (!isAdmin()) throw new ApiError('not_allowed');
+      const ex = s.categories.find((x) => x.id === c.id);
+      if (isNew) { if (ex) throw new ApiError('unknown'); s.categories.push({ ...c, builtin: false }); }
+      else if (ex) Object.assign(ex, { name_fr: c.name_fr, name_en: c.name_en, icon: c.icon, sort: c.sort, active: c.active });
     },
     async notifications() {
       return s.notifs.filter((n) => n.user === sess.me).sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(({ user: _u, ...n }) => ({ ...n }));

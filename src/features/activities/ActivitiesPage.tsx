@@ -6,7 +6,8 @@ import { Banner, Button, CategoryTile, DaySeparator, EmptyState } from '../../ui
 import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
 import { useShell } from '../../app/Shell';
-import { CATEGORIES, CATEGORY_KEY, LEVELS, ZONE_IDS, type Category } from '../../domain/catalog';
+import { LEVELS, ZONE_IDS } from '../../domain/catalog';
+import { useCategories } from '../../domain/categories';
 import { formatDay, formatTime, localDay, relativeDay } from '../../lib/dates';
 import { useOnline } from '../../lib/useOnline';
 import type { Activity, ActivityFilter } from '../../data/types';
@@ -29,6 +30,7 @@ export function ActivitiesPage() {
   const [attempt, setAttempt] = useState(0);
   const mine = useMine();
   const online = useOnline();
+  const cats = useCategories();
   const key = sp.toString();
 
   useEffect(() => {
@@ -77,9 +79,9 @@ export function ActivitiesPage() {
       </div>
       <div className="scroller" role="group" aria-label={t('form.category.label')}>
         <button type="button" className="chip" aria-pressed={!f.category} onClick={() => set({ category: null })}>{t('activities.filter.all')}</button>
-        {CATEGORIES.map((c: Category) => (
-          <button key={c} type="button" className="chip chip--lead" aria-pressed={f.category === c} onClick={() => set({ category: f.category === c ? null : c })}>
-            <CategoryTile cat={c} size={26} />{t(CATEGORY_KEY[c])}{f.category === c ? <Icon name="x" size={16} stroke={2.8} /> : null}
+        {cats.list.filter((c) => c.active).map((c) => (
+          <button key={c.id} type="button" className="chip chip--lead" aria-pressed={f.category === c.id} onClick={() => set({ category: f.category === c.id ? null : c.id })}>
+            <CategoryTile cat={c.id} size={26} />{c.label}{f.category === c.id ? <Icon name="x" size={16} stroke={2.8} /> : null}
           </button>
         ))}
       </div>

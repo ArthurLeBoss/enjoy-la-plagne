@@ -7,10 +7,12 @@ import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
 import { useShell } from '../../app/Shell';
 import { QCATEGORIES, type QCategory } from '../../domain/catalog';
+import { useCategories } from '../../domain/categories';
+import { CategoriesAdmin } from './CategoriesAdmin';
 import { toApiError } from '../../data/api';
 import type { BannedUser, FaqItem, QueueItem } from '../../data/types';
 
-type Tab = 'reports' | 'faq' | 'banned';
+type Tab = 'reports' | 'faq' | 'banned' | 'categories';
 type Confirm = { kind: 'delete' | 'ban'; item: QueueItem } | null;
 
 /** E16 · Admin : modérer en trois boutons (masquer, supprimer, bannir), FAQ, bannis. Le rôle est vérifié côté serveur. */
@@ -18,6 +20,7 @@ export function AdminPage() {
   const { t } = useTranslation();
   const s = useSession();
   const { toast } = useShell();
+  const cats = useCategories();
   const [tab, setTab] = useState<Tab>('reports');
   const [queue, setQueue] = useState<QueueItem[] | null>(null);
   const [faq, setFaq] = useState<FaqItem[]>([]);
@@ -71,6 +74,7 @@ export function AdminPage() {
           <button type="button" role="tab" aria-selected={tab === 'reports'} onClick={() => setTab('reports')}>{t('admin.tab.reports')}{nReports ? ` · ${nReports}` : ''}</button>
           <button type="button" role="tab" aria-selected={tab === 'faq'} onClick={() => setTab('faq')}>{t('admin.tab.faq')}</button>
           <button type="button" role="tab" aria-selected={tab === 'banned'} onClick={() => setTab('banned')}>{t('admin.tab.banned')}</button>
+          {cats.managed ? <button type="button" role="tab" aria-selected={tab === 'categories'} onClick={() => setTab('categories')}>{t('admin.tab.categories')}</button> : null}
         </div>
         {error ? <Banner kind="danger">{error}</Banner> : null}
 
@@ -85,7 +89,7 @@ export function AdminPage() {
               </div>
               <span className="small">{t('admin.report.reason', { reason: it.reasons.map((r) => t(`report.reason.${r}`)).join(', ') })}</span>
               <blockquote style={{ margin: 0, fontSize: 17, fontWeight: 600 }}>« {it.excerpt ?? t('admin.report.gone')} »</blockquote>
-              <span className="small muted">{[it.author, it.context ? (it.target_type === 'activity' ? t(`category.${it.context === 'soiree' ? 'party' : it.context === 'autre' ? 'other' : it.context}`) : it.context) : null].filter(Boolean).join(' · ')}</span>
+              <span className="small muted">{[it.author, it.context ? (it.target_type === 'activity' ? cats.get(it.context).label : it.context) : null].filter(Boolean).join(' · ')}</span>
               {it.hidden ? <span><Tag kind="ended" label={t('admin.report.hidden')} /></span> : null}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 {it.hidden
@@ -126,6 +130,8 @@ export function AdminPage() {
             })}
           </>
         ) : null}
+
+        {tab === 'categories' && cats.managed ? <CategoriesAdmin /> : null}
 
         {tab === 'banned' ? (
           banned.length === 0 ? <EmptyState title={t('admin.banned.empty')} /> : banned.map((b) => (

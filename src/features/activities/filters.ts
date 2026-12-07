@@ -1,4 +1,4 @@
-import { CATEGORIES, LEVELS, isZoneId, type Category, type Level, type ZoneId } from '../../domain/catalog';
+import { LEVELS, isZoneId, type Level, type ZoneId } from '../../domain/catalog';
 import type { ActivityFilter } from '../../data/types';
 
 /** Filtres de la liste dans l'URL : ?zone=…&date=…&niveau=…&cat=… */
@@ -9,7 +9,7 @@ export function readFilter(sp: URLSearchParams): Required<ActivityFilter> {
   const date = sp.get('date');
   return {
     zone: isZoneId(zone) ? zone : null,
-    category: (CATEGORIES as readonly string[]).includes(cat ?? '') ? (cat as Category) : null,
+    category: cat && /^[a-z0-9_-]{2,24}$/.test(cat) ? cat : null,
     level: (LEVELS as readonly string[]).includes(lvl ?? '') && lvl !== 'all' ? (lvl as Level) : null,
     date: date && (/^(today|tomorrow|week)$/.test(date) || /^\d{4}-\d{2}-\d{2}$/.test(date)) ? date : 'week'
   };
