@@ -62,7 +62,7 @@ const NAV: Array<[string, IconName, string]> = [
   ['/profil', 'user', 'nav.profile']
 ];
 
-export function BottomNav() {
+export function BottomNav({ badges = {} }: { badges?: Record<string, number> }) {
   const { t } = useTranslation();
   return (
     <nav className="bottom-nav" aria-label={t('nav.label')}>
@@ -71,7 +71,10 @@ export function BottomNav() {
           <NavLink key={to} to={to} end={to === '/'}>
             {({ isActive }) => (
               <>
-                <Icon name={icon} size={24} stroke={isActive ? 2.4 : 2.1} />
+                <span style={{ position: 'relative' }}>
+                  <Icon name={icon} size={24} stroke={isActive ? 2.4 : 2.1} />
+                  {badges[to] ? <span className="nav-badge" aria-label={t('notif.unreadCount', { count: badges[to] })}>{badges[to]}</span> : null}
+                </span>
                 {t(key)}
               </>
             )}

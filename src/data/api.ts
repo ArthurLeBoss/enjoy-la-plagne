@@ -1,6 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
-  Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription
+  Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
+  AppNotification, NotificationKind
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -103,6 +104,9 @@ export interface Api {
   ban(userId: string, reason: string | null): Promise<void>;
   unban(userId: string): Promise<void>;
   bannedUsers(): Promise<BannedUser[]>;
+  // Notifications (boîte dans l'app, repli si le push est refusé)
+  notifications(): Promise<AppNotification[]>;
+  markNotificationsRead(kind?: NotificationKind, refId?: string): Promise<void>;
   // Push
   savePush(endpoint: string, p256dh: string, auth: string): Promise<void>;
   deletePush(endpoint: string): Promise<void>;

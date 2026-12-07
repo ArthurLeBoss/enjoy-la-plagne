@@ -21,6 +21,15 @@ export function Shell({ children }: { children: ReactNode }) {
   const online = useOnline();
   const [menu, setMenu] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [unread, setUnread] = useState(0);
+  // Repli sans push : pastille sur Profil, rafraîchie à chaque page et toutes les minutes.
+  useEffect(() => {
+    if (!profile) { setUnread(0); return; }
+    const load = () => void api.notifications().then((x) => setUnread(x.filter((n) => !n.read_at).length)).catch(() => undefined);
+    load();
+    const id = window.setInterval(load, 60_000);
+    return () => window.clearInterval(id);
+  }, [api, profile, location.pathname]);
 
   const showToast = useCallback((key: string, vars?: Record<string, unknown>) => setToast(t(key, vars ?? {})), [t]);
   useEffect(() => {
@@ -53,7 +62,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       ) : null}
       {children}
-      {tab ? <BottomNav /> : null}
+      {tab ? <BottomNav badges={{ '/profil': unread }} /> : null}
       {showCreate ? <Fab onClick={openCreate} /> : null}
       {menu ? <CreateMenu onClose={() => setMenu(false)} /> : null}
       {toast ? <Toast>{toast}</Toast> : null}

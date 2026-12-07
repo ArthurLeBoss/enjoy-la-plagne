@@ -277,6 +277,12 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     unban: (userId) => rpc('unban_user', { p_user: userId }),
     bannedUsers: () => rpc('banned_users'),
 
+    // ---- Notifications
+    async notifications() {
+      return check(await sb.from('notifications').select('id,kind,ref_id,title,count,updated_at,read_at').order('updated_at', { ascending: false }).limit(50)) as never;
+    },
+    markNotificationsRead: (kind, refId) => rpc('mark_notifications_read', { p_kind: kind ?? null, p_ref: refId ?? null }),
+
     // ---- Push
     savePush: (endpoint, p256dh, auth) => rpc('save_push_subscription', { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }),
     deletePush: (endpoint) => rpc('delete_push_subscription', { p_endpoint: endpoint }),

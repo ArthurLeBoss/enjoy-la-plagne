@@ -41,6 +41,7 @@ export function QuestionDetailPage() {
     setAnswers(ans);
     setVotes(mine);
     setFollowing(subs.some((x) => x.kind === 'question' && x.target === id));
+    if (s.profile) void s.api.markNotificationsRead('answer', id).catch(() => undefined);
   }, [s.api, s.profile, id]);
   useEffect(() => { void load().catch(() => setQ('missing')); }, [load]);
 

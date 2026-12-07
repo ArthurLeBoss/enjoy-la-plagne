@@ -764,5 +764,33 @@
       "d_one": "{count} j",
       "d_other": "{count} j"
     }
+  },
+  "notif": {
+    "title": "Notifications",
+    "intro": "Les nouveautés de tes sorties et de tes questions.",
+    "push": {
+      "title": "Sur ton téléphone",
+      "enable": "Activer les notifications",
+      "disable": "Couper les notifications",
+      "install": "Sur iPhone, ajoute d'abord Enjoy à l'écran d'accueil (Partager, puis Sur l'écran d'accueil), puis ouvre-la depuis l'icône.",
+      "unsupported": "Ce navigateur ne reçoit pas les notifications. Les pastilles dans l'app te préviennent quand même.",
+      "denied": "Les notifications sont bloquées dans les réglages du navigateur. Les pastilles dans l'app te préviennent quand même.",
+      "privacy": "Une notification dit seulement le titre de la sortie ou de la question, jamais le texte des messages."
+    },
+    "inbox": "Nouveautés",
+    "markAll": "Tout marquer lu",
+    "empty": "Rien de neuf pour l'instant.",
+    "unread": "Non lu",
+    "unreadCount_one": "{count} nouveauté",
+    "unreadCount_other": "{count} nouveautés",
+    "kind": {
+      "chat_one": "Nouveau message",
+      "chat_other": "{count} nouveaux messages",
+      "answer_one": "Nouvelle réponse",
+      "answer_other": "{count} nouvelles réponses",
+      "cancelled": "Sortie annulée",
+      "changed": "Sortie modifiée",
+      "promoted": "Une place s'est libérée : tu viens !"
+    }
   }
 }

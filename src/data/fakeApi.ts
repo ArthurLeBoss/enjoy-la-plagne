@@ -5,6 +5,7 @@
  */
 import { ApiError, type Api } from './api';
 import type {
+  AppNotification, NotificationKind,
   Activity, Answer, BannedUser, ChatMessage, Comment, FaqItem, MemberState, NewActivity, Profile, Question, QueueItem,
   ReportTarget, Subscription
 } from './types';
@@ -42,6 +43,7 @@ export type FakeState = {
   subs: Array<Subscription & { user: string }>;
   reports: Report[];
   push: Set<string>;
+  notifs: Array<AppNotification & { user: string }>;
   settings: Record<string, number>;
   failNext: string | null;
 };
@@ -49,7 +51,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -83,6 +85,11 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
   const maybeFail = () => { if (s.failNext) { const c = s.failNext; s.failNext = null; throw new ApiError(c as never); } };
   const tick = async () => { await Promise.resolve(); };
   const emitChat = (a: string) => chatListeners.get(a)?.forEach((cb) => cb());
+  function notify(user: string, kind: NotificationKind, ref: string, title: string) {
+    const ex = s.notifs.find((n) => n.user === user && n.kind === kind && n.ref_id === ref && !n.read_at);
+    if (ex) { ex.count += 1; ex.updated_at = nowIso(); return; }
+    s.notifs.push({ id: id('n'), user, kind, ref_id: ref, title, count: 1, updated_at: nowIso(), read_at: null });
+  }
 
   function refresh(aid: string) {
     const a = s.activities.find((x) => x.id === aid);
@@ -102,6 +109,7 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       const g = s.members.filter((x) => x.activity_id === aid && x.state === 'going').length;
       if (a.capacity !== null && g >= a.capacity) break;
       m.state = 'going';
+      notify(m.user_id, 'promoted', aid, a.title);
       system(aid, 'joined', m.user_id);
     }
     refresh(aid);
@@ -241,6 +249,7 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       const a = s.activities.find((x) => x.id === aid);
       if (!a || a.creator_id !== sess.me) throw new ApiError('not_allowed');
       a.status = 'cancelled'; a.cancel_reason = reason;
+      for (const m of s.members) if (m.activity_id === aid && (m.state === 'going' || m.state === 'waitlist') && m.user_id !== a.creator_id) notify(m.user_id, 'cancelled', aid, a.title);
       system(aid, 'cancelled', sess.me);
     },
     async joinActivity(aid) {
@@ -306,6 +315,7 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       const recent = s.messages.filter((m) => m.author_id === p.id && s.now().getTime() - new Date(m.created_at).getTime() < 60_000).length;
       if (recent >= limit(p, 'chat_per_minute')) throw new ApiError('chat_rate_limit');
       s.messages.push({ id: id('m'), activity_id: aid, author_id: p.id, author: null, kind: 'user', body, system_key: null, system_pseudo: null, lang, hidden: false, created_at: nowIso() });
+      for (const m of s.members) if (m.activity_id === aid && m.state === 'going' && m.user_id !== p.id) notify(m.user_id, 'chat', aid, a.title);
       emitChat(aid);
     },
     subscribeChat(aid, cb) {
@@ -313,7 +323,11 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       set.add(cb); chatListeners.set(aid, set);
       return () => set.delete(cb);
     },
-    async markRead(aid) { if (sess.me) s.reads.set(`${aid}:${sess.me}`, nowIso()); },
+    async markRead(aid) {
+      if (!sess.me) return;
+      s.reads.set(`${aid}:${sess.me}`, nowIso());
+      for (const n of s.notifs) if (n.user === sess.me && n.kind === 'chat' && n.ref_id === aid && !n.read_at) n.read_at = nowIso();
+    },
     async myUnread() {
       const out: Record<string, number> = {};
       for (const m of s.members.filter((x) => x.user_id === sess.me && x.state === 'going')) {
@@ -372,7 +386,13 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       const today = s.answers.filter((x) => x.author_id === p.id && new Date(x.created_at).getTime() >= dayStart()).length;
       if (today >= limit(p, 'answers_per_day')) throw new ApiError('answer_limit');
       s.answers.push({ id: id('r'), question_id: qid, author_id: p.id, author: null, body, lang, useful_count: 0, hidden: false, hidden_reason: null, created_at: nowIso(), comments: [] });
-      const q = s.questions.find((x) => x.id === qid); if (q) q.answer_count += 1;
+      const q = s.questions.find((x) => x.id === qid);
+      if (q) {
+        q.answer_count += 1;
+        const to = new Set([q.author_id, ...s.subs.filter((x) => x.kind === 'question' && x.target === qid).map((x) => x.user)]);
+        to.delete(p.id);
+        to.forEach((u) => notify(u, 'answer', qid, q.title));
+      }
     },
     async commentAnswer(aid, body) {
       const p = canPublish();
@@ -446,6 +466,12 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
     async bannedUsers(): Promise<BannedUser[]> {
       if (!isMod()) throw new ApiError('not_allowed');
       return s.profiles.filter((p) => p.banned_at).map((p) => ({ id: p.id, pseudo: p.pseudo, banned_at: p.banned_at as string, ban_reason: null }));
+    },
+    async notifications() {
+      return s.notifs.filter((n) => n.user === sess.me).sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(({ user: _u, ...n }) => ({ ...n }));
+    },
+    async markNotificationsRead(kind, ref) {
+      for (const n of s.notifs) if (n.user === sess.me && !n.read_at && (!kind || n.kind === kind) && (!ref || n.ref_id === ref)) n.read_at = nowIso();
     },
     async savePush(endpoint) { if (!sess.me) throw new ApiError('auth_required'); s.push.add(`${sess.me}:${endpoint}`); },
     async deletePush(endpoint) { s.push.delete(`${sess.me}:${endpoint}`); },

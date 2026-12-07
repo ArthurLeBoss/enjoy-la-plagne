@@ -161,3 +161,6 @@ export type BannedUser = { id: string; pseudo: string; banned_at: string; ban_re
 export type RecoverResult = { result: 'ok' } | { result: 'invalid' } | { result: 'locked'; retryAfterSeconds: number };
 
 export type Settings = Record<string, number>;
+
+export type NotificationKind = 'chat' | 'answer' | 'cancelled' | 'changed' | 'promoted';
+export type AppNotification = { id: string; kind: NotificationKind; ref_id: string; title: string; count: number; updated_at: string; read_at: string | null };
