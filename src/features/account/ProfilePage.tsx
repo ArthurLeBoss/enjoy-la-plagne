@@ -6,6 +6,7 @@ import { Banner, Button, ButtonLink, ListRow, SectionTitle } from '../../ui/prim
 import { Segmented } from '../../ui/forms';
 import { useSession } from '../../session/SessionProvider';
 import { isEnabled } from '../../flags';
+import { setLanguage } from '../../i18n';
 import { formatShortDate, formatTime, relativeDay, formatDay } from '../../lib/dates';
 import type { Activity, Membership, Subscription } from '../../data/types';
 
@@ -47,7 +48,13 @@ export function ProfilePage() {
             <ButtonLink to="/compte/retrouver" state={{ next: '/profil' }} kind="secondary">{t('profile.guest.restore')}</ButtonLink>
           </div>
           <div>
-            <ListRow icon="globe" label={t('profile.language._')} value={t('profile.language.fr')} noChevron />
+            {english ? (
+              <div className="stack stack--s" style={{ padding: '8px 0' }}>
+                <span className="list-row__label">{t('profile.language._')}</span>
+                <Segmented label={t('profile.language._')} value={i18n.language === 'en' ? 'en' : 'fr'} onChange={(v) => void setLanguage(v as 'fr' | 'en')}
+                  options={[{ value: 'fr', label: t('profile.language.fr') }, { value: 'en', label: t('profile.language.en') }]} />
+              </div>
+            ) : <ListRow icon="globe" label={t('profile.language._')} value={t('profile.language.fr')} noChevron />}
             <ListRow icon="shield" label={t('footer.privacy')} to="/confidentialite" />
             <ListRow icon="info" label={t('footer.legal')} to="/mentions-legales" />
           </div>
@@ -132,8 +139,8 @@ export function ProfilePage() {
             value={english ? (i18n.language === 'en' ? 'en' : 'fr') : 'fr'}
             onChange={(v) => {
               if (!english) return;
-              void i18n.changeLanguage(v);
-              void s.api.updateProfile({ lang: v as 'fr' | 'en' }).catch(() => undefined);
+              void setLanguage(v as 'fr' | 'en');
+              if (s.canWrite) void s.api.updateProfile({ lang: v as 'fr' | 'en' }).catch(() => undefined);
             }}
             options={[{ value: 'fr', label: t('profile.language.fr') }, { value: 'en', label: t('profile.language.en') }]}
           />

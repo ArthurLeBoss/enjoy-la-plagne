@@ -1,0 +1,796 @@
+{
+  "app": {
+    "name": "Enjoy",
+    "credit": "made by Arthur",
+    "station": "La Plagne"
+  },
+  "nav": {
+    "home": "Home",
+    "activities": "Plans",
+    "questions": "Questions",
+    "profile": "Profile",
+    "create": "Create",
+    "label": "Main navigation"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "retry": "Try again",
+    "loading": "One moment…",
+    "report": "Report",
+    "seeAll": "See all",
+    "clearFilters": "Clear filters",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "thisWeek": "This week",
+    "pickDate": "Pick a date",
+    "copy": "Copy",
+    "copied": "Copied",
+    "optional": "optional",
+    "save": "Save",
+    "edit": "Edit",
+    "lang": {
+      "fr": "FR",
+      "en": "EN"
+    },
+    "offline": "No signal. What you see may be a little old.",
+    "notFound": "This page doesn't exist.",
+    "home": "Back to home",
+    "skip": "Skip to content",
+    "config": {
+      "title": "App not connected yet",
+      "text": "The database connection is missing. The screens will show up as soon as it's set."
+    },
+    "demo": "Demo",
+    "yesterday": "Yesterday"
+  },
+  "create": {
+    "menu": {
+      "title": "What do you want to create?",
+      "activity": "A plan",
+      "activityHelp": "An outing, drinks, a session.",
+      "question": "A question",
+      "questionHelp": "Practical info to ask the others."
+    },
+    "limit": {
+      "title": "Limit reached",
+      "text": "You already have {count} plans going. Finish or cancel one to create another.",
+      "manage": "Manage my plans"
+    },
+    "success": {
+      "title": "It's live!",
+      "text": "Your plan's chat room is open. It fills up when people tap \"I'm in\".",
+      "share": "Copy the link",
+      "view": "See my plan"
+    }
+  },
+  "category": {
+    "ski": "Ski / snowboard",
+    "sport": "Sport",
+    "bar": "Bar",
+    "party": "Night out",
+    "other": "Other"
+  },
+  "level": {
+    "all": "All levels",
+    "intermediate": "Intermediate",
+    "confirmed": "Advanced"
+  },
+  "zone": {
+    "1800": "Plagne 1800",
+    "all": "Whole resort",
+    "label": "Area",
+    "aime2000": "Aime 2000",
+    "centre": "Plagne Centre",
+    "village": "Plagne Village",
+    "soleil": "Plagne Soleil",
+    "bellecote": "Plagne Bellecôte",
+    "belleplagne": "Belle Plagne",
+    "montchavin": "Montchavin",
+    "coches": "Les Coches",
+    "montalbert": "Montalbert",
+    "champagny": "Champagny",
+    "toConfirm": "Area to be confirmed"
+  },
+  "home": {
+    "hero": {
+      "title": "On your own tonight? Find your crew.",
+      "subtitle": "Plans and tips from La Plagne's seasonal workers, all in one place."
+    },
+    "entry": {
+      "activities": "Plans",
+      "activitiesHelp": "Outings, drinks, sessions",
+      "questions": "Questions",
+      "questionsHelp": "Practical info and FAQ",
+      "zone": "My area",
+      "zoneEmpty": "Pick your area"
+    },
+    "firstVisit": {
+      "title": "You can read everything without an account.",
+      "text": "We only ask for a nickname when you want to join in.",
+      "dismiss": "Got it"
+    },
+    "today": {
+      "title": "Today",
+      "inZone": "Today in {zone}",
+      "empty": "Nothing planned today yet."
+    },
+    "mine": {
+      "title": "Your next plans"
+    },
+    "greeting": "Hi {pseudo}",
+    "unread_one": "{count} new message",
+    "unread_other": "{count} new messages",
+    "entriesLabel": "Main sections"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "legal": "Legal notice"
+  },
+  "zones": {
+    "title": "Your area",
+    "intro": "Tap your area to see what's happening near you. The rest of the resort stays visible.",
+    "cta": {
+      "empty": "Pick an area",
+      "selected": "See {zone}"
+    },
+    "seeAll": "See the whole resort",
+    "follow": "Follow this area",
+    "followHelp": "Its plans and questions show up first.",
+    "legend": {
+      "selected": "Your area",
+      "activities": "Upcoming plans",
+      "toConfirm": "To be confirmed"
+    },
+    "upcoming_one": "{count} upcoming plan",
+    "upcoming_other": "{count} upcoming plans",
+    "mapLabel": "Map of the resort areas"
+  },
+  "activities": {
+    "title": "Plans",
+    "filter": {
+      "zone": "Area",
+      "date": "Date",
+      "level": "Level",
+      "all": "All",
+      "active": "{count} active filters",
+      "map": "See the area map"
+    },
+    "empty": {
+      "title": "Nothing planned here yet.",
+      "text": "Start the first one!",
+      "cta": "Create a plan"
+    },
+    "loading": "Loading plans",
+    "offline": "No signal. You're seeing plans loaded at {time}.",
+    "count_one": "{count} plan",
+    "count_other": "{count} plans",
+    "error": "Plans didn't load. Check your signal and try again."
+  },
+  "card": {
+    "going": "You're in",
+    "full": "Full",
+    "waitlistOpen": "Waiting list open",
+    "cancelled": "Cancelled",
+    "ended": "Over",
+    "seasonalOnly": "Seasonal workers",
+    "waiting": "Waiting list",
+    "placesLeft_one": "{count} spot left",
+    "placesLeft_other": "{count} spots left",
+    "places_one": "{count} spot",
+    "places_other": "{count} spots"
+  },
+  "activity": {
+    "proposedBy": "Posted by {pseudo}",
+    "when": "When",
+    "where": "Where",
+    "level": "Level",
+    "places": "Spots",
+    "fullValue": "Full, {total} of {total}",
+    "access": {
+      "lockedText": "Only people who joined can see them. Tap \"I'm in\" to get access.",
+      "lockedTitle_one": "{count} going · group chat",
+      "lockedTitle_other": "{count} going · group chat"
+    },
+    "participants": "Who's going",
+    "organizer": "organiser",
+    "you": "you",
+    "chat": {
+      "open": "Open the chat"
+    },
+    "external": {
+      "title": "WhatsApp group",
+      "warning": "In a WhatsApp group, everyone can see everyone's phone number.",
+      "open": "Open the link"
+    },
+    "cta": {
+      "join": "I'm in",
+      "joinHelp": "Just a nickname, nothing else.",
+      "leave": "I'm not coming",
+      "joinWaitlist": "Join the waiting list",
+      "leaveWaitlist": "Leave the waiting list",
+      "going": "You're in",
+      "others": "See other plans"
+    },
+    "status": {
+      "waitlist_one": "Waiting list · you're 1st",
+      "waitlist_other": "Waiting list · you're #{count}"
+    },
+    "waitlist": {
+      "help": "If a spot opens up, you're in automatically. You'll see it here."
+    },
+    "full": {
+      "help_one": "{count} person is already waiting.",
+      "help_other": "{count} people are already waiting."
+    },
+    "cancelled": {
+      "title": "Plan cancelled",
+      "text": "{pseudo} cancelled it: \"{reason}\"",
+      "noReason": "The organiser cancelled it."
+    },
+    "ended": {
+      "title": "It's over.",
+      "text": "The chat stays readable for {count} days, then it closes."
+    },
+    "seasonalOnly": {
+      "title": "Seasonal workers only",
+      "text": "Your holiday account can read it, not join it."
+    },
+    "openToVisitors": "Open to holidaymakers",
+    "report": "Report this plan",
+    "placesValue_one": "{left} left of {total}",
+    "placesValue_other": "{left} left of {total}",
+    "again": "Do it again",
+    "cancel": {
+      "cta": "Cancel the plan",
+      "title": "Cancel the plan?",
+      "text": "People who joined will see it on the plan and in the chat. You can't reopen it, but you can do it again.",
+      "reason": "A word for the group",
+      "confirm": "Cancel the plan"
+    },
+    "cancelledToast": "Plan cancelled. The group has been told.",
+    "missing": {
+      "title": "Plan not found",
+      "text": "It may have been removed by the moderators."
+    },
+    "opening": "Open to",
+    "participantsCount": "{going} of {total}",
+    "remove": "Remove",
+    "removed": "Person removed from the plan.",
+    "timeRange": "{from} to {to}",
+    "joined": "Done, you're in! The group chat is open.",
+    "joinedWaitlist": "You're on the waiting list.",
+    "left": "Done, you're not coming."
+  },
+  "chat": {
+    "system": {
+      "opened": "Chat open! People join by tapping \"I'm in\".",
+      "joined": "{pseudo} is in.",
+      "cancelled": "Plan cancelled. The chat is closed."
+    },
+    "empty": "Say hi, suggest a meeting point.",
+    "input": {
+      "placeholder": "Write to the group",
+      "send": "Send"
+    },
+    "masked": "Message hidden by the moderators.",
+    "closed": "Chat closed. You can read the messages, not write any more.",
+    "removed": {
+      "title": "You no longer have access to this chat.",
+      "text": "You left the plan, or the moderators removed your access.",
+      "cta": "Back to the plan"
+    },
+    "report": "Report this message",
+    "longPressHint": "Long-press a message to report it.",
+    "privacy_one": "Only visible to the person going.",
+    "privacy_other": "Only visible to the {count} people going.",
+    "members_one": "{count} going",
+    "members_other": "{count} going",
+    "participants": "Participants"
+  },
+  "form": {
+    "create": {
+      "title": "New plan",
+      "subtitle": "30 seconds, promise.",
+      "submit": "Post the plan"
+    },
+    "title": {
+      "label": "Title",
+      "placeholder": "E.g. Drinks after work"
+    },
+    "category": {
+      "label": "Category"
+    },
+    "zone": {
+      "label": "Area"
+    },
+    "place": {
+      "label": "Public place",
+      "placeholder": "E.g. Terrace at the gallery",
+      "help": "A bar, the bottom of the slopes, a bus stop. Never a private address."
+    },
+    "date": {
+      "label": "Date",
+      "other": "Another day"
+    },
+    "time": {
+      "label": "Time"
+    },
+    "options": "Options",
+    "level": {
+      "label": "Level"
+    },
+    "places": {
+      "label": "Spots",
+      "unlimited": "No limit",
+      "less": "One spot fewer",
+      "more": "One spot more"
+    },
+    "link": {
+      "label": "External link",
+      "placeholder": "WhatsApp, Instagram link…",
+      "warning": "In a WhatsApp group, everyone can see everyone's phone number."
+    },
+    "visitors": {
+      "label": "Open to holidaymakers",
+      "help": "Holidaymakers with an account will be able to join."
+    },
+    "error": {
+      "required": "{field} is missing.",
+      "title": "Give your plan a title.",
+      "place": "Add a public place.",
+      "time": "This time has already passed.",
+      "summary_one": "{count} field to fix.",
+      "summary_other": "{count} fields to fix.",
+      "category": "Pick a category.",
+      "end": "A plan lasts 24 hours at most.",
+      "link": "The link must start with https://",
+      "timeMissing": "Add a time."
+    },
+    "description": {
+      "label": "Details",
+      "placeholder": "The plan, what to bring"
+    },
+    "end": {
+      "label": "End",
+      "help": "Without an end time, the plan lasts 4 hours."
+    },
+    "privacyNote": "The place, title and details are visible to everyone. The external link, only to people going."
+  },
+  "account": {
+    "title": "Your account",
+    "intro": "A nickname, your area, and you're set. No email, no phone number.",
+    "pseudo": {
+      "label": "Nickname",
+      "help": "Visible to everyone. 3 to 20 characters.",
+      "taken": "{pseudo} is taken. Try {suggestion1} or {suggestion2}.",
+      "invalid": "3 to 20 characters: letters, numbers, dot, underscore.",
+      "takenShort": "{pseudo} is taken.",
+      "suggestions": "Available nicknames"
+    },
+    "zone": {
+      "label": "Your area"
+    },
+    "status": {
+      "label": "You are",
+      "seasonal": "Seasonal worker",
+      "visitor": "On holiday"
+    },
+    "dates": {
+      "from": "Arrival",
+      "to": "Departure",
+      "help": "Your account becomes read-only after you leave.",
+      "tooLong": "Your stay is longer than 3 weeks. Shorten the dates.",
+      "order": "Departure must come after arrival.",
+      "past": "Your departure date has already passed."
+    },
+    "adult": {
+      "_": "I'm 18 or older",
+      "error": "Tick this box to continue. The app is for adults only."
+    },
+    "never": "We never ask for: email, phone number, age, employer.",
+    "captcha": "An anti-bot check runs quietly.",
+    "submit": "Create my account",
+    "error": {
+      "network": "That didn't work. Check your signal and try again."
+    },
+    "recover": {
+      "link": "I already have an account"
+    }
+  },
+  "recovery": {
+    "title": "Your code",
+    "intro": "Write this code down. It's the only way to get your account back if you change phones.",
+    "warning": "We can't send it to you again: we have neither your email nor your number.",
+    "copy": "Copy the code",
+    "confirm": "I've written it down",
+    "continue": "Continue",
+    "showOnce": "This code is shown only once.",
+    "codeLabel": "Your recovery code",
+    "copied": "Copied"
+  },
+  "restore": {
+    "title": "Get my account back",
+    "intro": "Type your nickname and the 8 characters of your recovery code.",
+    "field": "Recovery code",
+    "placeholder": "XXXX XXXX",
+    "submit": "Get my account back",
+    "error": "This nickname and code don't match. Check each character.",
+    "honest": "Without this code, we can't recover your account. You can create a new one.",
+    "new": "Create a new account",
+    "pseudo": "Nickname",
+    "help": "Upper or lower case, it doesn't matter. Spaces don't count.",
+    "tooMany_one": "Too many tries. Try again in {count} minute.",
+    "tooMany_other": "Too many tries. Try again in {count} minutes.",
+    "success": "Account recovered. Welcome back!"
+  },
+  "questions": {
+    "title": "Questions",
+    "search": "Look for info",
+    "tab": {
+      "recent": "Recent",
+      "unanswered": "Unanswered",
+      "resolved": "Solved"
+    },
+    "faq": {
+      "entry": "FAQ",
+      "entryHelp": "Answers to the questions that keep coming up"
+    },
+    "empty": {
+      "title": "No question about \"{query}\".",
+      "text": "Ask it, someone will know.",
+      "cta": "Ask the question"
+    },
+    "ask": "Ask a question",
+    "results_one": "{count} result for \"{query}\"",
+    "results_other": "{count} results for \"{query}\"",
+    "emptyList": "No questions here yet.",
+    "filters": "Question filters",
+    "followedOnly": "Only the questions you follow."
+  },
+  "qcategory": {
+    "housing": "Housing",
+    "transport": "Transport",
+    "work": "Work",
+    "health": "Health",
+    "daily": "Everyday life",
+    "deals": "Good deals"
+  },
+  "qcard": {
+    "noAnswer": "Unanswered",
+    "resolved": "Solved",
+    "answers_one": "{count} answer",
+    "answers_other": "{count} answers"
+  },
+  "ask": {
+    "title": {
+      "_": "New question",
+      "label": "Your question",
+      "placeholder": "E.g. A laundrette open on Sundays?"
+    },
+    "similar": "These look similar. The answer may already be there.",
+    "noSimilar": "No similar question. You're the first to ask.",
+    "detail": {
+      "label": "Details",
+      "placeholder": "Anything that helps people answer"
+    },
+    "submit": "Post the question",
+    "limit": {
+      "_": "You've asked {count} questions today. Come back tomorrow, or look in the FAQ.",
+      "faq": "Open the FAQ"
+    },
+    "error": {
+      "title": "Write your question in one sentence (at least 8 characters)."
+    },
+    "seasonalOnly": "Asking questions is for seasonal workers. You can read everything and follow questions.",
+    "done": "Question posted. You're following it: answers will show up in your profile."
+  },
+  "question": {
+    "askedBy": "Asked by {pseudo}",
+    "follow": "Follow",
+    "following": "Following",
+    "useful": "Helpful",
+    "resolve": "Mark as solved",
+    "resolvedBy": "Answer picked by {pseudo}",
+    "resolved": "Solved",
+    "comment": "Comment",
+    "answer": {
+      "placeholder": "Your answer",
+      "submit": "Answer",
+      "masked": "Answer hidden by the moderators.",
+      "maskedReports": "Answer hidden after several reports."
+    },
+    "noAnswer": {
+      "title": "No answer yet.",
+      "text": "Follow the question to find it in your profile."
+    },
+    "answers_one": "{count} answer",
+    "answers_other": "{count} answers",
+    "chosen": "Picked answer",
+    "commentForm": {
+      "masked": "Comment hidden by the moderators.",
+      "placeholder": "Your comment",
+      "send": "Send the comment"
+    },
+    "meta": "Asked by {pseudo} · {zone} · {ago} ago",
+    "missing": "Question not found",
+    "visitorNoAnswer": "Answering is for seasonal workers. You can vote \"Helpful\" and follow the question."
+  },
+  "faq": {
+    "title": "FAQ",
+    "intro": "Answers pinned by the moderators. Nothing there? Ask your question.",
+    "pinned": "Pinned",
+    "updated": "Updated on {date}"
+  },
+  "profile": {
+    "title": "Profile",
+    "zone": "Your area",
+    "status": {
+      "seasonal": "Seasonal worker",
+      "visitor": "On holiday until {date}"
+    },
+    "visitor": {
+      "help": "You can join plans and chat. Creating is for seasonal workers."
+    },
+    "subscriptions": {
+      "_": "Following",
+      "zones": "Areas you follow",
+      "questions": "Questions you follow",
+      "none": "None"
+    },
+    "myActivities": {
+      "_": "My plans",
+      "limit": "{count} of {max} going",
+      "empty": "No plans yet.",
+      "organizer": "you're organising"
+    },
+    "language": {
+      "_": "Language",
+      "soon": "English, coming soon",
+      "fr": "Français",
+      "en": "English"
+    },
+    "recovery": {
+      "_": "Recovery code",
+      "help": "It isn't shown any more. If you lost it, keep this phone.",
+      "newTitle": "New code?",
+      "newText": "The old code will stop working. The new one is shown only once.",
+      "new": "Generate a new code"
+    },
+    "delete": {
+      "_": "Delete my account",
+      "help": "Everything is erased: nickname, messages, answers, plans.",
+      "confirmTitle": "Delete your account?",
+      "confirmText": "Your nickname, messages, answers and the plans you organise are erased for good. Nothing can be recovered.",
+      "confirm": "Delete for good"
+    },
+    "guest": {
+      "title": "You don't have an account",
+      "text": "You can read everything without an account. You need one to join, create or ask a question.",
+      "create": "Create my account",
+      "restore": "Get my account back"
+    },
+    "banned": "Your account is suspended by the moderators. You can read everything, but not post.",
+    "account": "Account",
+    "notifications": {
+      "_": "Notifications",
+      "help": "Chat, answers to your questions, plan changes."
+    }
+  },
+  "expired": {
+    "banner": "Your stay is over: you can read everything, but not post any more.",
+    "disabled": "Stay over"
+  },
+  "report": {
+    "title": "Report",
+    "intro": "Tell us what's wrong. The person won't know it was you.",
+    "reason": {
+      "spam": "Spam or ads",
+      "offensive": "Insulting or hateful",
+      "danger": "Dangerous or illegal",
+      "private": "Personal info",
+      "other": "Something else"
+    },
+    "submit": "Send the report",
+    "done": "Thanks. The moderators are looking. The content stays visible meanwhile."
+  },
+  "external": {
+    "sheet": {
+      "title": "You're leaving Enjoy",
+      "text": "In a WhatsApp group, everyone can see everyone's phone number.",
+      "open": "Open anyway"
+    }
+  },
+  "admin": {
+    "title": "Moderation",
+    "tab": {
+      "reports": "Reports",
+      "faq": "FAQ",
+      "banned": "Banned"
+    },
+    "report": {
+      "reason": "Reason: {reason}",
+      "count_one": "{count} report",
+      "count_other": "{count} reports",
+      "gone": "content already deleted",
+      "hidden": "Hidden"
+    },
+    "action": {
+      "hide": "Hide",
+      "delete": "Delete",
+      "ban": "Ban",
+      "unhide": "Unhide",
+      "dismiss": "Nothing wrong, dismiss",
+      "unban": "Unban"
+    },
+    "empty": {
+      "title": "Nothing to moderate.",
+      "text": "Good news. Come back later."
+    },
+    "faq": {
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "add": "Add an entry",
+      "adminOnly": "Only admins edit the FAQ.",
+      "question": "Question",
+      "answer": "Answer",
+      "saved": "FAQ entry saved.",
+      "deleted": "FAQ entry deleted.",
+      "pinned": "Entry pinned.",
+      "unpinned": "Entry unpinned."
+    },
+    "type": {
+      "message": "Message",
+      "answer": "Answer",
+      "activity": "Plan",
+      "question": "Question",
+      "comment": "Comment"
+    },
+    "forbidden": "This page is for moderators only.",
+    "done": {
+      "hide": "Content hidden. It stays in the database, invisible.",
+      "unhide": "Content visible again.",
+      "delete": "Content deleted.",
+      "ban": "Account banned. It can't post anything any more.",
+      "unban": "Account unbanned.",
+      "dismiss": "Report dismissed."
+    },
+    "confirm": {
+      "deleteTitle": "Delete this content?",
+      "deleteText": "It's gone for good. To keep it in the database without showing it, choose Hide instead.",
+      "banTitle": "Ban {pseudo}?",
+      "banText": "The account will still read everything but won't be able to write. The action is logged."
+    },
+    "banned": {
+      "empty": "No banned accounts."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy",
+      "intro": "The short version, no jargon.",
+      "keep": "What we keep",
+      "keepText": "Your nickname, your area, your status, your stay dates if you're on holiday, and what you post.",
+      "never": "What we never ask for",
+      "neverText": "No email, no phone number, no age, no employer.",
+      "who": "Who sees what",
+      "delete": "Delete your account",
+      "deleteText": "From your profile, in one tap. Everything linked to your account is erased.",
+      "rows": {
+        "pseudo": "Your nickname",
+        "pseudoWho": "Everyone",
+        "posts": "Your plans and questions",
+        "postsWho": "Everyone",
+        "participants": "Who's going to a plan",
+        "participantsWho": "Logged-in people going",
+        "chat": "A plan's chat",
+        "chatWho": "Logged-in people going",
+        "dates": "Your stay dates",
+        "datesWho": "Only you",
+        "code": "Your recovery code",
+        "codeWho": "Nobody, not even us"
+      },
+      "hosting": "Where the data lives",
+      "hostingText": "In the European Union. Messages, sign-ups and inactive accounts are erased at the end of each season."
+    },
+    "mentions": {
+      "title": "Legal notice",
+      "editorLabel": "Publisher",
+      "editor": "Arthur [full name to be added]",
+      "hostLabel": "Host",
+      "host": "[to be added]",
+      "contactLabel": "Contact",
+      "contact": "[to be added]"
+    }
+  },
+  "banner": {
+    "offline": "No signal. What you see may be a little old.",
+    "success": {
+      "reported": "Thanks. The moderators are looking."
+    },
+    "privacy": "Your nickname is visible to everyone. Nothing else."
+  },
+  "v0": {
+    "title": "Find your group",
+    "intro": "Tap your area to join the group of seasonal workers who work and live there.",
+    "noLink": "No group for this area yet.",
+    "open": "Join the {zone} group",
+    "selected": "{zone}",
+    "external": "The link opens in another app. In a WhatsApp group, everyone can see everyone's phone number.",
+    "general": "The whole-resort group",
+    "qr": {
+      "title": "QR code to print",
+      "text": "Scan to open Enjoy.",
+      "print": "Print"
+    },
+    "loadError": "The links didn't load. Check your signal and try again.",
+    "soon": "Coming soon: seasonal workers' plans and questions, right here.",
+    "privacy": "This page collects nothing: no account, no cookie, no analytics."
+  },
+  "status": {
+    "seasonal": "seasonal worker",
+    "visitor": "on holiday"
+  },
+  "errors": {
+    "unknown": "That didn't work. Try again in a moment.",
+    "network": "No signal. Try again when you have coverage.",
+    "activity_limit": "You already have {count} plans going. Finish or cancel one to create another.",
+    "question_limit": "You've asked enough questions for today. Come back tomorrow, or look in the FAQ.",
+    "answer_limit": "You've answered a lot today. Come back tomorrow.",
+    "chat_rate_limit": "Easy: wait a minute before sending more messages.",
+    "starts_in_past": "This time has already passed.",
+    "starts_too_far": "A plan can be posted at most 60 days ahead.",
+    "seasonal_only": "Seasonal workers only.",
+    "activity_cancelled": "This plan is cancelled.",
+    "activity_ended": "This plan is over.",
+    "removed": "You no longer have access to this plan.",
+    "organizer_cannot_leave": "You're the organiser: cancel the plan instead of leaving it.",
+    "not_allowed": "Your account can't do that.",
+    "auth_required": "You need an account to do that.",
+    "not_found": "Not found. It may have been removed.",
+    "captcha": "The anti-bot check failed. Try again.",
+    "pseudo_taken": "This nickname is taken.",
+    "stay_too_long": "Your stay is longer than 3 weeks.",
+    "stay_in_past": "Your departure date has already passed."
+  },
+  "time": {
+    "ago": {
+      "min_one": "{count} min",
+      "min_other": "{count} min",
+      "h_one": "{count} h",
+      "h_other": "{count} h",
+      "d_one": "{count} day",
+      "d_other": "{count} days"
+    }
+  },
+  "notif": {
+    "title": "Notifications",
+    "intro": "What's new in your plans and questions.",
+    "push": {
+      "title": "On your phone",
+      "enable": "Turn on notifications",
+      "disable": "Turn off notifications",
+      "install": "On iPhone, first add Enjoy to your home screen (Share, then Add to Home Screen), then open it from the icon.",
+      "unsupported": "This browser can't receive notifications. The badges in the app will still let you know.",
+      "denied": "Notifications are blocked in your browser settings. The badges in the app will still let you know.",
+      "privacy": "A notification only shows the title of the plan or question, never the text of messages."
+    },
+    "inbox": "What's new",
+    "markAll": "Mark all as read",
+    "empty": "Nothing new for now.",
+    "unread": "Unread",
+    "unreadCount_one": "{count} new item",
+    "unreadCount_other": "{count} new items",
+    "kind": {
+      "chat_one": "New message",
+      "chat_other": "{count} new messages",
+      "answer_one": "New answer",
+      "answer_other": "{count} new answers",
+      "cancelled": "Plan cancelled",
+      "changed": "Plan updated",
+      "promoted": "A spot opened up: you're in!"
+    }
+  }
+}

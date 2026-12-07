@@ -21,7 +21,10 @@ export function FaqPage() {
       <Header back={<BackButton to="/questions" label={t('nav.questions')} />} title={t('faq.title')} sub={t('faq.intro')} size="m" />
       <div className="screen__body">
         {QCATEGORIES.map((c) => {
-          const list = items.filter((f) => f.category === c);
+          // Entrées dans la langue de l'interface ; à défaut, en français.
+          const inCat = items.filter((f) => f.category === c);
+          const mine = inCat.filter((f) => f.lang === (i18n.language === 'en' ? 'en' : 'fr'));
+          const list = mine.length ? mine : inCat.filter((f) => f.lang === 'fr');
           if (!list.length) return null;
           const isOpen = open === c;
           return (

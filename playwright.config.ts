@@ -7,8 +7,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:4173', trace: 'off' },
-  projects: [{ name: 'mobile', use: { ...devices['Pixel 7'] } }],
+  use: { baseURL: 'http://localhost:4173', trace: 'off', locale: 'fr-FR' },
+  projects: [{ name: 'mobile', use: { ...devices['Pixel 7'], locale: 'fr-FR' } }],
   webServer: {
     command: 'npm run -s build:demo && npx vite preview --outDir dist-demo --port 4173 --strictPort',
     url: 'http://localhost:4173',
