@@ -24,6 +24,7 @@ import { QuestionsPage } from '../features/questions/QuestionsPage';
 import { AskPage } from '../features/questions/AskPage';
 import { QuestionDetailPage } from '../features/questions/QuestionDetailPage';
 import { FaqPage } from '../features/questions/FaqPage';
+import { AdminPage } from '../features/moderation/AdminPage';
 
 export function AppV1({ api: given }: { api?: Api | null }) {
   const { t } = useTranslation();
@@ -58,6 +59,7 @@ export function AppV1({ api: given }: { api?: Api | null }) {
           <Route path="/questions/:id" element={<QuestionDetailPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/profil" element={<ProfilePage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />
           <Route path="/compte/retrouver" element={<RestorePage />} />

@@ -613,12 +613,17 @@
     "report": {
       "reason": "Motif : {reason}",
       "count_one": "{count} signalement",
-      "count_other": "{count} signalements"
+      "count_other": "{count} signalements",
+      "gone": "contenu déjà supprimé",
+      "hidden": "Masqué"
     },
     "action": {
       "hide": "Masquer",
       "delete": "Supprimer",
-      "ban": "Bannir"
+      "ban": "Bannir",
+      "unhide": "Démasquer",
+      "dismiss": "Rien à signaler, classer",
+      "unban": "Débannir"
     },
     "empty": {
       "title": "Rien à modérer.",
@@ -627,12 +632,39 @@
     "faq": {
       "pin": "Épingler",
       "unpin": "Désépingler",
-      "add": "Ajouter une entrée"
+      "add": "Ajouter une entrée",
+      "adminOnly": "Seuls les admins modifient la FAQ.",
+      "question": "Question",
+      "answer": "Réponse",
+      "saved": "Entrée de FAQ enregistrée.",
+      "deleted": "Entrée de FAQ supprimée.",
+      "pinned": "Entrée épinglée.",
+      "unpinned": "Entrée désépinglée."
     },
     "type": {
       "message": "Message",
       "answer": "Réponse",
-      "activity": "Activité"
+      "activity": "Activité",
+      "question": "Question",
+      "comment": "Commentaire"
+    },
+    "forbidden": "Cette page est réservée à la modération.",
+    "done": {
+      "hide": "Contenu masqué. Il reste en base, invisible.",
+      "unhide": "Contenu de nouveau visible.",
+      "delete": "Contenu supprimé.",
+      "ban": "Compte banni. Il ne peut plus rien publier.",
+      "unban": "Compte débanni.",
+      "dismiss": "Signalement classé."
+    },
+    "confirm": {
+      "deleteTitle": "Supprimer ce contenu ?",
+      "deleteText": "Il disparaît pour de bon. Pour le garder en base sans l'afficher, choisis plutôt Masquer.",
+      "banTitle": "Bannir {pseudo} ?",
+      "banText": "Le compte pourra tout lire mais plus rien écrire. L'action est notée dans le journal."
+    },
+    "banned": {
+      "empty": "Aucun compte banni."
     }
   },
   "legal": {
