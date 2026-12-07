@@ -169,3 +169,7 @@ export type NotificationKind = 'chat' | 'answer' | 'cancelled' | 'changed' | 'pr
 export type AppNotification = { id: string; kind: NotificationKind; ref_id: string; title: string; count: number; updated_at: string; read_at: string | null };
 
 export type CategoryRow = { id: string; name_fr: string; name_en: string; icon: string | null; sort: number; active: boolean; builtin: boolean };
+
+export type MyAvailability = { days: string[]; visible: boolean };
+export type FreePerson = { user_id: string; pseudo: string; zone_id: string; level: string | null };
+export type Suggestion = { day: string; n: number };

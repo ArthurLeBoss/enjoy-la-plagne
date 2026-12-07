@@ -14,6 +14,7 @@ import type { Activity, ActivityFilter } from '../../data/types';
 import { ActivityCard, ActivityCardSkeleton } from './ActivityCard';
 import { activeCount, readFilter, writeFilter } from './filters';
 import { useMine } from './useMine';
+import { SuggestionCard } from '../availability/SuggestionCard';
 
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; items: Activity[] };
 const LAST = 'enjoy.activities.loadedAt';
@@ -97,6 +98,7 @@ export function ActivitiesPage() {
           <div className="mobile-only stack stack--s">{filters}</div>
           {!online && loadedAt ? <Banner kind="offline">{t('activities.offline', { time: formatTime(loadedAt) })}</Banner> : null}
           {expired ? <Banner kind="readonly">{t('expired.banner')}</Banner> : null}
+          <SuggestionCard />
           {load.status === 'loading' ? (
             <div className="stack" role="status" aria-live="polite">
               <span className="sr-only">{t('activities.loading')}</span>

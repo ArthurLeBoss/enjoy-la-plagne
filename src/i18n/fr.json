@@ -10,7 +10,8 @@
     "questions": "Questions",
     "profile": "Profil",
     "create": "Créer",
-    "label": "Navigation principale"
+    "label": "Navigation principale",
+    "availability": "Dispos"
   },
   "common": {
     "back": "Retour",
@@ -805,5 +806,36 @@
       "changed": "Sortie modifiée",
       "promoted": "Une place s'est libérée : tu viens !"
     }
+  },
+  "dispos": {
+    "title": "Mes dispos",
+    "intro": "Coche les jours où tu es libre. Rien n'est visible tant que tu ne l'as pas décidé.",
+    "profileHelp": "Tes jours libres, visibles seulement si tu le veux.",
+    "visible": {
+      "label": "Me rendre visible les jours cochés",
+      "on": "Visible : ton pseudo, ta zone et ton niveau apparaissent dans « Qui est libre ».",
+      "off": "Privé : personne ne voit tes dispos."
+    },
+    "mine": "Mes jours libres",
+    "level": "Ton niveau",
+    "levelNone": "Pas précisé",
+    "who": "Qui est libre",
+    "whoPrivacy": "Seules les personnes qui ont choisi d'être visibles apparaissent ici.",
+    "nobody": "Personne de visible ce jour-là pour l'instant.",
+    "propose": "Proposer une sortie ce jour-là",
+    "consent": {
+      "title": "Te rendre visible ?",
+      "text": "Texte de consentement à faire valider avant la mise en ligne.",
+      "what": "Ton pseudo, ta zone et ton niveau s'affichent pour les jours que tu coches.",
+      "who": "Seuls les comptes connectés les voient.",
+      "undo": "Tu peux tout cacher d'un geste, et tout est effacé en fin de saison.",
+      "accept": "Oui, me rendre visible",
+      "refuse": "Non, rester privé"
+    }
+  },
+  "suggest": {
+    "text_one": "{count} personne de ton niveau est libre {day}",
+    "text_other": "{count} personnes de ton niveau sont libres {day}",
+    "cta": "Proposer une sortie"
   }
 }

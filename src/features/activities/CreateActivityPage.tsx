@@ -46,6 +46,15 @@ export function CreateActivityPage() {
   const [created, setCreated] = useState<Activity | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // Suggestion (V2) : jour prérempli.
+  const jour = sp.get('jour');
+  useEffect(() => {
+    if (jour && /^\d{4}-\d{2}-\d{2}$/.test(jour) && jour >= today) {
+      setDayMode(jour === today ? 'today' : jour === addDays(today, 1) ? 'tomorrow' : 'other');
+      setDay(jour);
+    }
+  }, [jour, today]);
+
   // « Refaire » : on reprend une sortie passée, sans sa date.
   const from = sp.get('depuis');
   useEffect(() => {

@@ -129,6 +129,7 @@ export function ProfilePage() {
             <ListRow icon="pin" label={t('profile.subscriptions.zones')} value={zones.length ? zones.join(', ') : t('profile.subscriptions.none')} to="/zones" />
             <ListRow icon="q" label={t('profile.subscriptions.questions')} value={String(followedQ)} to="/questions?suivies=1" />
             <ListRow icon="map" label={t('profile.zone')} value={t(`zone.${p.zone_id}`)} to="/zones" />
+            {isEnabled('v2Availability') ? <ListRow icon="cal" label={t('dispos.title')} help={t('dispos.profileHelp')} to="/dispos" /> : null}
           </div>
         </section>
 

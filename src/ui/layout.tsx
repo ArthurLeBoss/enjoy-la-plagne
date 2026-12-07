@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from './Icon';
 import { IconButton } from './primitives';
+import { isEnabled } from '../flags';
 
 function Ridge() {
   return (
@@ -62,12 +63,18 @@ const NAV: Array<[string, IconName, string]> = [
   ['/profil', 'user', 'nav.profile']
 ];
 
+/** Onglets : la V2 ajoute « Dispos » (le brief prévoit la place dans la barre du bas). */
+function navItems(): Array<[string, IconName, string]> {
+  return isEnabled('v2Availability') ? [...NAV.slice(0, 3), ['/dispos', 'cal', 'nav.availability'], NAV[3] as [string, IconName, string]] : NAV;
+}
+
 export function BottomNav({ badges = {} }: { badges?: Record<string, number> }) {
   const { t } = useTranslation();
+  const items = navItems();
   return (
     <nav className="bottom-nav" aria-label={t('nav.label')}>
-      <div className="bottom-nav__inner">
-        {NAV.map(([to, icon, key]) => (
+      <div className="bottom-nav__inner" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+        {items.map(([to, icon, key]) => (
           <NavLink key={to} to={to} end={to === '/'}>
             {({ isActive }) => (
               <>
@@ -92,7 +99,7 @@ export function TopBar({ onCreate }: { onCreate?: () => void }) {
       <div className="topbar__inner">
         <Link to="/" className="topbar__brand">{t('app.name')} · {t('app.station')}</Link>
         <nav aria-label={t('nav.label')}>
-          {NAV.map(([to, , key]) => (
+          {navItems().map(([to, , key]) => (
             <NavLink key={to} to={to} end={to === '/'}>{t(key)}</NavLink>
           ))}
         </nav>

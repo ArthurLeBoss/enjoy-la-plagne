@@ -277,6 +277,23 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     unban: (userId) => rpc('unban_user', { p_user: userId }),
     bannedUsers: () => rpc('banned_users'),
 
+    // ---- Dispos et suggestions (V2)
+    async myAvailability() {
+      const me = await uid();
+      if (!me) return { days: [], visible: false };
+      const days = check(await sb.from('availability').select('day').eq('user_id', me).order('day')) as Array<{ day: string }>;
+      const pref = check(await sb.from('availability_prefs').select('visible').eq('user_id', me).maybeSingle()) as { visible: boolean } | null;
+      return { days: days.map((d) => d.day), visible: !!pref?.visible };
+    },
+    async setAvailabilityDay(day, on) {
+      const me = await uid();
+      if (on) check(await sb.from('availability').upsert({ user_id: me, day }));
+      else check(await sb.from('availability').delete().eq('user_id', me ?? '').eq('day', day));
+    },
+    setAvailabilityVisible: (on) => rpc('set_availability_visible', { p_visible: on }),
+    freeOn: (day, zone, level) => rpc('free_on', { p_day: day, p_zone: zone, p_level: level }),
+    suggestions: () => rpc('availability_suggestions'),
+
     // ---- Catégories
     async categories() {
       return check(await sb.from('categories').select('id,name_fr,name_en,icon,sort,active,builtin').order('sort')) as never;

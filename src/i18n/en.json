@@ -10,7 +10,8 @@
     "questions": "Questions",
     "profile": "Profile",
     "create": "Create",
-    "label": "Main navigation"
+    "label": "Main navigation",
+    "availability": "Free days"
   },
   "common": {
     "back": "Back",
@@ -805,5 +806,36 @@
       "changed": "Plan updated",
       "promoted": "A spot opened up: you're in!"
     }
+  },
+  "dispos": {
+    "title": "My free days",
+    "intro": "Tick the days you're free. Nothing is visible until you decide.",
+    "profileHelp": "Your free days, visible only if you want.",
+    "visible": {
+      "label": "Make me visible on the ticked days",
+      "on": "Visible: your nickname, area and level show up in \"Who's free\".",
+      "off": "Private: nobody sees your free days."
+    },
+    "mine": "My free days",
+    "level": "Your level",
+    "levelNone": "Not set",
+    "who": "Who's free",
+    "whoPrivacy": "Only people who chose to be visible show up here.",
+    "nobody": "Nobody visible that day yet.",
+    "propose": "Suggest a plan that day",
+    "consent": {
+      "title": "Make yourself visible?",
+      "text": "Consent text to be approved before going live.",
+      "what": "Your nickname, area and level are shown for the days you tick.",
+      "who": "Only logged-in accounts can see them.",
+      "undo": "You can hide everything in one tap, and it's all erased at the end of the season.",
+      "accept": "Yes, make me visible",
+      "refuse": "No, stay private"
+    }
+  },
+  "suggest": {
+    "text_one": "{count} person at your level is free {day}",
+    "text_other": "{count} people at your level are free {day}",
+    "cta": "Suggest a plan"
   }
 }

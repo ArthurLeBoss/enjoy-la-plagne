@@ -47,7 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   // Onglets avec barre du bas. Le détail d'une activité, le chat et les formulaires la remplacent.
   const p = location.pathname;
-  const tab = p === '/' || p === '/activites' || p === '/questions' || p === '/profil' || p === '/faq' || p === '/zones';
+  const tab = p === '/' || p === '/activites' || p === '/questions' || p === '/profil' || p === '/faq' || p === '/zones' || p === '/dispos';
   // Créer : caché pour les vacanciers (ils ne créent rien) et les séjours terminés.
   const showCreate = tab && !expired && (!profile || canPublish);
   const openCreate = () => requireAccount(() => setMenu(true));

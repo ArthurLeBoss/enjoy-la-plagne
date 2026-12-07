@@ -1,7 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
   Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
-  AppNotification, NotificationKind, CategoryRow
+  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -104,6 +104,12 @@ export interface Api {
   ban(userId: string, reason: string | null): Promise<void>;
   unban(userId: string): Promise<void>;
   bannedUsers(): Promise<BannedUser[]>;
+  // Dispos et suggestions (V2)
+  myAvailability(): Promise<MyAvailability>;
+  setAvailabilityDay(day: string, on: boolean): Promise<void>;
+  setAvailabilityVisible(on: boolean): Promise<void>;
+  freeOn(day: string, zone: string | null, level: string | null): Promise<FreePerson[]>;
+  suggestions(): Promise<Suggestion[]>;
   // Catégories (V1.5, gérées par un admin)
   categories(): Promise<CategoryRow[]>;
   saveCategory(c: Omit<CategoryRow, 'builtin'>, isNew: boolean): Promise<void>;

@@ -5,6 +5,7 @@ import type { Api } from '../data/api';
 import { resolveApi } from '../data';
 import { SessionProvider } from '../session/SessionProvider';
 import { CategoriesProvider } from '../domain/categories';
+import { isEnabled } from '../flags';
 import { Shell } from './Shell';
 import { Screen } from '../ui/layout';
 import { EmptyState } from '../ui/primitives';
@@ -28,6 +29,8 @@ const QuestionDetailPage = lazy(() => import('../features/questions/QuestionDeta
 const FaqPage = lazy(() => import('../features/questions/FaqPage').then((m) => ({ default: m.FaqPage })));
 const AdminPage = lazy(() => import('../features/moderation/AdminPage').then((m) => ({ default: m.AdminPage })));
 const NotificationsPage = lazy(() => import('../features/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+
+const AvailabilityPage = lazy(() => import('../features/availability/AvailabilityPage').then((m) => ({ default: m.AvailabilityPage })));
 
 export function AppV1({ api: given }: { api?: Api | null }) {
   const { t } = useTranslation();
@@ -66,6 +69,7 @@ export function AppV1({ api: given }: { api?: Api | null }) {
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/profil/notifications" element={<NotificationsPage />} />
+          {isEnabled('v2Availability') ? <Route path="/dispos" element={<AvailabilityPage />} /> : null}
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />
           <Route path="/compte/retrouver" element={<RestorePage />} />

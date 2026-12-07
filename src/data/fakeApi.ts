@@ -49,6 +49,8 @@ export type FakeState = {
   push: Set<string>;
   notifs: Array<AppNotification & { user: string }>;
   categories: CategoryRow[];
+  avail: Array<{ user: string; day: string }>;
+  availVisible: Set<string>;
   settings: Record<string, number>;
   failNext: string | null;
 };
@@ -56,7 +58,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), avail: [], availVisible: new Set(), settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -472,6 +474,40 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
     async bannedUsers(): Promise<BannedUser[]> {
       if (!isMod()) throw new ApiError('not_allowed');
       return s.profiles.filter((p) => p.banned_at).map((p) => ({ id: p.id, pseudo: p.pseudo, banned_at: p.banned_at as string, ban_reason: null }));
+    },
+    async myAvailability() {
+      return { days: s.avail.filter((a) => a.user === sess.me).map((a) => a.day).sort(), visible: !!sess.me && s.availVisible.has(sess.me) };
+    },
+    async setAvailabilityDay(day, on) {
+      const p = canWrite();
+      s.avail = s.avail.filter((a) => !(a.user === p.id && a.day === day));
+      if (on) s.avail.push({ user: p.id, day });
+    },
+    async setAvailabilityVisible(on) {
+      const p = canWrite();
+      if (on) s.availVisible.add(p.id); else s.availVisible.delete(p.id);
+    },
+    async freeOn(day, zone, level) {
+      if (!sess.me) return [];
+      return s.avail
+        .filter((a) => a.day === day && s.availVisible.has(a.user))
+        .map((a) => s.profiles.find((p) => p.id === a.user))
+        .filter((p): p is Profile => !!p && !p.banned_at && (!zone || p.zone_id === zone) && (!level || p.level === level || p.level === 'all'))
+        .map((p) => ({ user_id: p.id, pseudo: p.pseudo, zone_id: p.zone_id, level: p.level }));
+    },
+    async suggestions() {
+      const me = s.profiles.find((p) => p.id === sess.me);
+      if (!me) return [];
+      const today = localDay(s.now());
+      const out: Array<{ day: string; n: number }> = [];
+      for (let i = 0; i < 7; i++) {
+        const day = addDays(today, i);
+        const n = new Set(s.avail.filter((a) => a.day === day && a.user !== me.id && s.availVisible.has(a.user))
+          .filter((a) => { const p = s.profiles.find((x) => x.id === a.user); return !!p && !p.banned_at && (!me.level || me.level === 'all' || p.level === me.level || p.level === 'all'); })
+          .map((a) => a.user)).size;
+        if (n >= 2) out.push({ day, n });
+      }
+      return out;
     },
     async categories() {
       return s.categories.filter((c) => c.active || isMod()).sort((a, b) => a.sort - b.sort).map((c) => ({ ...c }));

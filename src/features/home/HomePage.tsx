@@ -9,6 +9,7 @@ import { ActivityCard, ActivityCardSkeleton } from '../activities/ActivityCard';
 import { useMine } from '../activities/useMine';
 import { storedZone } from '../activities/filters';
 import type { Activity } from '../../data/types';
+import { SuggestionCard } from '../availability/SuggestionCard';
 
 const FIRST = 'enjoy.firstVisitDone';
 
@@ -44,6 +45,7 @@ export function HomePage() {
         ) : null}
         {s.expired ? <Banner kind="readonly">{t('expired.banner')}</Banner> : null}
 
+        <SuggestionCard />
         {next.length ? (
           <section className="stack stack--s">
             <SectionTitle right={<Link to="/profil">{t('common.seeAll')}</Link>}>{t('home.mine.title')}</SectionTitle>
