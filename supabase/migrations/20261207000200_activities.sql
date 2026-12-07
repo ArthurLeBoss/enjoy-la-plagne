@@ -243,9 +243,10 @@ begin
   end if;
   select count(*) into going from public.activity_members where activity_id = p_id and state = 'going';
   new_state := case when a.capacity is null or going < a.capacity then 'going' else 'waitlist' end;
+  -- clock_timestamp() : l'heure réelle d'arrivée départage la liste d'attente, même dans une transaction.
   insert into public.activity_members (activity_id, user_id, state, joined_at, updated_at)
-  values (p_id, uid, new_state, now(), now())
-  on conflict (activity_id, user_id) do update set state = excluded.state, joined_at = now(), updated_at = now();
+  values (p_id, uid, new_state, clock_timestamp(), now())
+  on conflict (activity_id, user_id) do update set state = excluded.state, joined_at = clock_timestamp(), updated_at = now();
   if new_state = 'going' then perform public.chat_system(p_id, 'joined', uid); end if;
   perform public.refresh_activity_counts(p_id);
   return new_state;

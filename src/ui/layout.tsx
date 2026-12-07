@@ -127,19 +127,22 @@ export function CtaBar({ children, help }: { children: ReactNode; help?: ReactNo
 export function Sheet({ title, onClose, children, labelledBy }: { title?: ReactNode; onClose: () => void; children: ReactNode; labelledBy?: string }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  // Focus posé une seule fois à l'ouverture, rendu à l'élément d'origine à la fermeture.
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
-    const first = ref.current?.querySelector<HTMLElement>('button, a, input, textarea, select');
+    const first = ref.current?.querySelector<HTMLElement>('input, textarea, select, button:not([aria-label]), a, button');
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeRef.current();
     };
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
-  }, [onClose]);
+  }, []);
   return (
     <div className="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={labelledBy ?? 'sheet-title'} className="sheet">

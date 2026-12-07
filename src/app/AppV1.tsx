@@ -15,6 +15,10 @@ import { RestorePage } from '../features/account/RestorePage';
 import { LegalNoticePage, PrivacyPage } from '../pages/LegalPages';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { QrPage } from '../v0/QrPage';
+import { ActivitiesPage } from '../features/activities/ActivitiesPage';
+import { ActivityDetailPage } from '../features/activities/ActivityDetailPage';
+import { CreateActivityPage } from '../features/activities/CreateActivityPage';
+import { ZonesPage } from '../features/zones/ZonesPage';
 
 export function AppV1({ api: given }: { api?: Api | null }) {
   const { t } = useTranslation();
@@ -39,6 +43,10 @@ export function AppV1({ api: given }: { api?: Api | null }) {
       <Shell>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/zones" element={<ZonesPage />} />
+          <Route path="/activites" element={<ActivitiesPage />} />
+          <Route path="/activites/nouvelle" element={<CreateActivityPage />} />
+          <Route path="/activites/:id" element={<ActivityDetailPage />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />

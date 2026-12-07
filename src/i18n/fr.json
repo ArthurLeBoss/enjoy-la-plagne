@@ -43,7 +43,8 @@
       "title": "App pas encore branchée",
       "text": "Il manque la connexion à la base. Les écrans arrivent dès qu'elle est réglée."
     },
-    "demo": "Démo"
+    "demo": "Démo",
+    "yesterday": "Hier"
   },
   "create": {
     "menu": {
@@ -113,7 +114,8 @@
     },
     "today": {
       "title": "Aujourd'hui",
-      "inZone": "Aujourd'hui à {zone}"
+      "inZone": "Aujourd'hui à {zone}",
+      "empty": "Rien de prévu aujourd'hui pour l'instant."
     },
     "mine": {
       "title": "Tes prochaines sorties"
@@ -153,7 +155,8 @@
       "date": "Date",
       "level": "Niveau",
       "all": "Tout",
-      "active": "{count} filtres actifs"
+      "active": "{count} filtres actifs",
+      "map": "Voir le schéma des zones"
     },
     "empty": {
       "title": "Rien de prévu ici pour l'instant.",
@@ -163,7 +166,8 @@
     "loading": "Chargement des sorties",
     "offline": "Pas de réseau. Tu vois les sorties chargées à {time}.",
     "count_one": "{count} sortie",
-    "count_other": "{count} sorties"
+    "count_other": "{count} sorties",
+    "error": "Les sorties n'ont pas chargé. Vérifie ton réseau et réessaie."
   },
   "card": {
     "going": "Tu viens",
@@ -223,11 +227,12 @@
     },
     "cancelled": {
       "title": "Sortie annulée",
-      "text": "{pseudo} l'a annulée : « {reason} »"
+      "text": "{pseudo} l'a annulée : « {reason} »",
+      "noReason": "L'organisateur l'a annulée."
     },
     "ended": {
       "title": "C'est passé.",
-      "text": "Le chat reste lisible 7 jours, puis il se ferme."
+      "text": "Le chat reste lisible {count} jours, puis il se ferme."
     },
     "seasonalOnly": {
       "title": "Réservée aux saisonniers",
@@ -236,7 +241,28 @@
     "openToVisitors": "Ouverte aux vacanciers",
     "report": "Signaler cette activité",
     "placesValue_one": "{left} restante sur {total}",
-    "placesValue_other": "{left} restantes sur {total}"
+    "placesValue_other": "{left} restantes sur {total}",
+    "again": "Refaire cette sortie",
+    "cancel": {
+      "cta": "Annuler la sortie",
+      "title": "Annuler la sortie ?",
+      "text": "Les inscrits le verront sur la sortie et dans le chat. Tu ne pourras pas la rouvrir, mais tu pourras la refaire.",
+      "reason": "Un mot pour les inscrits",
+      "confirm": "Annuler la sortie"
+    },
+    "cancelledToast": "Sortie annulée. Les inscrits sont prévenus.",
+    "missing": {
+      "title": "Sortie introuvable",
+      "text": "Elle a peut-être été retirée par la modération."
+    },
+    "opening": "Ouverture",
+    "participantsCount": "{going} sur {total}",
+    "remove": "Retirer",
+    "removed": "Personne retirée de la sortie.",
+    "timeRange": "{from} à {to}",
+    "joined": "C'est noté, tu viens ! Le chat du groupe est ouvert.",
+    "joinedWaitlist": "Tu es sur la liste d'attente.",
+    "left": "C'est noté, tu ne viens plus."
   },
   "chat": {
     "system": {
@@ -282,7 +308,8 @@
       "help": "Un bar, un front de neige, un arrêt de navette. Jamais d'adresse perso."
     },
     "date": {
-      "label": "Date"
+      "label": "Date",
+      "other": "Autre jour"
     },
     "time": {
       "label": "Heure"
@@ -312,8 +339,21 @@
       "place": "Indique un lieu public.",
       "time": "Cette heure est déjà passée.",
       "summary_one": "{count} champ à corriger.",
-      "summary_other": "{count} champs à corriger."
-    }
+      "summary_other": "{count} champs à corriger.",
+      "category": "Choisis une catégorie.",
+      "end": "Une sortie dure 24 heures au plus.",
+      "link": "Le lien doit commencer par https://",
+      "timeMissing": "Indique une heure."
+    },
+    "description": {
+      "label": "Détails",
+      "placeholder": "Le programme, ce qu'il faut prévoir"
+    },
+    "end": {
+      "label": "Fin",
+      "help": "Sans heure de fin, la sortie dure 4 heures."
+    },
+    "privacyNote": "Le lieu, le titre et les détails sont visibles par tout le monde. Le lien externe, seulement par les inscrits."
   },
   "account": {
     "title": "Ton compte",
@@ -634,5 +674,31 @@
     "loadError": "Les liens n'ont pas chargé. Vérifie ton réseau et réessaie.",
     "soon": "Bientôt : les sorties et les questions des saisonniers, ici même.",
     "privacy": "Cette page ne collecte rien : pas de compte, pas de cookie, pas de mesure d'audience."
+  },
+  "status": {
+    "seasonal": "saisonnier",
+    "visitor": "vacancier"
+  },
+  "errors": {
+    "unknown": "Ça n'a pas marché. Réessaie dans un instant.",
+    "network": "Pas de réseau. Réessaie quand ça capte.",
+    "activity_limit": "Tu as déjà {count} activités en cours. Termine ou annule-en une pour en créer une autre.",
+    "question_limit": "Tu as posé assez de questions pour aujourd'hui. Reviens demain, ou cherche dans la FAQ.",
+    "answer_limit": "Tu as beaucoup répondu aujourd'hui. Reviens demain.",
+    "chat_rate_limit": "Doucement : attends une minute avant d'envoyer d'autres messages.",
+    "starts_in_past": "Cette heure est déjà passée.",
+    "starts_too_far": "Une sortie se propose au plus 60 jours à l'avance.",
+    "seasonal_only": "Réservée aux saisonniers.",
+    "activity_cancelled": "Cette sortie est annulée.",
+    "activity_ended": "Cette sortie est terminée.",
+    "removed": "Tu n'as plus accès à cette sortie.",
+    "organizer_cannot_leave": "Tu organises : annule la sortie plutôt que de la quitter.",
+    "not_allowed": "Ton compte ne permet pas de faire ça.",
+    "auth_required": "Il te faut un compte pour faire ça.",
+    "not_found": "Introuvable. Ça a peut-être été retiré.",
+    "captcha": "La vérification anti-robots a échoué. Réessaie.",
+    "pseudo_taken": "Ce pseudo est déjà pris.",
+    "stay_too_long": "Ton séjour dépasse 3 semaines.",
+    "stay_in_past": "Ton départ est déjà passé."
   }
 }

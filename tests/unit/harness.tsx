@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '../../src/App';
 import { setFlagOverrides, type Flag } from '../../src/flags';
@@ -9,6 +10,8 @@ export const NOW = new Date('2026-12-07T15:42:00Z'); // lundi 7 décembre, 16h42
 
 /** Monte l'app V1 sur l'API en mémoire. `as` : pseudo d'un compte des données d'exemple. */
 export async function mountV1(opts: { path?: string; as?: string; state?: FakeState; flags?: Partial<Record<Flag, boolean>> } = {}) {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(NOW);
   setFlagOverrides({ v1: true, ...opts.flags });
   const state = opts.state ?? seedDemo(() => NOW);
   if (opts.as) state.me = state.profiles.find((p) => p.pseudo === opts.as)?.id ?? null;
