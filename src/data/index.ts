@@ -1,5 +1,4 @@
 import type { Api } from './api';
-import { createSupabaseApi } from './supabaseApi';
 
 /**
  * Choix de la source de données :
@@ -14,6 +13,9 @@ export async function resolveApi(env: Record<string, string | boolean | undefine
   }
   const url = env.VITE_SUPABASE_URL;
   const key = env.VITE_SUPABASE_ANON_KEY;
-  if (typeof url === 'string' && url && typeof key === 'string' && key) return createSupabaseApi(url, key);
+  if (typeof url === 'string' && url && typeof key === 'string' && key) {
+    const { createSupabaseApi } = await import('./supabaseApi');
+    return createSupabaseApi(url, key);
+  }
   return null;
 }

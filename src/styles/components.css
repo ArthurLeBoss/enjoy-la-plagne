@@ -330,3 +330,5 @@ select.field__control { appearance: none; background-image: none; }
 .chat-screen .chat-log { flex: 1; min-height: 0; }
 .bubble__text { cursor: pointer; font: inherit; }
 .nav-badge { position: absolute; top: -6px; right: -12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-full); background: var(--color-action); color: var(--color-on-action); font-size: 16px; font-weight: var(--fw-black); line-height: 22px; text-align: center; }
+/* Tag de langue posé sur l'en-tête bleu : couleurs « sur marque » pour garder le contraste AA. */
+.header .lang-tag { color: var(--color-on-brand); border-color: var(--color-on-brand-muted); }

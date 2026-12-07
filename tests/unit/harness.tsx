@@ -1,5 +1,5 @@
-import { act, render, screen } from '@testing-library/react';
-import { vi } from 'vitest';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import { expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '../../src/App';
 import { setFlagOverrides, type Flag } from '../../src/flags';
@@ -22,6 +22,8 @@ export async function mountV1(opts: { path?: string; as?: string; state?: FakeSt
     </MemoryRouter>
   );
   await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+  // Les écrans se chargent à la demande : on attend que la page soit montée.
+  await waitFor(() => expect(utils.container.querySelector('main#main')).not.toBeNull(), { timeout: 5000 });
   return { ...utils, api, state, screen };
 }
 

@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import type { Api } from '../data/api';
 import type { Profile, Settings } from '../data/types';
 import { addDays, localDay } from '../lib/dates';
-import { DEFAULT_SETTINGS } from '../data/fakeApi';
+import { DEFAULT_SETTINGS } from '../data/defaults';
 
 export type Session = {
   api: Api;

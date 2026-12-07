@@ -16,9 +16,10 @@ describe('J2 · comptes', () => {
     const u = userEvent.setup();
     const { state } = await mountV1({ path: '/profil' });
     await u.click(screen.getByRole('link', { name: 'Créer mon compte' }));
-    expect(screen.getByText('Un pseudo, ta zone, et c\'est parti. Pas d\'email, pas de numéro.')).toBeInTheDocument();
+    expect(await screen.findByText('Un pseudo, ta zone, et c\'est parti. Pas d\'email, pas de numéro.')).toBeInTheDocument();
     // Aucun champ de donnée personnelle.
     expect(screen.queryByLabelText(/mail|téléphone|numéro|âge|employeur/i)).toBeNull();
+    await screen.findByLabelText('Pseudo');
     await fillAccount(u, 'marie.lp');
     await u.click(screen.getByRole('button', { name: 'Créer mon compte' }));
     const code = await screen.findByTestId('recovery-code');
@@ -68,7 +69,7 @@ describe('J2 · comptes', () => {
     const code = await api.regenerateRecoveryCode();
     await api.signOut(); // « autre navigateur » : plus de session
     await u.click(await screen.findByRole('link', { name: 'Retrouver mon compte' }));
-    await u.type(screen.getByLabelText('Pseudo'), 'marie.v');
+    await u.type(await screen.findByLabelText('Pseudo'), 'marie.v');
     await u.type(screen.getByLabelText('Code de récupération'), code.toLowerCase());
     await u.click(screen.getByRole('button', { name: 'Retrouver mon compte' }));
     expect(await screen.findByText('Compte retrouvé. Bon retour !')).toBeInTheDocument();
@@ -81,7 +82,7 @@ describe('J2 · comptes', () => {
     await api.regenerateRecoveryCode();
     await api.signOut();
     await u.click(await screen.findByRole('link', { name: 'Retrouver mon compte' }));
-    await u.type(screen.getByLabelText('Pseudo'), 'marie.v');
+    await u.type(await screen.findByLabelText('Pseudo'), 'marie.v');
     const field = screen.getByLabelText('Code de récupération');
     for (let i = 0; i < 5; i++) {
       await u.clear(field);

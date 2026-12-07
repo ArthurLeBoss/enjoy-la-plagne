@@ -15,12 +15,8 @@ import type { ZoneId } from '../domain/catalog';
 type Member = { activity_id: string; user_id: string; state: MemberState; joined_at: string };
 type Report = { reporter: string; type: ReportTarget; id: string; reason: string; open: boolean; at: string };
 
-export const DEFAULT_SETTINGS: Record<string, number> = {
-  max_active_activities: 3, new_max_active_activities: 1, questions_per_day: 5, new_questions_per_day: 2, answers_per_day: 20,
-  new_answers_per_day: 5, chat_per_minute: 10, new_chat_per_minute: 5, new_account_hours: 3, recovery_max_attempts: 5,
-  recovery_lock_minutes: 15, chat_write_hours: 12, chat_read_days: 7, default_duration_hours: 4, max_days_ahead: 60,
-  reports_auto_hide: 3, visitor_grace_days: 1, visitor_max_days: 21
-};
+export { DEFAULT_SETTINGS } from './defaults';
+import { DEFAULT_SETTINGS } from './defaults';
 
 let seq = 0;
 const id = (p: string) => `${p}-${(++seq).toString(36)}-${Math.random().toString(36).slice(2, 7)}`;

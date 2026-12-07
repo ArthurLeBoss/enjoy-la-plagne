@@ -13,7 +13,8 @@
     "test:db": "vitest run --project db",
     "test:e2e": "playwright test --trace off",
     "test:all": "./scripts/commit-check.sh",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "build:demo": "VITE_DATA_SOURCE=fake VITE_FLAG_V1=true vite build --outDir dist-demo"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.0",
@@ -26,6 +27,7 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
     "@eslint/js": "^9.16.0",
     "@playwright/test": "^1.63.0",
     "@testing-library/jest-dom": "^6.6.3",

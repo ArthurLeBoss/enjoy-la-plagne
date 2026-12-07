@@ -9,3 +9,5 @@ playwright-report
 .env.*.local
 .tmp
 *.log
+dist-demo
+backups
