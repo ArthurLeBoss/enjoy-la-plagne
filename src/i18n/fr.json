@@ -445,7 +445,10 @@
     },
     "ask": "Poser une question",
     "results_one": "{count} résultat pour « {query} »",
-    "results_other": "{count} résultats pour « {query} »"
+    "results_other": "{count} résultats pour « {query} »",
+    "emptyList": "Aucune question ici pour l'instant.",
+    "filters": "Filtres des questions",
+    "followedOnly": "Seulement les questions que tu suis."
   },
   "qcategory": {
     "housing": "Logement",
@@ -477,7 +480,12 @@
     "limit": {
       "_": "Tu as posé {count} questions aujourd'hui. Reviens demain, ou cherche dans la FAQ.",
       "faq": "Ouvrir la FAQ"
-    }
+    },
+    "error": {
+      "title": "Écris ta question en une phrase (8 caractères au moins)."
+    },
+    "seasonalOnly": "Poser une question est réservé aux saisonniers. Tu peux tout lire, et suivre les questions.",
+    "done": "Question publiée. Tu la suis : les réponses arrivent dans ton profil."
   },
   "question": {
     "askedBy": "Posée par {pseudo}",
@@ -499,12 +507,22 @@
       "text": "Suis la question pour la retrouver dans ton profil."
     },
     "answers_one": "{count} réponse",
-    "answers_other": "{count} réponses"
+    "answers_other": "{count} réponses",
+    "chosen": "Réponse choisie",
+    "commentForm": {
+      "masked": "Commentaire masqué par la modération.",
+      "placeholder": "Ton commentaire",
+      "send": "Envoyer le commentaire"
+    },
+    "meta": "Posée par {pseudo} · {zone} · il y a {ago}",
+    "missing": "Question introuvable",
+    "visitorNoAnswer": "Répondre est réservé aux saisonniers. Tu peux voter « Utile » et suivre la question."
   },
   "faq": {
     "title": "FAQ",
     "intro": "Les réponses épinglées par la modération. Rien trouvé ? Pose ta question.",
-    "pinned": "Épinglée"
+    "pinned": "Épinglée",
+    "updated": "Mise à jour le {date}"
   },
   "profile": {
     "title": "Profil",
@@ -704,5 +722,15 @@
     "pseudo_taken": "Ce pseudo est déjà pris.",
     "stay_too_long": "Ton séjour dépasse 3 semaines.",
     "stay_in_past": "Ton départ est déjà passé."
+  },
+  "time": {
+    "ago": {
+      "min_one": "{count} min",
+      "min_other": "{count} min",
+      "h_one": "{count} h",
+      "h_other": "{count} h",
+      "d_one": "{count} j",
+      "d_other": "{count} j"
+    }
   }
 }

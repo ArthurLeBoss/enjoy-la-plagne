@@ -20,6 +20,10 @@ import { ActivityDetailPage } from '../features/activities/ActivityDetailPage';
 import { CreateActivityPage } from '../features/activities/CreateActivityPage';
 import { ZonesPage } from '../features/zones/ZonesPage';
 import { ChatPage } from '../features/chat/ChatPage';
+import { QuestionsPage } from '../features/questions/QuestionsPage';
+import { AskPage } from '../features/questions/AskPage';
+import { QuestionDetailPage } from '../features/questions/QuestionDetailPage';
+import { FaqPage } from '../features/questions/FaqPage';
 
 export function AppV1({ api: given }: { api?: Api | null }) {
   const { t } = useTranslation();
@@ -49,6 +53,10 @@ export function AppV1({ api: given }: { api?: Api | null }) {
           <Route path="/activites/nouvelle" element={<CreateActivityPage />} />
           <Route path="/activites/:id" element={<ActivityDetailPage />} />
           <Route path="/activites/:id/chat" element={<ChatPage />} />
+          <Route path="/questions" element={<QuestionsPage />} />
+          <Route path="/questions/nouvelle" element={<AskPage />} />
+          <Route path="/questions/:id" element={<QuestionDetailPage />} />
+          <Route path="/faq" element={<FaqPage />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />
