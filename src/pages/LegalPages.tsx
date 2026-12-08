@@ -1,30 +1,38 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { BackButton, Footer, Header, Screen } from '../ui/layout';
 import { SectionTitle } from '../ui/primitives';
 import { isEnabled } from '../flags';
 
 const WHO = ['pseudo', 'posts', 'participants', 'chat', 'dates', 'code'] as const;
 
-/** E17 · Confidentialité, en langage simple. */
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="stack stack--s legal-section">
+      <SectionTitle>{title}</SectionTitle>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * E17 · Confidentialité, en langage simple. Chaque phrase correspond au fonctionnement réel
+ * (relu dans le code : tables, purge de saison, stockage du navigateur, services tiers).
+ */
 export function PrivacyPage() {
   const { t } = useTranslation();
   const v1 = isEnabled('v1');
+  const lieux = isEnabled('bonsPlans');
   return (
     <Screen>
       <Header back={<BackButton />} title={t('legal.privacy.title')} sub={t('legal.privacy.intro')} size="m" />
       <div className="screen__body stack--l">
         {v1 ? (
           <>
-            <section className="stack stack--s">
-              <SectionTitle>{t('legal.privacy.keep')}</SectionTitle>
-              <p>{t('legal.privacy.keepText')}</p>
-            </section>
-            <section className="stack stack--s">
-              <SectionTitle>{t('legal.privacy.never')}</SectionTitle>
-              <p>{t('legal.privacy.neverText')}</p>
-            </section>
-            <section className="stack stack--s">
-              <SectionTitle>{t('legal.privacy.who')}</SectionTitle>
+            <Section title={t('legal.privacy.keep')}><p>{t('legal.privacy.keepText')}</p></Section>
+            <Section title={t('legal.privacy.never')}><p>{t('legal.privacy.neverText')}</p></Section>
+            <Section title={t('legal.privacy.who')}>
               <dl>
                 {WHO.map((k) => (
                   <div key={k} className="info-row" style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
@@ -33,22 +41,23 @@ export function PrivacyPage() {
                   </div>
                 ))}
               </dl>
-            </section>
-            {isEnabled('bonsPlans') ? (
-              <section className="stack stack--s">
-                <SectionTitle>{t('legal.privacy.geo')}</SectionTitle>
+            </Section>
+            <Section title={t('legal.privacy.device')}><p>{t('legal.privacy.deviceText')}</p></Section>
+            {lieux ? (
+              <Section title={t('legal.privacy.geo')}>
                 <p>{t('legal.privacy.geoText')}</p>
                 <p>{t('legal.privacy.mapText')}</p>
-              </section>
+              </Section>
             ) : null}
-            <section className="stack stack--s">
-              <SectionTitle>{t('legal.privacy.hosting')}</SectionTitle>
-              <p>{t('legal.privacy.hostingText')}</p>
-            </section>
-            <section className="stack stack--s">
-              <SectionTitle>{t('legal.privacy.delete')}</SectionTitle>
-              <p>{t('legal.privacy.deleteText')}</p>
-            </section>
+            <Section title={t('legal.privacy.services')}><p>{t('legal.privacy.servicesText')}</p></Section>
+            <Section title={t('legal.privacy.hosting')}><p>{t('legal.privacy.hostingText')}</p></Section>
+            <Section title={t('legal.privacy.delete')}>
+              <p>{t('legal.privacy.deleteText')}{lieux ? ` ${t('legal.privacy.deleteLieux')}` : ''}</p>
+            </Section>
+            <Section title={t('legal.privacy.rights')}>
+              <p>{t('legal.privacy.rightsText')}</p>
+              <p><Link to="/mentions-legales">{t('footer.legal')}</Link></p>
+            </Section>
           </>
         ) : (
           <p>{t('v0.privacy')}</p>
@@ -59,18 +68,25 @@ export function PrivacyPage() {
   );
 }
 
-/** E17 · Mentions légales. Le texte définitif est fourni par Arthur (décision légale). */
+const MENTIONS = ['editor', 'director', 'contact', 'host', 'db', 'ip', 'resp', 'data', 'rights'] as const;
+
+/**
+ * E17 · Mentions légales. Les informations que seul l'éditeur connaît restent entre crochets
+ * (liste dans A_COMPLETER.md) : rien n'est inventé.
+ */
 export function LegalNoticePage() {
   const { t } = useTranslation();
+  const lieux = isEnabled('bonsPlans');
   return (
     <Screen>
-      <Header back={<BackButton />} title={t('legal.mentions.title')} size="m" />
-      <div className="screen__body">
-        <dl>
-          <div className="info-row"><dt>{t('legal.mentions.editorLabel')}</dt><dd>{t('legal.mentions.editor')}</dd></div>
-          <div className="info-row"><dt>{t('legal.mentions.hostLabel')}</dt><dd>{t('legal.mentions.host')}</dd></div>
-          <div className="info-row"><dt>{t('legal.mentions.contactLabel')}</dt><dd>{t('legal.mentions.contact')}</dd></div>
-        </dl>
+      <Header back={<BackButton />} title={t('legal.mentions.title')} sub={t('legal.mentions.intro')} size="m" />
+      <div className="screen__body stack--l">
+        {MENTIONS.map((k) => (
+          <Section key={k} title={t(`legal.mentions.${k}.title`)}>
+            <p>{t(`legal.mentions.${k}.text`)}{k === 'ip' && lieux ? ` ${t('legal.mentions.ip.osm')}` : ''}{k === 'resp' && lieux ? ` ${t('legal.mentions.resp.lieux')}` : ''}</p>
+            {k === 'data' ? <p><Link to="/confidentialite">{t('footer.privacy')}</Link></p> : null}
+          </Section>
+        ))}
         <Footer />
       </div>
     </Screen>

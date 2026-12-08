@@ -419,3 +419,7 @@ button.entry { font: inherit; text-align: left; cursor: pointer; width: 100%; }
 .lieu-row--btn { width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; font: inherit; cursor: pointer; }
 .lieu-row--btn[aria-pressed='true'] { background: var(--color-info-bg); }
 .lieu-chosen { gap: var(--space-2); }
+
+/* ---------- Pages légales (lot 2) ---------- */
+.legal-links a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: var(--fw-bold); }
+.legal-section p + p { margin-top: var(--space-2); }

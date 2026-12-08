@@ -386,7 +386,8 @@
     },
     "recover": {
       "link": "J'ai déjà un compte"
-    }
+    },
+    "legalLinks": "Pour en savoir plus :"
   },
   "recovery": {
     "title": "Ton code",
@@ -697,12 +698,12 @@
       "title": "Confidentialité",
       "intro": "La version courte, sans jargon.",
       "keep": "Ce qu'on garde",
-      "keepText": "Ton pseudo, ta zone, ton statut, tes dates de séjour si tu es vacancier, et ce que tu publies.",
+      "keepText": "Ton pseudo, ta zone, ton statut (saisonnier ou vacancier), tes dates de séjour si tu es vacancier, ta langue, ton niveau si tu le donnes, la date de ta dernière visite, et ce que tu publies : activités, inscriptions, messages, questions, réponses, signalements.",
       "never": "Ce qu'on ne demande jamais",
-      "neverText": "Ni email, ni numéro, ni âge, ni employeur.",
+      "neverText": "Ni email, ni numéro de téléphone, ni âge, ni employeur. On te demande juste de confirmer que tu as 18 ans ou plus, sans l'enregistrer.",
       "who": "Qui voit quoi",
       "delete": "Supprimer ton compte",
-      "deleteText": "Depuis ton profil, en un geste. Tout ce qui est lié à ton compte est effacé.",
+      "deleteText": "Depuis ton profil, en un geste. Ton compte, tes activités, inscriptions, messages, questions, réponses et ton code de récupération sont effacés.",
       "rows": {
         "pseudo": "Ton pseudo",
         "pseudoWho": "Tout le monde",
@@ -717,20 +718,60 @@
         "code": "Ton code de récupération",
         "codeWho": "Personne, même pas nous"
       },
-      "hosting": "Où sont les données",
-      "hostingText": "Dans l'Union européenne. Les messages, inscriptions et comptes inactifs sont effacés à la fin de chaque saison.",
+      "hosting": "Combien de temps",
+      "hostingText": "À la fin de chaque saison, on efface les messages, les inscriptions, les notifications, les activités passées et les comptes sans visite depuis plus de 30 jours. Les questions et réponses restent tant que le compte de leur auteur existe.",
       "geo": "Ta position (facultatif)",
       "geoText": "Sur l'onglet Bons plans, « Me localiser » demande ta position seulement quand tu appuies dessus. Elle sert à afficher les distances et reste sur ton téléphone : elle ne nous est jamais envoyée, elle n'est ni stockée ni enregistrée, et elle est oubliée quand tu fermes la page.",
-      "mapText": "Le fond de carte vient d'OpenFreeMap (données OpenStreetMap). Comme pour tout site, ce service voit ton adresse IP et la partie de la carte affichée, jamais ta position."
+      "mapText": "Le fond de carte vient d'OpenFreeMap (données OpenStreetMap). Comme pour tout site, ce service voit ton adresse IP et la partie de la carte affichée, jamais ta position.",
+      "device": "Sur ton téléphone",
+      "deviceText": "Aucun cookie de suivi, aucune mesure d'audience. L'app garde seulement dans ton navigateur ce qui la fait marcher : ta session (pour rester connecté), ta langue, ta zone, l'heure du dernier chargement, le fait d'avoir déjà vu l'accueil, et une copie des pages pour fonctionner hors ligne. Vider les données du site efface tout.",
+      "services": "Les services utilisés",
+      "servicesText": "Le site est hébergé par Vercel. Les comptes et les données sont chez Supabase, dans l'Union européenne. À la création de compte, un contrôle anti-robot de Cloudflare (Turnstile) reçoit ton adresse IP et des informations techniques sur ton navigateur. Si tu actives les notifications, elles passent par le service de ton navigateur (Google, Apple ou Mozilla). Comme tout hébergeur, ces services gardent des journaux techniques (adresse IP, date) pour leur sécurité.",
+      "deleteLieux": "Les lieux que tu as proposés restent, sans ton nom.",
+      "rights": "Tes droits",
+      "rightsText": "Pour accéder à tes données, les corriger ou les effacer, écris à [EMAIL DE CONTACT] en donnant ton pseudo. Tu peux aussi saisir la CNIL (cnil.fr)."
     },
     "mentions": {
       "title": "Mentions légales",
-      "editorLabel": "Éditeur",
-      "editor": "Arthur [nom complet à compléter]",
-      "hostLabel": "Hébergeur",
-      "host": "[à compléter]",
-      "contactLabel": "Contact",
-      "contact": "[à compléter]"
+      "intro": "Qui édite Enjoy, qui l'héberge, et qui répond de quoi.",
+      "editor": {
+        "title": "Éditeur",
+        "text": "[NOM DE L'ÉDITEUR], [STATUT : particulier, entrepreneur individuel ou société]. Adresse : [ADRESSE]. SIRET : [SIRET]."
+      },
+      "director": {
+        "title": "Directeur de la publication",
+        "text": "[DIRECTEUR DE LA PUBLICATION]."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "[EMAIL DE CONTACT]"
+      },
+      "host": {
+        "title": "Hébergeur",
+        "text": "Vercel Inc., [ADRESSE DE VERCEL], [TÉLÉPHONE DE VERCEL]."
+      },
+      "db": {
+        "title": "Base de données",
+        "text": "Supabase Inc. Les données sont stockées dans l'Union européenne ([RÉGION DU PROJET SUPABASE])."
+      },
+      "ip": {
+        "title": "Propriété intellectuelle",
+        "text": "Le nom Enjoy, les textes, les illustrations et le code de l'application appartiennent à [NOM DE L'ÉDITEUR], sauf mention contraire. Les contenus publiés par les utilisateurs restent à leurs auteurs. La police Archivo (licence SIL OFL) et les icônes inspirées de Lucide (licence ISC) gardent leur licence.",
+        "osm": "Fond de carte : © les contributeurs d'OpenStreetMap, servi par OpenFreeMap."
+      },
+      "resp": {
+        "title": "Responsabilité",
+        "text": "Les activités, messages, questions et réponses sont publiés par les utilisateurs, sous leur responsabilité, sans vérification préalable. Chaque contenu peut être signalé avec le bouton « Signaler ». La modération peut le masquer ou le supprimer et bannir un compte ; un contenu signalé par plusieurs personnes peut être masqué en attendant son examen. Les sorties se font sous la responsabilité de chacun.",
+        "lieux": "Les informations sur les lieux (horaires, tarifs saisonniers) sont données à titre indicatif : une erreur se signale depuis la fiche du lieu."
+      },
+      "data": {
+        "title": "Données personnelles",
+        "text": "Enjoy ne demande ni email, ni numéro de téléphone, ni âge, ni employeur. Un compte tient en un pseudo, une zone et un statut. Pas de cookie de suivi : seulement du stockage technique dans ton navigateur. Les messages, inscriptions, notifications, activités passées et comptes inactifs sont effacés à la fin de chaque saison."
+      },
+      "rights": {
+        "title": "Tes droits",
+        "text": "Tu peux supprimer ton compte à tout moment depuis ton profil. Pour exercer tes droits d'accès, de rectification ou d'effacement, écris à [EMAIL DE CONTACT] en donnant ton pseudo. Tu peux aussi saisir la CNIL (cnil.fr)."
+      }
     }
   },
   "banner": {

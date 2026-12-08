@@ -386,7 +386,8 @@
     },
     "recover": {
       "link": "I already have an account"
-    }
+    },
+    "legalLinks": "Learn more:"
   },
   "recovery": {
     "title": "Your code",
@@ -697,12 +698,12 @@
       "title": "Privacy",
       "intro": "The short version, no jargon.",
       "keep": "What we keep",
-      "keepText": "Your nickname, your area, your status, your stay dates if you're on holiday, and what you post.",
+      "keepText": "Your nickname, your area, your status (seasonal worker or holidaymaker), your stay dates if you are on holiday, your language, your level if you give it, the date of your last visit, and what you post: activities, sign-ups, messages, questions, answers, reports.",
       "never": "What we never ask for",
-      "neverText": "No email, no phone number, no age, no employer.",
+      "neverText": "No email, no phone number, no age, no employer. We only ask you to confirm you are 18 or over, without recording it.",
       "who": "Who sees what",
       "delete": "Delete your account",
-      "deleteText": "From your profile, in one tap. Everything linked to your account is erased.",
+      "deleteText": "From your profile, in one tap. Your account, activities, sign-ups, messages, questions, answers and recovery code are deleted.",
       "rows": {
         "pseudo": "Your nickname",
         "pseudoWho": "Everyone",
@@ -717,20 +718,60 @@
         "code": "Your recovery code",
         "codeWho": "Nobody, not even us"
       },
-      "hosting": "Where the data lives",
-      "hostingText": "In the European Union. Messages, sign-ups and inactive accounts are erased at the end of each season.",
+      "hosting": "How long",
+      "hostingText": "At the end of each season, we delete messages, sign-ups, notifications, past activities and accounts with no visit for more than 30 days. Questions and answers stay as long as their author's account exists.",
       "geo": "Your location (optional)",
       "geoText": "On the Good spots tab, « Locate me » asks for your location only when you tap it. It is used to show distances and stays on your phone: it is never sent to us, never stored or logged, and it is forgotten when you close the page.",
-      "mapText": "The map background comes from OpenFreeMap (OpenStreetMap data). Like any website, this service sees your IP address and the part of the map on screen, never your location."
+      "mapText": "The map background comes from OpenFreeMap (OpenStreetMap data). Like any website, this service sees your IP address and the part of the map on screen, never your location.",
+      "device": "On your phone",
+      "deviceText": "No tracking cookies, no audience measurement. The app only keeps in your browser what it needs to work: your session (to stay signed in), your language, your area, the time of the last load, whether you have already seen the home screen, and a copy of the pages to work offline. Clearing the site data removes everything.",
+      "services": "Services we use",
+      "servicesText": "The site is hosted by Vercel. Accounts and data are stored by Supabase, in the European Union. When you create an account, a Cloudflare anti-bot check (Turnstile) receives your IP address and technical details about your browser. If you turn on notifications, they go through your browser's service (Google, Apple or Mozilla). Like any host, these services keep technical logs (IP address, date) for security.",
+      "deleteLieux": "Places you suggested stay, without your name.",
+      "rights": "Your rights",
+      "rightsText": "To access, correct or delete your data, write to [EMAIL DE CONTACT] with your nickname. You can also contact the CNIL, the French data protection authority (cnil.fr)."
     },
     "mentions": {
       "title": "Legal notice",
-      "editorLabel": "Publisher",
-      "editor": "Arthur [full name to be added]",
-      "hostLabel": "Host",
-      "host": "[to be added]",
-      "contactLabel": "Contact",
-      "contact": "[to be added]"
+      "intro": "Who publishes Enjoy, who hosts it, and who is responsible for what.",
+      "editor": {
+        "title": "Publisher",
+        "text": "[NOM DE L'ÉDITEUR], [STATUT : particulier, entrepreneur individuel ou société]. Address: [ADRESSE]. SIRET: [SIRET]."
+      },
+      "director": {
+        "title": "Publication director",
+        "text": "[DIRECTEUR DE LA PUBLICATION]."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "[EMAIL DE CONTACT]"
+      },
+      "host": {
+        "title": "Host",
+        "text": "Vercel Inc., [ADRESSE DE VERCEL], [TÉLÉPHONE DE VERCEL]."
+      },
+      "db": {
+        "title": "Database",
+        "text": "Supabase Inc. Data is stored in the European Union ([RÉGION DU PROJET SUPABASE])."
+      },
+      "ip": {
+        "title": "Intellectual property",
+        "text": "The Enjoy name, texts, illustrations and app code belong to [NOM DE L'ÉDITEUR], unless stated otherwise. Content posted by users belongs to its authors. The Archivo font (SIL OFL licence) and the Lucide-style icons (ISC licence) keep their licences.",
+        "osm": "Map background: © OpenStreetMap contributors, served by OpenFreeMap."
+      },
+      "resp": {
+        "title": "Responsibility",
+        "text": "Activities, messages, questions and answers are posted by users, under their own responsibility, without prior checks. Any content can be reported with the « Report » button. Moderators can hide or delete it and ban an account; content reported by several people may be hidden until it is reviewed. Everyone takes part in outings at their own risk.",
+        "lieux": "Information about places (opening hours, seasonal deals) is for guidance only: report a mistake from the place's page."
+      },
+      "data": {
+        "title": "Personal data",
+        "text": "Enjoy never asks for an email, phone number, age or employer. An account is just a nickname, an area and a status. No tracking cookies: only technical storage in your browser. Messages, sign-ups, notifications, past activities and inactive accounts are deleted at the end of each season."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "You can delete your account at any time from your profile. To access, correct or delete your data, write to [EMAIL DE CONTACT] with your nickname. You can also contact the CNIL (cnil.fr)."
+      }
     }
   },
   "banner": {

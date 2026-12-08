@@ -124,6 +124,9 @@ export function AccountCreatePage() {
         <Checkbox label={t('account.adult._')} checked={adult} onChange={(v) => { setAdult(v); setErrors((x) => ({ ...x, adult: undefined })); }} error={errors.adult} />
         <Button type="submit" kind="primary" loading={busy}>{t('account.submit')}</Button>
         <Link to="/compte/retrouver" state={{ next }} className="btn btn--ghost btn--m">{t('account.recover.link')}</Link>
+        <p className="small muted legal-links">
+          {t('account.legalLinks')} <Link to="/mentions-legales">{t('footer.legal')}</Link> · <Link to="/confidentialite">{t('footer.privacy')}</Link>
+        </p>
       </form>
     </Screen>
   );
