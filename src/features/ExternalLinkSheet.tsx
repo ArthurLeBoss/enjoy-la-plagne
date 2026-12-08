@@ -8,7 +8,7 @@ export function ExternalLinkSheet({ url, onClose }: { url: string; onClose: () =
   const { t } = useTranslation();
   return (
     <Sheet title={t('external.sheet.title')} onClose={onClose}>
-      <p className="row" style={{ alignItems: 'flex-start', gap: 10 }}>
+      <p className="row" style={{ alignItems: 'flex-start', gap: 'var(--space-3)' }}>
         <Icon name="warn" size={22} />
         <span>{t('external.sheet.text')}</span>
       </p>

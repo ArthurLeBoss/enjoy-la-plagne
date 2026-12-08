@@ -65,7 +65,7 @@ export function ActivitiesPage() {
 
   const filters = (
     <>
-      <div className="scroller" style={{ paddingTop: 2 }}>
+      <div className="scroller" style={{ paddingTop: 'var(--space-1)' }}>
         <button type="button" className="selector" aria-pressed={!!f.zone} onClick={() => setSheet('zone')}>
           <Icon name="pin" size={20} />{f.zone ? t(`zone.${f.zone}`) : t('activities.filter.zone')}<Icon name="chev" size={18} stroke={2.4} />
         </button>
@@ -93,7 +93,7 @@ export function ActivitiesPage() {
     <Screen nav wide>
       <Header title={t('activities.title')} plain />
       <div className="desk-split" style={{ padding: 0 }}>
-        <aside className="desk-only desk-aside" style={{ padding: '24px 0 0 32px' }}>{filters}</aside>
+        <aside className="desk-only desk-aside" style={{ padding: 'var(--space-6) 0 0 var(--space-7)' }}>{filters}</aside>
         <div className="screen__body">
           <div className="mobile-only stack stack--s">{filters}</div>
           {!online && loadedAt ? <Banner kind="offline">{t('activities.offline', { time: formatTime(loadedAt) })}</Banner> : null}

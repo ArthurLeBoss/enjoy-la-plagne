@@ -91,7 +91,7 @@ export function AdminPage() {
               <blockquote style={{ margin: 0, fontSize: 17, fontWeight: 600 }}>« {it.excerpt ?? t('admin.report.gone')} »</blockquote>
               <span className="small muted">{[it.author, it.context ? (it.target_type === 'activity' ? cats.get(it.context).label : it.context) : null].filter(Boolean).join(' · ')}</span>
               {it.hidden ? <span><Tag kind="ended" label={t('admin.report.hidden')} /></span> : null}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2)' }}>
                 {it.hidden
                   ? <Button kind="secondary" size="m" icon="eye" onClick={() => run(() => s.api.moderate(it.target_type, it.target_id, 'unhide'), 'admin.done.unhide')}>{t('admin.action.unhide')}</Button>
                   : <Button kind="secondary" size="m" icon="eyeOff" onClick={() => run(() => s.api.moderate(it.target_type, it.target_id, 'hide'), 'admin.done.hide')}>{t('admin.action.hide')}</Button>}

@@ -54,7 +54,7 @@ export function ProfilePage() {
           </div>
           <div>
             {english ? (
-              <div className="stack stack--s" style={{ padding: '8px 0' }}>
+              <div className="stack stack--s" style={{ padding: 'var(--space-2) 0' }}>
                 <span className="list-row__label">{t('profile.language._')}</span>
                 <Segmented label={t('profile.language._')} value={i18n.language === 'en' ? 'en' : 'fr'} onChange={(v) => void setLanguage(v as 'fr' | 'en')}
                   options={[{ value: 'fr', label: t('profile.language.fr') }, { value: 'en', label: t('profile.language.en') }]} />

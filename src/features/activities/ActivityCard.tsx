@@ -76,9 +76,9 @@ export function ActivityCard({ a, my, unread }: { a: Activity; my?: MemberState 
 
 export function ActivityCardSkeleton() {
   return (
-    <div aria-hidden="true" className="act-card" style={{ padding: 14, gap: 4 }}>
+    <div aria-hidden="true" className="act-card" style={{ padding: 'var(--space-4)', gap: 'var(--space-1)' }}>
       <Skeleton width="56px" height={24} />
-      <div className="stack" style={{ gap: 10 }}>
+      <div className="stack" style={{ gap: 'var(--space-3)' }}>
         <Skeleton width="40%" height={24} />
         <Skeleton width="85%" height={20} />
         <Skeleton width="60%" />

@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-demo', 'backups', 'dev-dist', 'node_modules', 'design', 'coverage', 'test-results', 'playwright-report', 'supabase/functions'] },
+  { ignores: ['dist', 'dist-demo', 'dist-v0', 'audit', 'backups', 'dev-dist', 'node_modules', 'design', 'coverage', 'test-results', 'playwright-report', 'supabase/functions'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -18,6 +18,7 @@ export default tseslint.config(
   },
   {
     files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: globals.node }
+    // Les scripts Playwright exécutent aussi du code dans le navigateur (page.evaluate).
+    languageOptions: { globals: { ...globals.node, ...globals.browser } }
   }
 );

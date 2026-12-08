@@ -31,6 +31,11 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id);
   }, [api, profile, location.pathname]);
 
+  // Bandeau « Démo » dans le flux : l'en-tête ne double pas la marge de l'encoche.
+  useEffect(() => {
+    document.body.classList.toggle('has-demo', api.kind === 'fake');
+    return () => document.body.classList.remove('has-demo');
+  }, [api.kind]);
   const showToast = useCallback((key: string, vars?: Record<string, unknown>) => setToast(t(key, vars ?? {})), [t]);
   useEffect(() => {
     const st = location.state as { toast?: string } | null;
@@ -57,7 +62,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <TopBar onCreate={showCreate ? openCreate : undefined} />
       {api.kind === 'fake' ? <div className="demo-flag" role="note">{t('common.demo')}</div> : null}
       {!online ? (
-        <div style={{ maxWidth: 600, margin: '0 auto', width: '100%', padding: '8px var(--gutter) 0' }}>
+        <div style={{ maxWidth: 600, margin: '0 auto', width: '100%', padding: 'var(--space-2) var(--gutter) 0' }}>
           <Banner kind="offline">{t('banner.offline')}</Banner>
         </div>
       ) : null}

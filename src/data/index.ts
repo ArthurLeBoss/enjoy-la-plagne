@@ -9,7 +9,11 @@ import type { Api } from './api';
 export async function resolveApi(env: Record<string, string | boolean | undefined> = import.meta.env): Promise<Api | null> {
   if (env.VITE_DATA_SOURCE === 'fake') {
     const [{ createFakeApi }, { seedDemo }] = await Promise.all([import('./fakeApi'), import('./demoSeed')]);
-    return createFakeApi(seedDemo());
+    const state = seedDemo();
+    // Démo seulement : ?demo_as=pseudo ouvre la démo au nom d'un compte d'exemple (captures, essais).
+    const as = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('demo_as') : null;
+    if (as) state.me = state.profiles.find((p) => p.pseudo === as)?.id ?? null;
+    return createFakeApi(state);
   }
   const url = env.VITE_SUPABASE_URL;
   const key = env.VITE_SUPABASE_ANON_KEY;

@@ -6,6 +6,7 @@ import { Avatar, Banner, Button, ButtonLink, EmptyState, IconButton, LangTag } f
 import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
 import { formatDay, formatTime, relativeDay } from '../../lib/dates';
+import { useVisualHeight } from '../../lib/useVisualHeight';
 import { toApiError } from '../../data/api';
 import type { Activity, ChatMessage, Membership, Participant } from '../../data/types';
 import { ReportSheet } from '../moderation/ReportSheet';
@@ -27,6 +28,9 @@ export function ChatPage() {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  // Clavier ouvert : l'écran suit la hauteur visible et le dernier message reste en vue.
+  const keepEnd = useCallback(() => endRef.current?.scrollIntoView?.({ block: 'end' }), []);
+  useVisualHeight(keepEnd);
   const myLang = i18n.language === 'en' ? 'en' : 'fr';
 
   const loadMessages = useCallback(async () => {
@@ -95,7 +99,7 @@ export function ChatPage() {
 
   const header = (
     <header className="header" style={{ paddingBottom: 0 }}>
-      <div className="header__bar" style={{ gap: 8, paddingBottom: 10 }}>
+      <div className="header__bar" style={{ gap: 'var(--space-2)', paddingBottom: 'var(--space-3)' }}>
         <Link to={`/activites/${a.id}`} className="icon-btn" aria-label={t('common.back')}><Icon name="back" size={24} stroke={2.4} /></Link>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h1 style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.title}</h1>
@@ -174,7 +178,7 @@ export function ChatPage() {
       ) : (
         <form className="composer" onSubmit={send}>
           <label htmlFor="chat-input" className="sr-only">{t('chat.input.placeholder')}</label>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
             {error ? <span role="alert" className="field__error"><Icon name="warn" size={18} />{error}</span> : null}
             <textarea id="chat-input" rows={1} maxLength={500} placeholder={t('chat.input.placeholder')} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} />
           </div>

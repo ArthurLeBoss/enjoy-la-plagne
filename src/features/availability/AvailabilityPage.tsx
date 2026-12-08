@@ -61,7 +61,7 @@ export function AvailabilityPage() {
 
         <section className="stack stack--s">
           <SectionTitle>{t('dispos.mine')}</SectionTitle>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: 8 }} role="group" aria-label={t('dispos.mine')}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: 'var(--space-2)' }} role="group" aria-label={t('dispos.mine')}>
             {days.map((d) => (
               <button key={d} type="button" className="chip" aria-pressed={mine.includes(d)} disabled={!s.canWrite} onClick={() => toggleDay(d)} style={{ justifyContent: 'center' }}>
                 {formatDay(`${d}T12:00:00Z`, i18n.language)}
@@ -75,7 +75,7 @@ export function AvailabilityPage() {
         <section className="stack stack--s">
           <SectionTitle>{t('dispos.who')}</SectionTitle>
           <SelectField label={t('form.date.label')} value={day} onChange={setDay} options={days.map((d) => ({ value: d, label: formatDay(`${d}T12:00:00Z`, i18n.language) }))} />
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
             <SelectField label={t('form.zone.label')} value={zone} onChange={setZone} options={[{ value: '', label: t('zone.all') }, ...ZONE_IDS.map((z) => ({ value: z, label: t(`zone.${z}`) }))]} />
             <SelectField label={t('form.level.label')} value={level} onChange={(v) => setLevel(v as Level | '')} options={[{ value: '', label: t('activities.filter.all') }, ...LEVELS.filter((l) => l !== 'all').map((l) => ({ value: l, label: t(`level.${l}`) }))]} />
           </div>
@@ -97,7 +97,7 @@ export function AvailabilityPage() {
       {consent ? (
         <Sheet title={t('dispos.consent.title')} onClose={() => setConsent(false)}>
           <p>{t('dispos.consent.text')}</p>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <ul style={{ margin: 0, paddingLeft: 'var(--space-5)' }}>
             <li>{t('dispos.consent.what')}</li>
             <li>{t('dispos.consent.who')}</li>
             <li>{t('dispos.consent.undo')}</li>

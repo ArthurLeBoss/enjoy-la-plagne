@@ -131,7 +131,7 @@ export function ActivityDetailPage() {
       <InfoRow label={t('activity.level')}>{t(`level.${a.level}`)}</InfoRow>
       <InfoRow label={t('activity.places')}>
         {placesText}
-        {a.capacity !== null ? <span style={{ display: 'block', marginTop: 8 }}><Bars filled={a.going_count} total={a.capacity} /></span> : null}
+        {a.capacity !== null ? <span style={{ display: 'block', marginTop: 'var(--space-2)' }}><Bars filled={a.going_count} total={a.capacity} /></span> : null}
       </InfoRow>
       {a.visitors_allowed ? <InfoRow label={t('activity.opening')}>{t('activity.openToVisitors')}</InfoRow> : null}
     </dl>
@@ -185,7 +185,7 @@ export function ActivityDetailPage() {
           ) : !cancelled ? (
             <div className="card" style={{ flexDirection: 'row', alignItems: 'flex-start', background: 'var(--color-surface-sunken)' }}>
               <Icon name="lock" size={22} />
-              <div className="stack stack--s" style={{ gap: 4 }}>
+              <div className="stack stack--s" style={{ gap: 'var(--space-1)' }}>
                 <b>{t('activity.access.lockedTitle', { count: a.going_count })}</b>
                 <span className="small">{t('activity.access.lockedText')}</span>
               </div>
@@ -201,7 +201,7 @@ export function ActivityDetailPage() {
             <Icon name="flag" size={18} />{' '}{t('activity.report')}
           </button>
         </div>
-        <aside className="desk-only desk-aside" style={{ padding: '24px 32px 0 0' }}>
+        <aside className="desk-only desk-aside" style={{ padding: 'var(--space-6) var(--space-7) 0 0' }}>
           <div className="card">
             <b style={{ fontSize: 22 }}>{rel ? t(`common.${rel}`) : formatDay(a.starts_at, i18n.language)}, {formatTime(a.starts_at)}</b>
             <span className="muted">{placesText}</span>

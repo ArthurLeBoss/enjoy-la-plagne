@@ -40,7 +40,7 @@ export function HomePage() {
         over={`${t('app.name')} · ${t('app.station')}`}
         title={t('home.hero.title')}
         sub={s.profile ? undefined : t('home.hero.subtitle')}
-        extra={s.profile ? <p className="header__sub" style={{ order: -1 }}>{t('home.greeting', { pseudo: s.profile.pseudo })}</p> : undefined}
+        kicker={s.profile ? t('home.greeting', { pseudo: s.profile.pseudo }) : undefined}
       />
       <div className="screen__body">
         {first && !s.profile ? (

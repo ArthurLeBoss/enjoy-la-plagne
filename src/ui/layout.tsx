@@ -33,8 +33,8 @@ export function BackButton({ to, label }: { to?: string; label?: string }) {
   );
 }
 
-export function Header({ title, over, sub, back, right, extra, size = 'l', plain }: {
-  title: ReactNode; over?: ReactNode; sub?: ReactNode; back?: ReactNode; right?: ReactNode; extra?: ReactNode; size?: 'l' | 'm'; plain?: boolean;
+export function Header({ title, over, kicker, sub, back, right, extra, size = 'l', plain }: {
+  title: ReactNode; over?: ReactNode; kicker?: ReactNode; sub?: ReactNode; back?: ReactNode; right?: ReactNode; extra?: ReactNode; size?: 'l' | 'm'; plain?: boolean;
 }) {
   const titleCls = ['header__title', size === 'm' ? 'header__title--m' : '', plain ? 'header__title--plain' : ''].filter(Boolean).join(' ');
   return (
@@ -48,6 +48,7 @@ export function Header({ title, over, sub, back, right, extra, size = 'l', plain
       ) : null}
       <div className="header__content">
         {over ? <span className="header__over">{over}</span> : null}
+        {kicker ? <p className="header__sub">{kicker}</p> : null}
         <h1 className={titleCls}>{title}</h1>
         {sub ? <p className="header__sub">{sub}</p> : null}
         {extra}

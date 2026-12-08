@@ -179,7 +179,11 @@ export function CreateActivityPage() {
           <TextField type="time" label={t('form.end.label')} optional help={t('form.end.help')} value={end} onChange={(e) => setEnd(e.target.value)} error={errors.end} />
           <div className="field">
             <span className="field__label">{t('form.level.label')}</span>
-            <Segmented label={t('form.level.label')} value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: t(`level.${l}`) }))} />
+            <div role="radiogroup" aria-label={t('form.level.label')} className="row row--wrap">
+              {LEVELS.map((l) => (
+                <button key={l} type="button" role="radio" aria-checked={level === l} className="chip" onClick={() => setLevel(l)}>{t(`level.${l}`)}</button>
+              ))}
+            </div>
           </div>
           <div className="field">
             <span className="field__label">{t('form.places.label')}</span>

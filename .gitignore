@@ -11,3 +11,4 @@ playwright-report
 *.log
 dist-demo
 backups
+dist-v0

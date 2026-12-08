@@ -110,7 +110,7 @@ export function AccountCreatePage() {
         </div>
         {status === 'visitor' ? (
           <div className="stack stack--s">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
               <TextField type="date" label={t('account.dates.from')} value={from} onChange={(e) => setFrom(e.target.value)} />
               <TextField type="date" label={t('account.dates.to')} value={to} onChange={(e) => setTo(e.target.value)} />
             </div>
