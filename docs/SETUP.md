@@ -55,3 +55,17 @@ lance l'app sur les données d'exemple.
 2. Faire valider les réponses de FAQ (les exemples de la démo ne sont pas importés en production).
 3. Tester sur de vrais téléphones, surtout un iPhone.
 4. Programmer la purge de fin de saison (`select public.season_purge(now() - interval '30 days')` avec le rôle service).
+
+## Bons plans : importer les lieux (lot 2)
+
+1. Remplis `lieux.csv` à la racine (Excel ou LibreOffice, enregistré en CSV UTF-8 ; virgule ou point-virgule acceptés).
+   Colonnes : `nom, type, zone, latitude, longitude, description, lien, acces, horaires, horaires_note, tarif_saisonnier, detail_tarif`.
+   - `type` : bar, restaurant, magasin, location (ou « location de matériel »), service, point_de_vue (ou « point de vue »), autre.
+   - `zone` : identifiant (`centre`, `1800`, `belleplagne`…) ou nom affiché (« Plagne Centre »).
+   - `latitude`, `longitude` : clic droit sur le lieu dans Google Maps, puis copier les deux nombres.
+   - `horaires` : `lun-ven 08:00-18:00; sam 09:00-19:00; dim ferme`. Plusieurs plages : `12:00-14:30,19:00-23:00`. Une plage qui finit avant de commencer passe minuit (`17:00-02:00`). Vide = horaires inconnus.
+   - `tarif_saisonnier` : oui ou non. `detail_tarif` : 80 caractères au plus.
+   - Supprime les 5 lignes « (exemple fictif) » avant l'import réel.
+2. Lance `npm run import:lieux -- lieux.csv`. En cas d'erreur, le rapport donne la ligne, la colonne et le problème ; rien n'est écrit.
+3. Si tout est bon, le fichier `supabase/seed/lieux.sql` est créé : colle-le dans l'éditeur SQL de Supabase et exécute-le.
+   Les lieux sont publiés. Un lieu qui existe déjà (même nom, même zone) est mis à jour : tu peux relancer sans créer de doublon.
