@@ -29,6 +29,9 @@ const FaqPage = lazy(() => import('../features/questions/FaqPage').then((m) => (
 const AdminPage = lazy(() => import('../features/moderation/AdminPage').then((m) => ({ default: m.AdminPage })));
 const NotificationsPage = lazy(() => import('../features/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 
+const LieuxPage = lazy(() => import('../features/lieux/LieuxPage').then((m) => ({ default: m.LieuxPage })));
+const LieuPage = lazy(() => import('../features/lieux/LieuPage').then((m) => ({ default: m.LieuPage })));
+const ProposerLieuPage = lazy(() => import('../features/lieux/ProposerLieuPage').then((m) => ({ default: m.ProposerLieuPage })));
 const AvailabilityPage = lazy(() => import('../features/availability/AvailabilityPage').then((m) => ({ default: m.AvailabilityPage })));
 
 export function AppV1({ api: given }: { api?: Api | null }) {
@@ -68,6 +71,9 @@ export function AppV1({ api: given }: { api?: Api | null }) {
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/profil/notifications" element={<NotificationsPage />} />
           {isEnabled('v2Availability') ? <Route path="/dispos" element={<AvailabilityPage />} /> : null}
+          {isEnabled('bonsPlans') ? <Route path="/bons-plans" element={<LieuxPage />} /> : null}
+          {isEnabled('bonsPlans') ? <Route path="/bons-plans/proposer" element={<ProposerLieuPage />} /> : null}
+          {isEnabled('bonsPlans') ? <Route path="/bons-plans/:id" element={<LieuPage />} /> : null}
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />
           <Route path="/compte/retrouver" element={<RestorePage />} />

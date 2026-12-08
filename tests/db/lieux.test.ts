@@ -137,7 +137,7 @@ describe('lieux · administration', () => {
         (r) => tryAs(db, w, r, () => db.query(`select public.report_content('lieu', $1, 'other')`, [id])));
       expect(errs).toEqual([]);
       // Pas de masquage automatique pour une erreur de lieu.
-      await asRole(db, w, 'inscrit', () => db.query(`select public.report_content('lieu', $1, 'other')`, [id]));
+      await asRole(db, w, 'inscrit', () => db.query(`select public.report_content('lieu', $1, 'wrong_info')`, [id]));
       expect((await db.query('select statut from public.lieux where id = $1', [id])).rows[0].statut).toBe('publie');
       const q = await asRole(db, w, 'moderateur', () => db.query('select * from public.moderation_queue()'));
       expect(q.rows.find((x) => x.target_type === 'lieu')).toMatchObject({ excerpt: 'Bar faux horaires', reports: 3 });

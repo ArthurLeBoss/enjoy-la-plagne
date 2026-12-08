@@ -42,4 +42,6 @@ export const LEVELS = ['all', 'intermediate', 'confirmed'] as const;
 export type Level = (typeof LEVELS)[number];
 
 export const REPORT_REASONS = ['spam', 'offensive', 'danger', 'private', 'other'] as const;
-export type ReportReason = (typeof REPORT_REASONS)[number];
+/** Motifs de « Signaler une erreur » sur un lieu. */
+export const LIEU_REPORT_REASONS = ['wrong_info', 'closed', 'spam', 'offensive', 'other'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number] | (typeof LIEU_REPORT_REASONS)[number];

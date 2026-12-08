@@ -52,9 +52,10 @@ export function Shell({ children }: { children: ReactNode }) {
 
   // Onglets avec barre du bas. Le détail d'une activité, le chat et les formulaires la remplacent.
   const p = location.pathname;
-  const tab = p === '/' || p === '/activites' || p === '/questions' || p === '/profil' || p === '/faq' || p === '/dispos';
+  const tab = p === '/' || p === '/activites' || p === '/questions' || p === '/profil' || p === '/faq' || p === '/dispos' || p === '/bons-plans';
   // Créer : caché pour les vacanciers (ils ne créent rien) et les séjours terminés.
-  const showCreate = tab && !expired && (!profile || canPublish);
+  // Sur la carte des bons plans, l'écran a son propre bouton « Proposer » : pas de bouton flottant par-dessus.
+  const showCreate = tab && p !== '/bons-plans' && !expired && (!profile || canPublish);
   const openCreate = () => requireAccount(() => setMenu(true));
 
   return (

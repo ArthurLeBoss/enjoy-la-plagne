@@ -11,7 +11,8 @@
     "profile": "Profile",
     "create": "Create",
     "label": "Main navigation",
-    "availability": "Free days"
+    "availability": "Free days",
+    "bonsPlans": "Good spots"
   },
   "common": {
     "back": "Back",
@@ -578,7 +579,9 @@
       "offensive": "Insulting or hateful",
       "danger": "Dangerous or illegal",
       "private": "Personal info",
-      "other": "Something else"
+      "other": "Something else",
+      "wrong_info": "Wrong info (hours, address, deal)",
+      "closed": "The place has closed"
     },
     "submit": "Send the report",
     "done": "Thanks. The moderators are looking. The content stays visible meanwhile."
@@ -596,7 +599,8 @@
       "reports": "Reports",
       "faq": "FAQ",
       "banned": "Banned",
-      "categories": "Categories"
+      "categories": "Categories",
+      "lieux": "Places"
     },
     "report": {
       "reason": "Reason: {reason}",
@@ -634,7 +638,8 @@
       "answer": "Answer",
       "activity": "Plan",
       "question": "Question",
-      "comment": "Comment"
+      "comment": "Comment",
+      "lieu": "Place"
     },
     "forbidden": "This page is for moderators only.",
     "done": {
@@ -665,6 +670,26 @@
       "icon": "Icon",
       "sort": "Order",
       "saved": "Category saved."
+    },
+    "lieux": {
+      "add": "Add a place",
+      "filter": "Place status",
+      "publish": "Approve",
+      "view": {
+        "propose": "To review",
+        "publie": "Published",
+        "masque": "Hidden"
+      },
+      "empty": {
+        "propose": "No place to review.",
+        "publie": "No published place.",
+        "masque": "No hidden place."
+      },
+      "edit": "Edit {nom}",
+      "saved": "Place saved.",
+      "published": "Place published.",
+      "deleteTitle": "Delete {nom}?",
+      "deleteText": "The place disappears for everyone. To hide it without losing it, hide it instead."
     }
   },
   "legal": {
@@ -752,7 +777,9 @@
     "captcha": "The anti-bot check failed. Try again.",
     "pseudo_taken": "This nickname is taken.",
     "stay_too_long": "Your stay is longer than 3 weeks.",
-    "stay_in_past": "Your departure date has already passed."
+    "stay_in_past": "Your departure date has already passed.",
+    "lieu_limit": "You already suggested 3 places today. Try again tomorrow.",
+    "duplicate": "That already exists."
   },
   "time": {
     "ago": {
@@ -836,5 +863,162 @@
     "login": "Log back in with Face ID or fingerprint",
     "loginFailed": "No passkey recognised here. Use your nickname and code.",
     "orCode": "or with your nickname and code"
+  },
+  "lieux": {
+    "title": "Good spots",
+    "count_one": "{count} place",
+    "count_other": "{count} places",
+    "error": "Couldn't load the places.",
+    "distance": "{distance} away",
+    "acces": "Access",
+    "link": "Website",
+    "report": "Report a mistake",
+    "missing": {
+      "title": "Place not found",
+      "text": "It may have been removed or hidden."
+    },
+    "statut": {
+      "propose": "Suggested: visible to you and moderators, waiting for approval.",
+      "masque": "Hidden: invisible to others.",
+      "publie": "Published"
+    },
+    "type": {
+      "all": "All types",
+      "bar": "Bar",
+      "restaurant": "Restaurant",
+      "magasin": "Shop",
+      "location": "Gear rental",
+      "service": "Service",
+      "point_de_vue": "Viewpoint",
+      "autre": "Other"
+    },
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "open": {
+      "open": "Open",
+      "closed": "Closed",
+      "closesAt": "closes at {heure}",
+      "opensAt": "opens at {heure}",
+      "opensTomorrow": "opens tomorrow at {heure}",
+      "opensDay": "opens {jour} at {heure}"
+    },
+    "tarif": {
+      "badge": "Seasonal deal"
+    },
+    "filter": {
+      "label": "Place filters",
+      "type": "Type",
+      "zone": "Area",
+      "tarif": "Seasonal deal",
+      "ouvert": "Open now"
+    },
+    "sort": {
+      "label": "Sort",
+      "near": "Nearest",
+      "name": "A to Z"
+    },
+    "list": {
+      "label": "List of places",
+      "show": "Show list",
+      "showMap": "Show map"
+    },
+    "empty": {
+      "title": "No place here",
+      "text": "Good spots are coming soon.",
+      "filtered": "Try fewer filters."
+    },
+    "map": {
+      "label": "Map of good spots",
+      "loading": "Loading the map…",
+      "failed": "The map can't show on this device. The list is still here.",
+      "me": "Your position",
+      "meShort": "You",
+      "cluster_one": "{count} place, zoom in",
+      "cluster_other": "{count} places, zoom in"
+    },
+    "locate": {
+      "cta": "Locate me",
+      "locating": "Searching…",
+      "denied": "Location refused. You can allow it in your browser settings. The map works without it.",
+      "unavailable": "Position not found right now. The map works without it.",
+      "far": "You are {distance} from the resort. Distances are still shown."
+    },
+    "go": {
+      "cta": "Get there",
+      "title": "Go to {nom}",
+      "google": "Open in Google Maps",
+      "apple": "Open in Apple Maps",
+      "walking": "Walking directions by default."
+    },
+    "hours": {
+      "title": "Opening hours",
+      "closed": "Closed",
+      "range": "{from} to {to}",
+      "to": "to",
+      "unknown": "Opening hours not given",
+      "note": "Good to know",
+      "from": "{day}, slot {n}, start",
+      "until": "{day}, slot {n}, end",
+      "removeRange": "Remove slot {n} on {day}",
+      "addRange": "Add a slot",
+      "overnight": "Ends after midnight",
+      "invalid": "A slot has the same or empty start and end.",
+      "copy": "Copy",
+      "copyLabel": "Copy {day} hours",
+      "copyTitle": "Copy {day} hours",
+      "copyAll": "Copy to every day",
+      "copyWeek": "Copy to weekdays (Monday to Friday)"
+    },
+    "propose": {
+      "cta": "Suggest",
+      "title": "Suggest a place",
+      "sub": "A bar, a restaurant, a useful address? Share it.",
+      "submit": "Send my suggestion",
+      "help": "Your place shows up once approved. Up to 3 suggestions a day.",
+      "done": "Thanks! Your place shows up once approved.",
+      "limit": "You already suggested 3 places today. Try again tomorrow.",
+      "duplicate": "A place with this name already exists in this area.",
+      "needAccount": "Create your seasonal account to suggest a place.",
+      "createAccount": "Create my account",
+      "seasonalOnly": "Only seasonal workers suggest places. You can still browse them all."
+    },
+    "form": {
+      "nom": "Place name",
+      "type": "Type",
+      "zone": "Area",
+      "zonePick": "Pick an area",
+      "pos": "Location",
+      "posHelp": "Tap the map to place the pin.",
+      "posMap": "Map: tap to place the spot",
+      "posCenter": "Place at the map centre",
+      "posMe": "Use my position",
+      "posSet": "Pin placed.",
+      "description": "Short description",
+      "lien": "Link",
+      "acces": "Access",
+      "accesHelp": "For example: entrance on the arcade side, level -1.",
+      "hours": "Add opening hours",
+      "hoursHelp": "Optional. Paris time.",
+      "hoursNote": "Note on hours",
+      "hoursNoteHelp": "For example: closed on 25 December.",
+      "tarif": "Seasonal deal",
+      "detail": "Deal details",
+      "detailHelp": "80 characters. For example: 10% off with the seasonal pass.",
+      "error": {
+        "nom": "Give a name (at least 2 characters).",
+        "zone": "Pick an area.",
+        "pos": "Place the pin on the map.",
+        "posOut": "This spot is outside La Plagne.",
+        "lien": "The link must start with https://",
+        "detail": "80 characters max."
+      }
+    }
   }
 }

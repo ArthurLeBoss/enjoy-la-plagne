@@ -528,6 +528,7 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       if (!p) throw new ApiError('not_allowed');
       const today = s.lieux.filter((l) => l.propose_par === p.id && new Date(l.created_at).getTime() >= dayStart()).length;
       if (!admin && today >= (s.settings.lieux_per_day ?? 3)) throw new ApiError('lieu_limit');
+      if (s.lieux.some((l) => l.zone_id === n.zone_id && l.nom.toLowerCase() === n.nom.toLowerCase())) throw new ApiError('duplicate');
       const lid = id('l');
       s.lieux.push({ ...n, id: lid, statut: 'propose', tarif_saisonnier: false, detail_tarif: null, propose_par: p.id, created_at: nowIso() });
       return lid;

@@ -9,10 +9,12 @@ import { useShell } from '../../app/Shell';
 import { QCATEGORIES, type QCategory } from '../../domain/catalog';
 import { useCategories } from '../../domain/categories';
 import { CategoriesAdmin } from './CategoriesAdmin';
+import { LieuxAdmin } from './LieuxAdmin';
+import { isEnabled } from '../../flags';
 import { toApiError } from '../../data/api';
 import type { BannedUser, FaqItem, QueueItem } from '../../data/types';
 
-type Tab = 'reports' | 'faq' | 'banned' | 'categories';
+type Tab = 'reports' | 'faq' | 'banned' | 'categories' | 'lieux';
 type Confirm = { kind: 'delete' | 'ban'; item: QueueItem } | null;
 
 /** E16 · Admin : modérer en trois boutons (masquer, supprimer, bannir), FAQ, bannis. Le rôle est vérifié côté serveur. */
@@ -75,6 +77,7 @@ export function AdminPage() {
           <button type="button" role="tab" aria-selected={tab === 'faq'} onClick={() => setTab('faq')}>{t('admin.tab.faq')}</button>
           <button type="button" role="tab" aria-selected={tab === 'banned'} onClick={() => setTab('banned')}>{t('admin.tab.banned')}</button>
           {cats.managed ? <button type="button" role="tab" aria-selected={tab === 'categories'} onClick={() => setTab('categories')}>{t('admin.tab.categories')}</button> : null}
+          {isEnabled('bonsPlans') && s.isAdmin ? <button type="button" role="tab" aria-selected={tab === 'lieux'} onClick={() => setTab('lieux')}>{t('admin.tab.lieux')}</button> : null}
         </div>
         {error ? <Banner kind="danger">{error}</Banner> : null}
 
@@ -132,6 +135,7 @@ export function AdminPage() {
         ) : null}
 
         {tab === 'categories' && cats.managed ? <CategoriesAdmin /> : null}
+        {tab === 'lieux' && s.isAdmin ? <LieuxAdmin /> : null}
 
         {tab === 'banned' ? (
           banned.length === 0 ? <EmptyState title={t('admin.banned.empty')} /> : banned.map((b) => (

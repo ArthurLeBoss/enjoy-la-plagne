@@ -28,7 +28,7 @@ export default defineConfig({
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }
         ]
       },
-      injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'], globIgnores: ['**/*vietnamese*', '**/*cyrillic*', '**/*greek*'] },
+      injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'], globIgnores: ['**/*vietnamese*', '**/*cyrillic*', '**/*greek*', '**/maplibre-gl-*'] },
       devOptions: { enabled: false }
     })
   ]

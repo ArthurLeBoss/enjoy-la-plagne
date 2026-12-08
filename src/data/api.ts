@@ -10,7 +10,7 @@ export type ErrorCode =
   | 'activity_limit' | 'question_limit' | 'answer_limit' | 'chat_rate_limit'
   | 'starts_in_past' | 'starts_too_far' | 'seasonal_only' | 'activity_cancelled' | 'activity_ended' | 'removed'
   | 'organizer_cannot_leave' | 'stay_too_long' | 'stay_in_past' | 'pseudo_taken' | 'not_allowed' | 'auth_required'
-  | 'not_found' | 'captcha' | 'network' | 'lieu_limit' | 'unknown';
+  | 'not_found' | 'captcha' | 'network' | 'lieu_limit' | 'duplicate' | 'unknown';
 
 const KNOWN: ErrorCode[] = [
   'activity_limit', 'question_limit', 'answer_limit', 'chat_rate_limit', 'starts_in_past', 'starts_too_far', 'seasonal_only',
@@ -30,6 +30,7 @@ export function toApiError(e: unknown): ApiError {
   const err = (e ?? {}) as { message?: string; code?: string; details?: string };
   const msg = err.message ?? String(e);
   if (err.code === '23505' && /pseudo/.test(msg + (err.details ?? ''))) return new ApiError('pseudo_taken', msg);
+  if (err.code === '23505') return new ApiError('duplicate', msg);
   const hit = KNOWN.find((k) => msg === k || msg.includes(k));
   if (hit) return new ApiError(hit, msg);
   if (err.code === '42501' || /row-level security|permission denied/.test(msg)) return new ApiError('not_allowed', msg);

@@ -20,3 +20,7 @@ export function formatDistance(km: number, lang = 'fr'): string {
   const n = km < 10 ? Math.round(km * 10) / 10 : Math.round(km);
   return `${n.toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR')} km`;
 }
+
+/** Cadre de La Plagne : la carte ne sort pas de cette zone, la base refuse un lieu en dehors. */
+export const BOUNDS = { minLat: 45.40, maxLat: 45.65, minLng: 6.55, maxLng: 6.85 };
+export const inBounds = (p: Pos) => p.lat >= BOUNDS.minLat && p.lat <= BOUNDS.maxLat && p.lng >= BOUNDS.minLng && p.lng <= BOUNDS.maxLng;

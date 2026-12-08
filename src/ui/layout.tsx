@@ -64,9 +64,15 @@ const NAV: Array<[string, IconName, string]> = [
   ['/profil', 'user', 'nav.profile']
 ];
 
-/** Onglets : la V2 ajoute « Dispos » (le brief prévoit la place dans la barre du bas). */
-function navItems(): Array<[string, IconName, string]> {
-  return isEnabled('v2Availability') ? [...NAV.slice(0, 3), ['/dispos', 'cal', 'nav.availability'], NAV[3] as [string, IconName, string]] : NAV;
+/**
+ * Onglets : la V2 ajoute « Dispos » (le brief prévoit la place dans la barre du bas), le lot 2 « Bons plans ».
+ * Cinq onglets au plus : avec « Bons plans », « Dispos » reste accessible depuis le profil seulement.
+ */
+export function navItems(): Array<[string, IconName, string]> {
+  const [home, acts, qs, profile] = NAV as [typeof NAV[0], typeof NAV[0], typeof NAV[0], typeof NAV[0]];
+  if (isEnabled('bonsPlans')) return [home, acts, ['/bons-plans', 'map', 'nav.bonsPlans'], qs, profile];
+  if (isEnabled('v2Availability')) return [home, acts, qs, ['/dispos', 'cal', 'nav.availability'], profile];
+  return NAV;
 }
 
 export function BottomNav({ badges = {} }: { badges?: Record<string, number> }) {
@@ -74,7 +80,7 @@ export function BottomNav({ badges = {} }: { badges?: Record<string, number> }) 
   const items = navItems();
   return (
     <nav className="bottom-nav" aria-label={t('nav.label')}>
-      <div className="bottom-nav__inner" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+      <div className="bottom-nav__inner" data-n={items.length} style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
         {items.map(([to, icon, key]) => (
           <NavLink key={to} to={to} end={to === '/'}>
             {({ isActive }) => (

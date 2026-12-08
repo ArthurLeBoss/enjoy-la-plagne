@@ -108,6 +108,10 @@ create trigger lieux_audit after insert or update or delete on public.lieux for 
 alter table public.reports drop constraint if exists reports_target_type_check;
 alter table public.reports add constraint reports_target_type_check
   check (target_type in ('activity', 'message', 'question', 'answer', 'comment', 'lieu'));
+-- Deux motifs propres aux lieux : information fausse (horaires, adresse, tarif) et lieu fermé.
+alter table public.reports drop constraint if exists reports_reason_check;
+alter table public.reports add constraint reports_reason_check
+  check (reason in ('spam', 'offensive', 'danger', 'private', 'other', 'wrong_info', 'closed'));
 
 create or replace function public.content_author(p_type text, p_id uuid) returns uuid
 language sql stable security definer set search_path = public as $$

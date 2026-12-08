@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Sheet } from '../../ui/layout';
 import { Banner, Button } from '../../ui/primitives';
-import { REPORT_REASONS, type ReportReason } from '../../domain/catalog';
+import { LIEU_REPORT_REASONS, REPORT_REASONS, type ReportReason } from '../../domain/catalog';
 import { useSession } from '../../session/SessionProvider';
 import { useShell } from '../../app/Shell';
 import type { ReportTarget } from '../../data/types';
 
 /** E18 · Signaler : motif, envoi, retour clair. La personne signalée ne sait pas qui l'a fait. */
-export function ReportSheet({ type, id, onClose }: { type: ReportTarget; id: string; onClose: () => void }) {
+export function ReportSheet({ type, id, onClose, title }: { type: ReportTarget; id: string; onClose: () => void; title?: string }) {
   const { t } = useTranslation();
   const { api } = useSession();
   const { toast } = useShell();
@@ -32,12 +32,12 @@ export function ReportSheet({ type, id, onClose }: { type: ReportTarget; id: str
   }
 
   return (
-    <Sheet title={t('report.title')} onClose={onClose}>
+    <Sheet title={title ?? t('report.title')} onClose={onClose}>
       <p>{t('report.intro')}</p>
       {error ? <Banner kind="danger">{t('account.error.network')}</Banner> : null}
       <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
         <legend className="sr-only">{t('report.title')}</legend>
-        {REPORT_REASONS.map((r) => (
+        {(type === 'lieu' ? LIEU_REPORT_REASONS : REPORT_REASONS).map((r) => (
           <label key={r} className="radio-row">
             <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} />
             {t(`report.reason.${r}`)}

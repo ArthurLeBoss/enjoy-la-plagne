@@ -22,6 +22,9 @@ registerRoute(
 );
 registerRoute(({ request }) => request.destination === 'font', new StaleWhileRevalidate({ cacheName: 'fonts' }));
 
+// Bibliothèque de carte (lot 2) : hors du précache (800 Ko), gardée en cache après la première visite de « Bons plans ».
+registerRoute(({ url }) => url.pathname.startsWith('/assets/maplibre-gl-'), new StaleWhileRevalidate({ cacheName: 'map-lib', plugins: [new ExpirationPlugin({ maxEntries: 4 })] }));
+
 self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') void self.skipWaiting();
 });

@@ -11,7 +11,8 @@
     "profile": "Profil",
     "create": "Créer",
     "label": "Navigation principale",
-    "availability": "Dispos"
+    "availability": "Dispos",
+    "bonsPlans": "Bons plans"
   },
   "common": {
     "back": "Retour",
@@ -578,7 +579,9 @@
       "offensive": "Insultant ou haineux",
       "danger": "Dangereux ou illégal",
       "private": "Infos personnelles",
-      "other": "Autre chose"
+      "other": "Autre chose",
+      "wrong_info": "Info fausse (horaires, adresse, tarif)",
+      "closed": "Le lieu a fermé"
     },
     "submit": "Envoyer le signalement",
     "done": "Merci. La modération regarde. Le contenu reste visible en attendant."
@@ -596,7 +599,8 @@
       "reports": "Signalements",
       "faq": "FAQ",
       "banned": "Bannis",
-      "categories": "Catégories"
+      "categories": "Catégories",
+      "lieux": "Lieux"
     },
     "report": {
       "reason": "Motif : {reason}",
@@ -634,7 +638,8 @@
       "answer": "Réponse",
       "activity": "Activité",
       "question": "Question",
-      "comment": "Commentaire"
+      "comment": "Commentaire",
+      "lieu": "Lieu"
     },
     "forbidden": "Cette page est réservée à la modération.",
     "done": {
@@ -665,6 +670,26 @@
       "icon": "Icône",
       "sort": "Ordre",
       "saved": "Catégorie enregistrée."
+    },
+    "lieux": {
+      "add": "Ajouter un lieu",
+      "filter": "Statut des lieux",
+      "publish": "Valider",
+      "view": {
+        "propose": "À valider",
+        "publie": "Publiés",
+        "masque": "Masqués"
+      },
+      "empty": {
+        "propose": "Aucun lieu à valider.",
+        "publie": "Aucun lieu publié.",
+        "masque": "Aucun lieu masqué."
+      },
+      "edit": "Modifier {nom}",
+      "saved": "Lieu enregistré.",
+      "published": "Lieu publié.",
+      "deleteTitle": "Supprimer {nom} ?",
+      "deleteText": "Le lieu disparaît pour tout le monde. Pour le cacher sans le perdre, masque-le plutôt."
     }
   },
   "legal": {
@@ -752,7 +777,9 @@
     "captcha": "La vérification anti-robots a échoué. Réessaie.",
     "pseudo_taken": "Ce pseudo est déjà pris.",
     "stay_too_long": "Ton séjour dépasse 3 semaines.",
-    "stay_in_past": "Ton départ est déjà passé."
+    "stay_in_past": "Ton départ est déjà passé.",
+    "lieu_limit": "Tu as déjà proposé 3 lieux aujourd'hui. Réessaie demain.",
+    "duplicate": "Ça existe déjà."
   },
   "time": {
     "ago": {
@@ -836,5 +863,162 @@
     "login": "Me reconnecter avec Face ID ou empreinte",
     "loginFailed": "Pas de passkey reconnue ici. Utilise ton pseudo et ton code.",
     "orCode": "ou avec ton pseudo et ton code"
+  },
+  "lieux": {
+    "title": "Bons plans",
+    "count_one": "{count} lieu",
+    "count_other": "{count} lieux",
+    "error": "Impossible de charger les lieux.",
+    "distance": "à {distance}",
+    "acces": "Accès",
+    "link": "Site du lieu",
+    "report": "Signaler une erreur",
+    "missing": {
+      "title": "Lieu introuvable",
+      "text": "Il a peut-être été retiré ou masqué."
+    },
+    "statut": {
+      "propose": "Proposé : visible par toi et la modération, en attente de validation.",
+      "masque": "Masqué : invisible pour les autres.",
+      "publie": "Publié"
+    },
+    "type": {
+      "all": "Tous les types",
+      "bar": "Bar",
+      "restaurant": "Restaurant",
+      "magasin": "Magasin",
+      "location": "Location de matériel",
+      "service": "Service",
+      "point_de_vue": "Point de vue",
+      "autre": "Autre"
+    },
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    },
+    "open": {
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "closesAt": "ferme à {heure}",
+      "opensAt": "ouvre à {heure}",
+      "opensTomorrow": "ouvre demain à {heure}",
+      "opensDay": "ouvre {jour} à {heure}"
+    },
+    "tarif": {
+      "badge": "Tarif saisonnier"
+    },
+    "filter": {
+      "label": "Filtres des lieux",
+      "type": "Type",
+      "zone": "Zone",
+      "tarif": "Tarif saisonnier",
+      "ouvert": "Ouvert maintenant"
+    },
+    "sort": {
+      "label": "Trier",
+      "near": "Les plus proches",
+      "name": "De A à Z"
+    },
+    "list": {
+      "label": "Liste des lieux",
+      "show": "Voir la liste",
+      "showMap": "Voir la carte"
+    },
+    "empty": {
+      "title": "Aucun lieu ici",
+      "text": "Les bons plans arrivent bientôt.",
+      "filtered": "Essaie avec moins de filtres."
+    },
+    "map": {
+      "label": "Carte des bons plans",
+      "loading": "Chargement de la carte…",
+      "failed": "La carte ne s'affiche pas sur cet appareil. La liste reste là.",
+      "me": "Ta position",
+      "meShort": "Toi",
+      "cluster_one": "{count} lieu, zoomer",
+      "cluster_other": "{count} lieux, zoomer"
+    },
+    "locate": {
+      "cta": "Me localiser",
+      "locating": "Recherche…",
+      "denied": "Localisation refusée. Tu peux l'autoriser dans les réglages du navigateur. La carte marche sans.",
+      "unavailable": "Position introuvable pour l'instant. La carte marche sans.",
+      "far": "Tu es à {distance} de la station. Les distances restent affichées."
+    },
+    "go": {
+      "cta": "Y aller",
+      "title": "Aller à {nom}",
+      "google": "Ouvrir dans Google Maps",
+      "apple": "Ouvrir dans Plans",
+      "walking": "Itinéraire à pied par défaut."
+    },
+    "hours": {
+      "title": "Horaires",
+      "closed": "Fermé",
+      "range": "{from} à {to}",
+      "to": "à",
+      "unknown": "Horaires non renseignés",
+      "note": "À savoir",
+      "from": "{day}, plage {n}, début",
+      "until": "{day}, plage {n}, fin",
+      "removeRange": "Retirer la plage {n} du {day}",
+      "addRange": "Ajouter une plage",
+      "overnight": "Finit après minuit",
+      "invalid": "Une plage a un début et une fin identiques ou vides.",
+      "copy": "Copier",
+      "copyLabel": "Copier les horaires du {day}",
+      "copyTitle": "Copier les horaires du {day}",
+      "copyAll": "Copier sur tous les jours",
+      "copyWeek": "Copier sur la semaine (lundi à vendredi)"
+    },
+    "propose": {
+      "cta": "Proposer",
+      "title": "Proposer un lieu",
+      "sub": "Un bar, un resto, une adresse utile ? Partage-la.",
+      "submit": "Envoyer ma proposition",
+      "help": "Ton lieu sera visible après validation. 3 propositions par jour au plus.",
+      "done": "Merci ! Ton lieu sera visible après validation.",
+      "limit": "Tu as déjà proposé 3 lieux aujourd'hui. Réessaie demain.",
+      "duplicate": "Un lieu porte déjà ce nom dans cette zone.",
+      "needAccount": "Crée ton compte saisonnier pour proposer un lieu.",
+      "createAccount": "Créer mon compte",
+      "seasonalOnly": "Seuls les saisonniers proposent des lieux. Tu peux quand même tous les consulter."
+    },
+    "form": {
+      "nom": "Nom du lieu",
+      "type": "Type",
+      "zone": "Zone",
+      "zonePick": "Choisis une zone",
+      "pos": "Emplacement",
+      "posHelp": "Touche la carte pour placer le point.",
+      "posMap": "Carte : touche pour placer le lieu",
+      "posCenter": "Placer au centre de la carte",
+      "posMe": "Utiliser ma position",
+      "posSet": "Point placé.",
+      "description": "Description courte",
+      "lien": "Lien",
+      "acces": "Accès",
+      "accesHelp": "Par exemple : entrée côté galerie, au niveau -1.",
+      "hours": "Ajouter les horaires",
+      "hoursHelp": "Facultatif. Heure de Paris.",
+      "hoursNote": "Note sur les horaires",
+      "hoursNoteHelp": "Par exemple : fermé le 25 décembre.",
+      "tarif": "Tarif saisonnier",
+      "detail": "Détail du tarif",
+      "detailHelp": "80 caractères. Par exemple : -10 % avec le pass saisonnier.",
+      "error": {
+        "nom": "Donne un nom (2 caractères au moins).",
+        "zone": "Choisis une zone.",
+        "pos": "Place le point sur la carte.",
+        "posOut": "Ce point est en dehors de La Plagne.",
+        "lien": "Le lien doit commencer par https://",
+        "detail": "80 caractères au plus."
+      }
+    }
   }
 }
