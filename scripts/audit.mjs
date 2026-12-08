@@ -35,7 +35,14 @@ export const SCREENS = [
   ['notifications', '/profil/notifications?demo_as=marco.bp'],
   ['E17-confidentialite', '/confidentialite'],
   ['E17-mentions-legales', '/mentions-legales'],
-  ['qr', '/qr']
+  ['qr', '/qr'],
+  // Lot 2 (drapeaux bonsPlans et idees allumés dans la démo de test)
+  ['L2-bons-plans-carte', '/bons-plans'],
+  ['L2-fiche-lieu', '/bons-plans/l-crozet?demo_as=tom.b'],
+  ['L2-proposer-lieu', '/bons-plans/proposer?demo_as=marie.v'],
+  ['L2-admin-lieux', '/admin?demo_as=modo.enjoy'],
+  ['L2-idees', '/idees?demo_as=tom.b'],
+  ['L2-creation-preremplie', '/activites/nouvelle?demo_as=tom.b&idee=i-raclette&zone=centre&lieu=l-crozet']
 ];
 const WIDTHS = [360, 390, 430];
 const THEMES = ['light', 'dark'];

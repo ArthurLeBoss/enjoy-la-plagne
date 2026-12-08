@@ -27,6 +27,10 @@ for (const width of [360, 390, 430]) {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(over, path).toBeLessThanOrEqual(0);
     }
+    // Admin : cinq onglets avec « Lieux » (lot 2).
+    await page.goto('/admin?demo_as=modo.enjoy');
+    await page.getByRole('tab', { name: 'Lieux' }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 'admin lieux').toBeLessThanOrEqual(0);
   });
 }
 
