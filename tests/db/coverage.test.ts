@@ -12,7 +12,7 @@ describe('garde-fous globaux', () => {
 
   it('les fonctions internes ne sont pas appelables par anon ni authenticated', async () => {
     await withDb(async (db) => {
-      const internal = ['audit', 'chat_system', 'promote_waitlist', 'refresh_activity_counts', 'set_hidden', 'content_author', 'answers_today', 'verify_recovery', 'season_purge', 'backup_export', 'notify', 'push_batch', 'drop_push_endpoint', 'purge_notifications', 'purge_availability', 'passkey_challenge_new', 'passkey_challenge_take', 'passkey_save', 'passkey_find', 'passkey_used', 'passkey_list_for'];
+      const internal = ['audit', 'chat_system', 'promote_waitlist', 'refresh_activity_counts', 'set_hidden', 'content_author', 'answers_today', 'verify_recovery', 'season_purge', 'backup_export', 'notify', 'push_batch', 'drop_push_endpoint', 'purge_notifications', 'purge_availability', 'passkey_challenge_new', 'passkey_challenge_take', 'passkey_save', 'passkey_find', 'passkey_used', 'passkey_list_for', 'purge_tarifs'];
       const r = await db.query(`select p.proname, has_function_privilege('anon', p.oid, 'execute') as anon, has_function_privilege('authenticated', p.oid, 'execute') as auth
         from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = any($1)`, [internal]);
       expect(r.rows.length).toBe(internal.length);

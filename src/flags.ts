@@ -9,7 +9,9 @@ export type Flag =
   | 'v15Categories' // J10 catégories gérées par un admin
   | 'v2Availability' // J11 calendrier de dispos
   | 'v2Suggestions' // J12 suggestions
-  | 'v2Passkeys'; // J13 passkeys
+  | 'v2Passkeys' // J13 passkeys
+  | 'bonsPlans' // Lot 2 · onglet Bons plans (carte des lieux)
+  | 'idees'; // Lot 2 · idées d'activités
 
 const ENV_KEYS: Record<Flag, string> = {
   v1: 'VITE_FLAG_V1',
@@ -17,7 +19,9 @@ const ENV_KEYS: Record<Flag, string> = {
   v15Categories: 'VITE_FLAG_V15_CATEGORIES',
   v2Availability: 'VITE_FLAG_V2_AVAILABILITY',
   v2Suggestions: 'VITE_FLAG_V2_SUGGESTIONS',
-  v2Passkeys: 'VITE_FLAG_V2_PASSKEYS'
+  v2Passkeys: 'VITE_FLAG_V2_PASSKEYS',
+  bonsPlans: 'VITE_FLAG_BONS_PLANS',
+  idees: 'VITE_FLAG_IDEES'
 };
 
 const DEFAULTS: Record<Flag, boolean> = {
@@ -26,7 +30,9 @@ const DEFAULTS: Record<Flag, boolean> = {
   v15Categories: false,
   v2Availability: false,
   v2Suggestions: false,
-  v2Passkeys: false
+  v2Passkeys: false,
+  bonsPlans: false,
+  idees: false
 };
 
 let overrides: Partial<Record<Flag, boolean>> = {};

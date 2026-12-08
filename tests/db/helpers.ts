@@ -30,6 +30,8 @@ export async function as<T>(db: Db, who: { role: 'anon' } | { role: 'authenticat
   try {
     const out = await fn();
     await db.query('reset role');
+    // L'identité simulée ne doit pas survivre à l'appel (sinon une écriture « serveur » passe pour celle d'un compte).
+    await db.query(`select set_config('request.jwt.claims', '', true)`);
     await db.query('release savepoint as_role');
     return out;
   } catch (e) {

@@ -5,7 +5,7 @@
  */
 import { ApiError, type Api } from './api';
 import type {
-  AppNotification, NotificationKind, CategoryRow,
+  AppNotification, NotificationKind, CategoryRow, Lieu,
   Activity, Answer, BannedUser, ChatMessage, Comment, FaqItem, MemberState, NewActivity, Profile, Question, QueueItem,
   ReportTarget, Subscription
 } from './types';
@@ -49,6 +49,7 @@ export type FakeState = {
   push: Set<string>;
   notifs: Array<AppNotification & { user: string }>;
   categories: CategoryRow[];
+  lieux: Lieu[];
   avail: Array<{ user: string; day: string }>;
   passkeys: Array<{ id: string; user: string; label: string | null; created_at: string; last_used_at: string | null }>;
   /** Démo et tests : identifiant de compte que l'authentificateur simulé renvoie. */
@@ -61,7 +62,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), avail: [], availVisible: new Set(), passkeys: [], deviceKey: null, settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), lieux: [], avail: [], availVisible: new Set(), passkeys: [], deviceKey: null, settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -511,6 +512,38 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
         if (n >= 2) out.push({ day, n });
       }
       return out;
+    },
+    async lieux() {
+      await tick(); maybeFail();
+      return s.lieux.filter((l) => l.statut === 'publie').sort((a, b) => a.nom.localeCompare(b.nom)).map((l) => ({ ...l }));
+    },
+    async lieu(lid) {
+      const l = s.lieux.find((x) => x.id === lid && (x.statut === 'publie' || x.propose_par === sess.me || isMod()));
+      return l ? { ...l } : null;
+    },
+    async proposerLieu(n) {
+      await tick(); maybeFail();
+      const admin = isAdmin();
+      const p = admin ? me() : canPublish();
+      if (!p) throw new ApiError('not_allowed');
+      const today = s.lieux.filter((l) => l.propose_par === p.id && new Date(l.created_at).getTime() >= dayStart()).length;
+      if (!admin && today >= (s.settings.lieux_per_day ?? 3)) throw new ApiError('lieu_limit');
+      const lid = id('l');
+      s.lieux.push({ ...n, id: lid, statut: 'propose', tarif_saisonnier: false, detail_tarif: null, propose_par: p.id, created_at: nowIso() });
+      return lid;
+    },
+    async lieuxAdmin() {
+      if (!isMod()) throw new ApiError('not_allowed');
+      return s.lieux.map((l) => ({ ...l }));
+    },
+    async saveLieu(lid, patch) {
+      if (!isAdmin()) throw new ApiError('not_allowed');
+      const l = s.lieux.find((x) => x.id === lid);
+      if (l) Object.assign(l, patch);
+    },
+    async deleteLieu(lid) {
+      if (!isAdmin()) throw new ApiError('not_allowed');
+      s.lieux = s.lieux.filter((x) => x.id !== lid);
     },
     async passkeys() {
       return s.passkeys.filter((k) => k.user === sess.me).map(({ user: _u, ...k }) => ({ ...k }));

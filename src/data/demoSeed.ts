@@ -4,7 +4,7 @@
  */
 import { emptyState, type FakeState } from './fakeApi';
 import { addDays, localDay, zonedToUtc } from '../lib/dates';
-import type { Activity, Profile, Question } from './types';
+import type { Activity, Lieu, Profile, Question } from './types';
 
 export function seedDemo(now: () => Date = () => new Date()): FakeState {
   const s = emptyState(now);
@@ -88,5 +88,21 @@ export function seedDemo(now: () => Date = () => new Date()): FakeState {
   faq('housing', 'Mon logement a un souci de chauffage, je fais quoi ?', 'Préviens ton employeur ou ta résidence par écrit, avec une photo. Exemple à faire valider.', 1);
   faq('work', 'Où trouver les offres de dernière minute ?', 'Aux panneaux des galeries et à l\'office du tourisme. Exemple à faire valider.', 1);
   faq('health', 'Où trouver un médecin ?', 'Cabinets à Plagne Centre et Belle Plagne, sur rendez-vous ou le matin. Exemple à faire valider.', 1);
+  // Lieux fictifs (démo et tests). Les vrais lieux viennent de lieux.csv (scripts/import-lieux.ts).
+  const sem = (lv: [string, string][], sam: [string, string][] = lv, dim: [string, string][] = lv) => [lv, lv, lv, lv, lv, sam, dim];
+  const lieu = (id: string, x: Partial<Lieu>): Lieu => ({
+    id, nom: '', type: 'autre', zone_id: 'centre', latitude: 45.5056, longitude: 6.6774, description: null, lien: null, acces: null,
+    horaires: null, horaires_note: null, tarif_saisonnier: false, detail_tarif: null, statut: 'publie', propose_par: null, created_at: old, ...x
+  });
+  s.lieux.push(
+    lieu('l-cordee', { nom: 'Bar La Cordée (exemple)', type: 'bar', zone_id: '1800', latitude: 45.5118, longitude: 6.6985, description: 'Blind test le mardi, concerts le jeudi.', horaires: sem([['17:00', '02:00']]), tarif_saisonnier: true, detail_tarif: '-10 % avec le pass saisonnier', acces: 'Au bout de la galerie, côté pistes.' }),
+    lieu('l-galerie', { nom: 'Terrasse de la galerie (exemple)', type: 'bar', zone_id: 'centre', latitude: 45.5058, longitude: 6.6779, description: 'Grande terrasse au soleil, apéro après le service.', horaires: sem([['10:00', '23:00']]), acces: 'Entrée côté galerie, au niveau -1.' }),
+    lieu('l-crozet', { nom: 'Le Crozet (exemple)', type: 'restaurant', zone_id: 'centre', latitude: 45.5049, longitude: 6.6768, description: 'Plat du jour, tartiflette le vendredi.', horaires: sem([['12:00', '14:30'], ['19:00', '22:30']], [['12:00', '14:30'], ['19:00', '22:30']], []), horaires_note: 'Fermé le 25 décembre', tarif_saisonnier: true, detail_tarif: 'Menu saisonnier à 14 €' }),
+    lieu('l-skiloc', { nom: 'Glisse Location (exemple)', type: 'location', zone_id: 'belleplagne', latitude: 45.5006, longitude: 6.7009, description: 'Skis, snowboards, raquettes.', horaires: sem([['08:30', '19:00']]), tarif_saisonnier: true, detail_tarif: '-20 % sur la location à la saison' }),
+    lieu('l-epicerie', { nom: 'Épicerie du Soleil (exemple)', type: 'magasin', zone_id: 'soleil', latitude: 45.5092, longitude: 6.7051, horaires: sem([['08:00', '12:30'], ['16:00', '19:30']], [['08:00', '19:30']], [['08:00', '12:30']]) }),
+    lieu('l-laverie', { nom: 'Laverie du Centre (exemple)', type: 'service', zone_id: 'centre', latitude: 45.5061, longitude: 6.6762, description: 'Machines 8 kg, séchoirs.', horaires: sem([['07:00', '22:00']]) }),
+    lieu('l-vue', { nom: 'Belvédère de la Roche (exemple)', type: 'point_de_vue', zone_id: 'bellecote', latitude: 45.4931, longitude: 6.6902, description: 'Vue sur le Mont Blanc au coucher du soleil.', acces: 'Dix minutes à pied depuis le haut du télésiège.' }),
+    lieu('l-luge', { nom: 'Piste de luge (exemple)', type: 'autre', zone_id: 'belleplagne', latitude: 45.4999, longitude: 6.6995, horaires: sem([['17:00', '20:00']], [['17:00', '20:00']], []) })
+  );
   return s;
 }

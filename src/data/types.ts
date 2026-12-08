@@ -146,7 +146,7 @@ export type FaqItem = {
 
 export type Subscription = { kind: 'zone' | 'category' | 'question'; target: string };
 
-export type ReportTarget = 'activity' | 'message' | 'question' | 'answer' | 'comment';
+export type ReportTarget = 'activity' | 'message' | 'question' | 'answer' | 'comment' | 'lieu';
 export type QueueItem = {
   target_type: ReportTarget;
   target_id: string;
@@ -175,3 +175,29 @@ export type FreePerson = { user_id: string; pseudo: string; zone_id: string; lev
 export type Suggestion = { day: string; n: number };
 
 export type Passkey = { id: string; label: string | null; created_at: string; last_used_at: string | null };
+
+// ---- Lot 2 · Bons plans
+import type { Horaires } from '../lib/horaires';
+export const LIEU_TYPES = ['bar', 'restaurant', 'magasin', 'location', 'service', 'point_de_vue', 'autre'] as const;
+export type LieuType = (typeof LIEU_TYPES)[number];
+export type LieuStatut = 'propose' | 'publie' | 'masque';
+export type Lieu = {
+  id: string;
+  nom: string;
+  type: LieuType;
+  zone_id: ZoneId;
+  latitude: number;
+  longitude: number;
+  description: string | null;
+  lien: string | null;
+  acces: string | null;
+  horaires: Horaires | null;
+  horaires_note: string | null;
+  tarif_saisonnier: boolean;
+  detail_tarif: string | null;
+  statut: LieuStatut;
+  propose_par: string | null;
+  created_at: string;
+};
+export type NewLieu = Pick<Lieu, 'nom' | 'type' | 'zone_id' | 'latitude' | 'longitude' | 'description' | 'lien' | 'acces' | 'horaires' | 'horaires_note'>;
+export type LieuPatch = Partial<Omit<Lieu, 'id' | 'created_at' | 'propose_par'>>;

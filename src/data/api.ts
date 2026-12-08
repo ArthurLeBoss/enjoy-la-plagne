@@ -1,7 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
   Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
-  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion, Passkey
+  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion, Passkey, Lieu, NewLieu, LieuPatch
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -10,12 +10,12 @@ export type ErrorCode =
   | 'activity_limit' | 'question_limit' | 'answer_limit' | 'chat_rate_limit'
   | 'starts_in_past' | 'starts_too_far' | 'seasonal_only' | 'activity_cancelled' | 'activity_ended' | 'removed'
   | 'organizer_cannot_leave' | 'stay_too_long' | 'stay_in_past' | 'pseudo_taken' | 'not_allowed' | 'auth_required'
-  | 'not_found' | 'captcha' | 'network' | 'unknown';
+  | 'not_found' | 'captcha' | 'network' | 'lieu_limit' | 'unknown';
 
 const KNOWN: ErrorCode[] = [
   'activity_limit', 'question_limit', 'answer_limit', 'chat_rate_limit', 'starts_in_past', 'starts_too_far', 'seasonal_only',
   'activity_cancelled', 'activity_ended', 'removed', 'organizer_cannot_leave', 'stay_too_long', 'stay_in_past', 'not_allowed',
-  'auth_required', 'not_found'
+  'auth_required', 'not_found', 'lieu_limit'
 ];
 
 export class ApiError extends Error {
@@ -110,6 +110,13 @@ export interface Api {
   setAvailabilityVisible(on: boolean): Promise<void>;
   freeOn(day: string, zone: string | null, level: string | null): Promise<FreePerson[]>;
   suggestions(): Promise<Suggestion[]>;
+  // Bons plans (lot 2) : lieux publiés pour tous, propositions des saisonniers, administration
+  lieux(): Promise<Lieu[]>;
+  lieu(id: string): Promise<Lieu | null>;
+  proposerLieu(l: NewLieu): Promise<string>;
+  lieuxAdmin(): Promise<Lieu[]>;
+  saveLieu(id: string, patch: LieuPatch): Promise<void>;
+  deleteLieu(id: string): Promise<void>;
   // Passkeys (V2)
   passkeys(): Promise<Passkey[]>;
   registerPasskey(label: string | null): Promise<void>;

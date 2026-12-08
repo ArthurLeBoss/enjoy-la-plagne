@@ -5,6 +5,7 @@ import { dateRange } from '../lib/dates';
 import type { ZoneId } from '../domain/catalog';
 
 const ACT_COLS = 'id,creator_id,title,category,zone_id,place,starts_at,ends_at,capacity,level,description,visitors_allowed,lang,status,cancel_reason,going_count,waitlist_count,hidden,created_at';
+const LIEU_COLS = 'id,nom,type,zone_id,latitude,longitude,description,lien,acces,horaires,horaires_note,tarif_saisonnier,detail_tarif,statut,propose_par,created_at';
 const Q_COLS = 'id,author_id,title,detail,category,zone_id,lang,status,chosen_answer_id,answer_count,hidden,created_at';
 
 /** Lève une ApiError si la réponse Supabase contient une erreur. */
@@ -293,6 +294,27 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     setAvailabilityVisible: (on) => rpc('set_availability_visible', { p_visible: on }),
     freeOn: (day, zone, level) => rpc('free_on', { p_day: day, p_zone: zone, p_level: level }),
     suggestions: () => rpc('availability_suggestions'),
+
+    // ---- Bons plans
+    async lieux() {
+      return check(await sb.from('lieux').select(LIEU_COLS).eq('statut', 'publie').order('nom')) as never;
+    },
+    async lieu(id) {
+      return check(await sb.from('lieux').select(LIEU_COLS).eq('id', id).maybeSingle()) as never;
+    },
+    async proposerLieu(l) {
+      const r = check(await sb.from('lieux').insert(l).select('id').single()) as { id: string };
+      return r.id;
+    },
+    async lieuxAdmin() {
+      return check(await sb.from('lieux').select(LIEU_COLS).order('statut').order('nom')) as never;
+    },
+    async saveLieu(id, patch) {
+      check(await sb.from('lieux').update(patch).eq('id', id));
+    },
+    async deleteLieu(id) {
+      check(await sb.from('lieux').delete().eq('id', id));
+    },
 
     // ---- Passkeys (V2) : cérémonie WebAuthn via la fonction « passkey »
     async passkeys() {

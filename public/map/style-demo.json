@@ -1,0 +1,6 @@
+{
+  "version": 8,
+  "name": "Enjoy démo (sans fond de carte)",
+  "sources": {},
+  "layers": [{ "id": "fond", "type": "background", "paint": { "background-color": "#E8E1D3" } }]
+}
