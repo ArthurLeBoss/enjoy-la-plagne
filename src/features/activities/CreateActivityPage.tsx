@@ -11,7 +11,11 @@ import { useCategories } from '../../domain/categories';
 import { addDays, localDay, zonedToUtc } from '../../lib/dates';
 import { toApiError } from '../../data/api';
 import { safeUrl } from '../../v0/links';
-import type { Activity } from '../../data/types';
+import type { Activity, Lieu } from '../../data/types';
+import { isEnabled } from '../../flags';
+import { ouvertA } from '../../lib/horaires';
+import { LieuChooser } from '../idees/LieuChooser';
+import { ideeToCategory, TYPE_TO_CATEGORY } from '../idees/logic';
 import { ActivityCard } from './ActivityCard';
 import { useMine } from './useMine';
 
@@ -45,6 +49,14 @@ export function CreateActivityPage() {
   const [failure, setFailure] = useState<string | null>(null);
   const [created, setCreated] = useState<Activity | null>(null);
   const [copied, setCopied] = useState(false);
+  // Lot 2 : lien vers un lieu publié (Bons plans) et préremplissage depuis une idée ou une fiche de lieu.
+  const withLieux = isEnabled('bonsPlans');
+  const [lieux, setLieux] = useState<Lieu[]>([]);
+  const [lieu, setLieu] = useState<Lieu | null>(null);
+  const pickLieu = (l: Lieu | null) => {
+    setLieu(l);
+    if (l) setPlace(l.nom);
+  };
 
   // Suggestion (V2) : jour prérempli.
   const jour = sp.get('jour');
@@ -65,6 +77,36 @@ export function CreateActivityPage() {
       setUnlimited(a.capacity === null); setCapacity(a.capacity ?? 8); setDescription(a.description ?? ''); setVisitors(a.visitors_allowed);
     });
   }, [from, s.api]);
+
+  const ideeId = sp.get('idee');
+  const lieuParam = sp.get('lieu');
+  const zoneParam = sp.get('zone');
+  useEffect(() => {
+    if (!withLieux && !ideeId) return;
+    let alive = true;
+    void (async () => {
+      const [all, idees] = await Promise.all([withLieux ? s.api.lieux() : Promise.resolve([] as Lieu[]), ideeId ? s.api.idees() : Promise.resolve([])]);
+      if (!alive) return;
+      setLieux(all);
+      const active = cats.list.filter((c) => c.active).map((c) => c.id);
+      if (zoneParam && ZONE_IDS.includes(zoneParam as ZoneId)) setZone(zoneParam as ZoneId);
+      const idee = idees.find((i) => i.id === ideeId);
+      if (idee) {
+        setTitle(idee.titre);
+        setCategory(ideeToCategory(idee.categorie, active));
+        if (idee.places_suggerees) { setUnlimited(false); setCapacity(idee.places_suggerees); }
+      }
+      const l = all.find((x) => x.id === lieuParam);
+      if (l) {
+        setZone(l.zone_id as ZoneId);
+        setLieu(l);
+        setPlace(l.nom);
+        if (!idee) { const c = TYPE_TO_CATEGORY[l.type]; if (active.includes(c)) setCategory(c); }
+      }
+    })().catch(() => undefined);
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ideeId, lieuParam, zoneParam, withLieux, s.api]);
 
   const maxActive = s.settings.max_active_activities ?? 3;
   const myActive = mine.acts.filter((a) => a.creator_id === s.profile?.id && a.status === 'active' && new Date(a.ends_at) > new Date());
@@ -98,6 +140,8 @@ export function CreateActivityPage() {
   }
 
   const chosenDay = dayMode === 'today' ? today : dayMode === 'tomorrow' ? addDays(today, 1) : day;
+  // Avertissement (sans blocage) : le lieu choisi est fermé à la date et l'heure prévues.
+  const closedAtStart = lieu && time ? ouvertA(lieu.horaires, zonedToUtc(chosenDay, time)) === false : false;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -126,7 +170,7 @@ export function CreateActivityPage() {
       const id = await s.api.createActivity({
         title: title.trim(), category, zone_id: zone, place: place.trim(), starts_at: starts.toISOString(), ends_at: ends ? ends.toISOString() : null,
         capacity: unlimited ? null : capacity, level, description: description.trim() || null, external_url: link.trim() || null,
-        visitors_allowed: visitors, lang: i18n.language === 'en' ? 'en' : 'fr'
+        visitors_allowed: visitors, lang: i18n.language === 'en' ? 'en' : 'fr', lieu_id: lieu?.id ?? null
       });
       setCreated(await s.api.getActivity(id));
     } catch (err) {
@@ -153,6 +197,7 @@ export function CreateActivityPage() {
         <form className="screen__body" onSubmit={submit} noValidate>
           {nErr ? <Banner kind="danger" role="alert">{t('form.error.summary', { count: nErr })}</Banner> : null}
           {failure ? <Banner kind="danger" role="alert">{failure}</Banner> : null}
+          {isEnabled('idees') ? <ButtonLink to="/idees" kind="secondary" icon="lightbulb">{t('idees.entry')}</ButtonLink> : null}
           <TextField label={t('form.title.label')} placeholder={t('form.title.placeholder')} value={title} onChange={(e) => setTitle(e.target.value)} error={errors.title} maxLength={80} />
           <div className="field">
             <span className="field__label" id="cat-label">{t('form.category.label')}</span>
@@ -165,7 +210,8 @@ export function CreateActivityPage() {
             </div>
             {errors.category ? <span role="alert" className="field__error"><Icon name="warn" size={18} />{errors.category}</span> : null}
           </div>
-          <SelectField label={t('form.zone.label')} value={zone} onChange={(v) => setZone(v as ZoneId)} options={ZONE_IDS.map((z) => ({ value: z, label: t(`zone.${z}`) }))} />
+          <SelectField label={t('form.zone.label')} value={zone} onChange={(v) => { setZone(v as ZoneId); if (lieu && lieu.zone_id !== v) setLieu(null); }} options={ZONE_IDS.map((z) => ({ value: z, label: t(`zone.${z}`) }))} />
+          {withLieux ? <LieuChooser lieux={lieux} zone={zone} category={category} value={lieu} onPick={pickLieu} /> : null}
           <TextField label={t('form.place.label')} placeholder={t('form.place.placeholder')} help={t('form.place.help')} value={place} onChange={(e) => setPlace(e.target.value)} error={errors.place} maxLength={80} />
           <div className="field">
             <span className="field__label">{t('form.date.label')}</span>
@@ -174,6 +220,7 @@ export function CreateActivityPage() {
             {dayMode === 'other' ? <input aria-label={t('common.pickDate')} className="field__control" type="date" min={today} value={day} onChange={(e) => setDay(e.target.value)} /> : null}
           </div>
           <TextField type="time" label={t('form.time.label')} value={time} onChange={(e) => setTime(e.target.value)} error={errors.time} />
+          {closedAtStart && lieu ? <Banner kind="warning">{t('idees.form.closed', { nom: lieu.nom })}</Banner> : null}
 
           <SectionTitle>{t('form.options')}</SectionTitle>
           <TextField type="time" label={t('form.end.label')} optional help={t('form.end.help')} value={end} onChange={(e) => setEnd(e.target.value)} error={errors.end} />

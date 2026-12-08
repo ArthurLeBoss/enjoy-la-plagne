@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = ['/', '/activites', '/activites/a-trace', '/activites/a-trace/chat', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite', '/mentions-legales', '/bons-plans', '/bons-plans/l-crozet', '/bons-plans/proposer?demo_as=marie.v', '/admin?demo_as=modo.enjoy'];
+const PAGES = ['/', '/activites', '/activites/a-trace', '/activites/a-trace/chat', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite', '/mentions-legales', '/bons-plans', '/bons-plans/l-crozet', '/bons-plans/proposer?demo_as=marie.v', '/admin?demo_as=modo.enjoy', '/idees?demo_as=tom.b', '/activites/nouvelle?demo_as=tom.b&idee=i-raclette&zone=centre&lieu=l-crozet'];
 
 for (const scheme of ['light', 'dark'] as const) {
   test.describe(`accessibilité WCAG 2.1 AA · ${scheme === 'light' ? 'clair' : 'sombre'}`, () => {

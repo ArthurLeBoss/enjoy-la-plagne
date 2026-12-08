@@ -21,7 +21,7 @@ test('chat : avec le clavier ouvert, le champ de saisie reste visible', async ({
 for (const width of [360, 390, 430]) {
   test(`aucun débordement horizontal à ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/', '/activites', '/activites/a-trace?demo_as=lea_snow', '/activites/nouvelle?demo_as=marie.v', '/questions', '/profil?demo_as=marie.v', '/admin?demo_as=modo.enjoy', '/bons-plans', '/bons-plans/l-crozet', '/bons-plans/proposer?demo_as=marie.v']) {
+    for (const path of ['/', '/activites', '/activites/a-trace?demo_as=lea_snow', '/activites/nouvelle?demo_as=marie.v', '/questions', '/profil?demo_as=marie.v', '/admin?demo_as=modo.enjoy', '/bons-plans', '/bons-plans/l-crozet', '/bons-plans/proposer?demo_as=marie.v', '/idees?demo_as=tom.b', '/activites/nouvelle?demo_as=tom.b&idee=i-raclette&zone=centre&lieu=l-crozet']) {
       await page.goto(path);
       await page.locator('main').first().waitFor();
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

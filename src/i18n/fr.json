@@ -1024,5 +1024,65 @@
         "detail": "80 caractères au plus."
       }
     }
+  },
+  "idees": {
+    "title": "Idées",
+    "sub": "Pas d'inspiration ? Pioche une idée pour ta zone.",
+    "entry": "Je ne sais pas quoi organiser",
+    "error": "Impossible de charger les idées.",
+    "cta": "Organiser ça",
+    "lieux_one": "Un lieu pour ça",
+    "lieux_other": "{count} lieux pour ça",
+    "filter": {
+      "moment": "Quand",
+      "categorie": "Catégorie"
+    },
+    "moment": {
+      "aujourdhui": "Aujourd'hui",
+      "soir": "Ce soir",
+      "weekend": "Ce week-end"
+    },
+    "when": {
+      "jour": "En journée",
+      "soir": "Le soir"
+    },
+    "cat": {
+      "ski": "Ski / snow",
+      "sport": "Sport",
+      "bar": "Bar",
+      "soiree": "Soirée",
+      "resto": "Resto",
+      "balade": "Balade",
+      "autre": "Autre"
+    },
+    "empty": {
+      "title": "Aucune idée avec ces filtres",
+      "text": "Lance ta propre activité, ou change de zone.",
+      "cta": "Créer sans idée"
+    },
+    "emptyList": {
+      "title": "Rien de prévu dans ta zone, lance quelque chose"
+    },
+    "form": {
+      "lieu": "Lieu de la station",
+      "lieuHelp": "Facultatif. Choisis un lieu des Bons plans, ou écris le lieu ci-dessous.",
+      "choose": "Choisir un lieu",
+      "change": "Changer de lieu",
+      "other": "Autre lieu (je l'écris)",
+      "search": "Chercher par nom",
+      "inZone": "Dans la zone {zone}",
+      "noneInZone": "Aucun lieu ici avec ces filtres.",
+      "otherZones": "Autres zones",
+      "closed": "D'après ses horaires, {nom} est fermé à ce moment-là. Tu peux quand même créer l'activité."
+    },
+    "linked": {
+      "title": "Le lieu",
+      "atStart": "À l'heure de la sortie :"
+    },
+    "atLieu": {
+      "title": "Prochaines activités ici",
+      "none": "Rien de prévu ici pour l'instant.",
+      "cta": "Organiser une activité ici"
+    }
   }
 }

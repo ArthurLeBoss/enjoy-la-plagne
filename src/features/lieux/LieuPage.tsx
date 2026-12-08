@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { BackButton, Header, Screen } from '../../ui/layout';
-import { Banner, Button, EmptyState, SectionTitle, Tag } from '../../ui/primitives';
+import { Banner, Button, ButtonLink, EmptyState, SectionTitle, Tag } from '../../ui/primitives';
 import { Icon } from '../../ui/Icon';
 import { useRequireAccount, useSession } from '../../session/SessionProvider';
 import { ReportSheet } from '../moderation/ReportSheet';
-import type { Lieu } from '../../data/types';
+import type { Activity, Lieu } from '../../data/types';
+import { isEnabled } from '../../flags';
+import { ActivityCard } from '../activities/ActivityCard';
 import { GoButton, HoursTable, OpenBadge, TarifBadge, useGeoloc, useMinute } from './parts';
 import { distanceKm, formatDistance } from './geo';
 
@@ -20,6 +22,14 @@ export function LieuPage() {
   const [geo] = useGeoloc();
   const [lieu, setLieu] = useState<Lieu | null | undefined>(undefined);
   const [report, setReport] = useState(false);
+  const [next, setNext] = useState<Activity[]>([]);
+  const withIdees = isEnabled('idees');
+  useEffect(() => {
+    if (!withIdees) return;
+    let alive = true;
+    api.activitiesAtLieu(id).then((x) => alive && setNext(x)).catch(() => undefined);
+    return () => { alive = false; };
+  }, [api, id, withIdees]);
 
   useEffect(() => {
     let alive = true;
@@ -64,6 +74,14 @@ export function LieuPage() {
           {lieu.horaires ? <HoursTable horaires={lieu.horaires} now={now} /> : <p className="muted">{t('lieux.hours.unknown')}</p>}
           {lieu.horaires_note ? <p className="small"><Tag kind="waiting" label={t('lieux.hours.note')} /> {lieu.horaires_note}</p> : null}
         </section>
+
+        {withIdees && lieu.statut === 'publie' ? (
+          <section className="stack stack--s" aria-labelledby="lieu-next">
+            <SectionTitle><span id="lieu-next">{t('idees.atLieu.title')}</span></SectionTitle>
+            {next.length ? next.map((a) => <ActivityCard key={a.id} a={a} />) : <p className="muted">{t('idees.atLieu.none')}</p>}
+            <ButtonLink to={`/activites/nouvelle?lieu=${lieu.id}`} kind="secondary" icon="plus">{t('idees.atLieu.cta')}</ButtonLink>
+          </section>
+        ) : null}
 
         {lieu.lien ? (
           <a className="list-row" href={lieu.lien} target="_blank" rel="noopener noreferrer">

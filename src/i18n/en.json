@@ -1024,5 +1024,65 @@
         "detail": "80 characters max."
       }
     }
+  },
+  "idees": {
+    "title": "Ideas",
+    "sub": "No inspiration? Pick an idea for your area.",
+    "entry": "I don't know what to organise",
+    "error": "Couldn't load the ideas.",
+    "cta": "Organise this",
+    "lieux_one": "A place for this",
+    "lieux_other": "{count} places for this",
+    "filter": {
+      "moment": "When",
+      "categorie": "Category"
+    },
+    "moment": {
+      "aujourdhui": "Today",
+      "soir": "Tonight",
+      "weekend": "This weekend"
+    },
+    "when": {
+      "jour": "During the day",
+      "soir": "In the evening"
+    },
+    "cat": {
+      "ski": "Ski / snowboard",
+      "sport": "Sport",
+      "bar": "Bar",
+      "soiree": "Night out",
+      "resto": "Restaurant",
+      "balade": "Walk",
+      "autre": "Other"
+    },
+    "empty": {
+      "title": "No idea with these filters",
+      "text": "Start your own activity, or change area.",
+      "cta": "Create without an idea"
+    },
+    "emptyList": {
+      "title": "Nothing planned in your area, start something"
+    },
+    "form": {
+      "lieu": "Place in the resort",
+      "lieuHelp": "Optional. Pick a place from Good spots, or type the place below.",
+      "choose": "Pick a place",
+      "change": "Change place",
+      "other": "Other place (I'll type it)",
+      "search": "Search by name",
+      "inZone": "In {zone}",
+      "noneInZone": "No place here with these filters.",
+      "otherZones": "Other areas",
+      "closed": "According to its hours, {nom} is closed at that time. You can still create the activity."
+    },
+    "linked": {
+      "title": "The place",
+      "atStart": "At the time of the activity:"
+    },
+    "atLieu": {
+      "title": "Next activities here",
+      "none": "Nothing planned here yet.",
+      "cta": "Organise an activity here"
+    }
   }
 }

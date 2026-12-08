@@ -104,6 +104,9 @@ export function seedDemo(now: () => Date = () => new Date()): FakeState {
     lieu('l-vue', { nom: 'Belvédère de la Roche (exemple)', type: 'point_de_vue', zone_id: 'bellecote', latitude: 45.4931, longitude: 6.6902, description: 'Vue sur le Mont Blanc au coucher du soleil.', acces: 'Dix minutes à pied depuis le haut du télésiège.' }),
     lieu('l-luge', { nom: 'Piste de luge (exemple)', type: 'autre', zone_id: 'belleplagne', latitude: 45.4999, longitude: 6.6995, horaires: sem([['17:00', '20:00']], [['17:00', '20:00']], []) })
   );
+  // Démo seulement : code de récupération connu pour lea_snow, pour essayer « Retrouver mon compte »
+  // et passer d'un compte à l'autre sans recharger (les données de démo vivent en mémoire).
+  s.codes.set('u-lea', { code: 'DEMQ2026', fails: 0, lockedUntil: 0 });
   // Idées d'activités (sous-ensemble d'idees.csv), dont une inactive qui ne doit jamais apparaître.
   const idee = (id: string, titre: string, categorie: Idee['categorie'], type: Idee['type_lieu_suggere'], zone: string | null, moment: Idee['moment'], description: string, places: number | null, actif = true) =>
     s.idees.push({ id, titre, categorie, type_lieu_suggere: type, zone_id: zone, moment, description, places_suggerees: places, actif });

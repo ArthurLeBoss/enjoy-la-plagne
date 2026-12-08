@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { Header, Screen, Sheet } from '../../ui/layout';
-import { Banner, Button, CategoryTile, DaySeparator, EmptyState } from '../../ui/primitives';
+import { Banner, Button, ButtonLink, CategoryTile, DaySeparator, EmptyState } from '../../ui/primitives';
+import { isEnabled } from '../../flags';
 import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
 import { useShell } from '../../app/Shell';
@@ -113,8 +114,9 @@ export function ActivitiesPage() {
                 {nActive ? <button type="button" className="link-btn" onClick={() => setSp(new URLSearchParams(), { replace: true })}>{t('common.clearFilters')}</button> : null}
               </div>
               {load.items.length === 0 ? (
-                <EmptyState title={t('activities.empty.title')} text={t('activities.empty.text')}>
+                <EmptyState title={isEnabled('idees') ? t('idees.emptyList.title') : t('activities.empty.title')} text={t('activities.empty.text')}>
                   {!profile || canPublish ? <Button kind="primary" icon="plus" onClick={openCreate}>{t('activities.empty.cta')}</Button> : null}
+                  {isEnabled('idees') ? <ButtonLink to={f.zone ? `/idees?zone=${f.zone}` : '/idees'} kind="secondary" icon="lightbulb">{t('idees.entry')}</ButtonLink> : null}
                 </EmptyState>
               ) : (
                 groups.map(([day, items]) => (

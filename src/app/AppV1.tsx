@@ -32,6 +32,7 @@ const NotificationsPage = lazy(() => import('../features/notifications/Notificat
 const LieuxPage = lazy(() => import('../features/lieux/LieuxPage').then((m) => ({ default: m.LieuxPage })));
 const LieuPage = lazy(() => import('../features/lieux/LieuPage').then((m) => ({ default: m.LieuPage })));
 const ProposerLieuPage = lazy(() => import('../features/lieux/ProposerLieuPage').then((m) => ({ default: m.ProposerLieuPage })));
+const IdeesPage = lazy(() => import('../features/idees/IdeesPage').then((m) => ({ default: m.IdeesPage })));
 const AvailabilityPage = lazy(() => import('../features/availability/AvailabilityPage').then((m) => ({ default: m.AvailabilityPage })));
 
 export function AppV1({ api: given }: { api?: Api | null }) {
@@ -74,6 +75,7 @@ export function AppV1({ api: given }: { api?: Api | null }) {
           {isEnabled('bonsPlans') ? <Route path="/bons-plans" element={<LieuxPage />} /> : null}
           {isEnabled('bonsPlans') ? <Route path="/bons-plans/proposer" element={<ProposerLieuPage />} /> : null}
           {isEnabled('bonsPlans') ? <Route path="/bons-plans/:id" element={<LieuPage />} /> : null}
+          {isEnabled('idees') ? <Route path="/idees" element={<IdeesPage />} /> : null}
           <Route path="/compte/nouveau" element={<AccountCreatePage />} />
           <Route path="/compte/code" element={<RecoveryCodePage />} />
           <Route path="/compte/retrouver" element={<RestorePage />} />

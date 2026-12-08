@@ -14,6 +14,8 @@ import type { Activity, Membership, Participant } from '../../data/types';
 import { ExternalLinkSheet } from '../ExternalLinkSheet';
 import { ReportSheet } from '../moderation/ReportSheet';
 import { placesLeft } from './ActivityCard';
+import { LinkedLieu } from '../lieux/LinkedLieu';
+import { isEnabled } from '../../flags';
 
 type Data = { a: Activity; me: Membership | null; people: Participant[]; link: string | null; hasLink: boolean; unread: number };
 
@@ -157,6 +159,7 @@ export function ActivityDetailPage() {
           {ended && !cancelled ? <Banner kind="info" icon="checkCircle" title={t('activity.ended.title')}>{t('activity.ended.text', { count: s.settings.chat_read_days ?? 7 })}</Banner> : null}
           {visitorBlocked && !cancelled && !ended ? <Banner kind="info" icon="shield" title={t('activity.seasonalOnly.title')}>{t('activity.seasonalOnly.text')}</Banner> : null}
           {info}
+          {isEnabled('bonsPlans') && a.lieu_id ? <LinkedLieu lieuId={a.lieu_id} startsAt={a.starts_at} /> : null}
 
           {going ? (
             <section className="stack stack--s">

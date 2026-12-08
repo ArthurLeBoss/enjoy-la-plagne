@@ -326,7 +326,8 @@ button.entry { font: inherit; text-align: left; cursor: pointer; width: 100%; }
 
 /* ---------- Bons plans (lot 2) ---------- */
 .tag--tarif { background: var(--color-sun); color: var(--color-on-sun); }
-.tag--long { height: auto; min-height: 28px; white-space: normal; padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.tag--long { display: inline-block; height: auto; min-height: 28px; white-space: normal; line-height: var(--lh-snug); padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.tag--long > .icon { display: inline-block; vertical-align: -3px; margin-right: var(--space-1); }
 .tag__detail { font-weight: var(--fw-medium); }
 
 .lieux-screen { flex: none; max-width: none; overflow: hidden; height: calc(100dvh - var(--nav-h) - var(--space-4) - env(safe-area-inset-bottom)); }
@@ -411,3 +412,10 @@ button.entry { font: inherit; text-align: left; cursor: pointer; width: 100%; }
   .lieux-panel__toggle { display: none; }
   .lieux-panel__list[hidden] { display: flex; }
 }
+
+/* ---------- Idées (lot 2) ---------- */
+.idee-card { gap: var(--space-3); }
+.idee-card__title { font-size: var(--fs-title-s); font-weight: var(--fw-black); line-height: var(--lh-snug); }
+.lieu-row--btn { width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; font: inherit; cursor: pointer; }
+.lieu-row--btn[aria-pressed='true'] { background: var(--color-info-bg); }
+.lieu-chosen { gap: var(--space-2); }
