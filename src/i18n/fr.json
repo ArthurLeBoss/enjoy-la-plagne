@@ -782,7 +782,8 @@
     "stay_too_long": "Ton séjour dépasse 3 semaines.",
     "stay_in_past": "Ton départ est déjà passé.",
     "lieu_limit": "Tu as déjà proposé 3 lieux aujourd'hui. Réessaie demain.",
-    "duplicate": "Ça existe déjà."
+    "duplicate": "Ça existe déjà.",
+    "lieu_not_published": "Ce lieu n'est plus disponible. Choisis-en un autre ou écris le lieu à la main."
   },
   "time": {
     "ago": {

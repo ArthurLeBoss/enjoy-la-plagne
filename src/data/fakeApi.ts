@@ -5,7 +5,7 @@
  */
 import { ApiError, type Api } from './api';
 import type {
-  AppNotification, NotificationKind, CategoryRow, Lieu,
+  AppNotification, NotificationKind, CategoryRow, Idee, Lieu,
   Activity, Answer, BannedUser, ChatMessage, Comment, FaqItem, MemberState, NewActivity, Profile, Question, QueueItem,
   ReportTarget, Subscription
 } from './types';
@@ -50,6 +50,7 @@ export type FakeState = {
   notifs: Array<AppNotification & { user: string }>;
   categories: CategoryRow[];
   lieux: Lieu[];
+  idees: (Idee & { actif: boolean })[];
   avail: Array<{ user: string; day: string }>;
   passkeys: Array<{ id: string; user: string; label: string | null; created_at: string; last_used_at: string | null }>;
   /** Démo et tests : identifiant de compte que l'authentificateur simulé renvoie. */
@@ -62,7 +63,7 @@ export type FakeState = {
 export function emptyState(now: () => Date = () => new Date()): FakeState {
   return {
     now, me: null, profiles: [], codes: new Map(), activities: [], links: new Map(), members: [], messages: [], reads: new Map(),
-    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), lieux: [], avail: [], availVisible: new Set(), passkeys: [], deviceKey: null, settings: { ...DEFAULT_SETTINGS }, failNext: null
+    questions: [], answers: [], votes: new Set(), faq: [], subs: [], reports: [], push: new Set(), notifs: [], categories: BUILTIN_CATEGORIES.map((c) => ({ ...c })), lieux: [], idees: [], avail: [], availVisible: new Set(), passkeys: [], deviceKey: null, settings: { ...DEFAULT_SETTINGS }, failNext: null
   };
 }
 
@@ -131,6 +132,11 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
     if (type === 'message') { const m = s.messages.find((x) => x.id === tid); if (m) m.hidden = on; }
     if (type === 'answer') { const a = s.answers.find((x) => x.id === tid); if (a) { a.hidden = on; a.hidden_reason = on ? reason : null; } }
     if (type === 'comment') for (const a of s.answers) for (const c of a.comments) if (c.id === tid) c.hidden = on;
+    if (type === 'lieu') { const l = s.lieux.find((x) => x.id === tid); if (l) { l.statut = on ? 'masque' : 'publie'; unlink(); } }
+  }
+  /** Comme la base : une activité ne reste liée qu'à un lieu publié. */
+  function unlink() {
+    for (const a of s.activities) if (a.lieu_id && !s.lieux.some((l) => l.id === a.lieu_id && l.statut === 'publie')) a.lieu_id = null;
   }
   const visibleAct = (a: Activity) => !a.hidden || isMod();
 
@@ -243,12 +249,14 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       if (active >= limit(p, 'max_active_activities')) throw new ApiError('activity_limit');
       if (new Date(n.starts_at).getTime() < s.now().getTime() - 5 * 60_000) throw new ApiError('starts_in_past');
       if (!s.categories.some((c) => c.id === n.category && c.active)) throw new ApiError('unknown');
+      if (n.lieu_id && !s.lieux.some((l) => l.id === n.lieu_id && l.statut === 'publie')) throw new ApiError('lieu_not_published');
       const aid = id('a');
       const ends = n.ends_at ?? new Date(new Date(n.starts_at).getTime() + (s.settings.default_duration_hours ?? 4) * 3600_000).toISOString();
       s.activities.push({
         id: aid, creator_id: p.id, creator: null, title: n.title.trim(), category: n.category, zone_id: n.zone_id, place: n.place.trim(),
         starts_at: n.starts_at, ends_at: ends, capacity: n.capacity, level: n.level, description: n.description, visitors_allowed: n.visitors_allowed,
-        lang: n.lang, status: 'active', cancel_reason: null, going_count: 0, waitlist_count: 0, hidden: false, created_at: nowIso()
+        lang: n.lang, status: 'active', cancel_reason: null, going_count: 0, waitlist_count: 0, hidden: false, created_at: nowIso(),
+        lieu_id: n.lieu_id ?? null
       });
       if (n.external_url) s.links.set(aid, n.external_url);
       s.members.push({ activity_id: aid, user_id: p.id, state: 'going', joined_at: nowIso() });
@@ -541,10 +549,23 @@ export function createFakeApi(s: FakeState = emptyState(), opts: { ownSession?: 
       if (!isAdmin()) throw new ApiError('not_allowed');
       const l = s.lieux.find((x) => x.id === lid);
       if (l) Object.assign(l, patch);
+      unlink();
     },
     async deleteLieu(lid) {
       if (!isAdmin()) throw new ApiError('not_allowed');
       s.lieux = s.lieux.filter((x) => x.id !== lid);
+      unlink();
+    },
+    async idees() {
+      await tick(); maybeFail();
+      return s.idees.filter((i) => i.actif).map(({ actif: _a, ...i }) => ({ ...i })).sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
+    },
+    async activitiesAtLieu(lid) {
+      await tick();
+      return s.activities
+        .filter((a) => a.lieu_id === lid && a.status === 'active' && visibleAct(a) && new Date(a.ends_at) > s.now())
+        .sort((a, b) => a.starts_at.localeCompare(b.starts_at)).slice(0, 3)
+        .map((a) => ({ ...a, creator: author(a.creator_id) }));
     },
     async passkeys() {
       return s.passkeys.filter((k) => k.user === sess.me).map(({ user: _u, ...k }) => ({ ...k }));

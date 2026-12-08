@@ -17,7 +17,8 @@
     "build:demo": "vite build --mode e2e --outDir dist-demo",
     "demo": "vite --mode demo",
     "demo:full": "vite --mode demo-full",
-    "import:lieux": "vite-node scripts/import-lieux.ts --"
+    "import:lieux": "vite-node scripts/import-lieux.ts --",
+    "import:idees": "vite-node scripts/import-idees.ts --"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.0",

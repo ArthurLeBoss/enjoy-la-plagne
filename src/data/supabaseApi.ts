@@ -4,7 +4,7 @@ import type { Activity, Answer, Author, ChatMessage, Comment, Question } from '.
 import { dateRange } from '../lib/dates';
 import type { ZoneId } from '../domain/catalog';
 
-const ACT_COLS = 'id,creator_id,title,category,zone_id,place,starts_at,ends_at,capacity,level,description,visitors_allowed,lang,status,cancel_reason,going_count,waitlist_count,hidden,created_at';
+const ACT_COLS = 'id,creator_id,title,category,zone_id,place,starts_at,ends_at,capacity,level,description,visitors_allowed,lang,status,cancel_reason,going_count,waitlist_count,hidden,created_at,lieu_id';
 const LIEU_COLS = 'id,nom,type,zone_id,latitude,longitude,description,lien,acces,horaires,horaires_note,tarif_saisonnier,detail_tarif,statut,propose_par,created_at';
 const Q_COLS = 'id,author_id,title,detail,category,zone_id,lang,status,chosen_answer_id,answer_count,hidden,created_at';
 
@@ -147,7 +147,7 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
       rpc<string>('create_activity', {
         p_title: a.title, p_category: a.category, p_zone: a.zone_id, p_place: a.place, p_starts_at: a.starts_at, p_ends_at: a.ends_at,
         p_capacity: a.capacity, p_level: a.level, p_description: a.description, p_external_url: a.external_url,
-        p_visitors_allowed: a.visitors_allowed, p_lang: a.lang
+        p_visitors_allowed: a.visitors_allowed, p_lang: a.lang, p_lieu_id: a.lieu_id ?? null
       }),
     cancelActivity: (id, reason) => rpc('cancel_activity', { p_id: id, p_reason: reason }),
     joinActivity: (id) => rpc<'going' | 'waitlist'>('join_activity', { p_id: id }),
@@ -296,6 +296,14 @@ export function createSupabaseApi(url: string, anonKey: string, client?: Supabas
     suggestions: () => rpc('availability_suggestions'),
 
     // ---- Bons plans
+    async idees() {
+      return check(await sb.from('idees').select('id,titre,categorie,type_lieu_suggere,zone_id,moment,description,places_suggerees').order('titre')) as never;
+    },
+    async activitiesAtLieu(lieuId) {
+      const rows = check(await sb.from('activities').select(ACT_COLS).eq('lieu_id', lieuId).eq('status', 'active').gt('ends_at', new Date().toISOString()).order('starts_at').limit(3)) as Array<Omit<Activity, 'creator'>>;
+      const map = await authors(rows.map((r) => r.creator_id));
+      return rows.map((r) => ({ ...r, creator: map.get(r.creator_id) ?? null }));
+    },
     async lieux() {
       return check(await sb.from('lieux').select(LIEU_COLS).eq('statut', 'publie').order('nom')) as never;
     },

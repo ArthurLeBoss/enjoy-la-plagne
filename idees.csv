@@ -1,0 +1,22 @@
+titre,categorie,type_lieu_suggere,zone,moment,description,places_suggerees,actif
+Apéro après le service,bar,bar,,soir,"On se retrouve pour décompresser après le boulot. Simple, sans réservation.",8,oui
+Afterwork en terrasse,bar,bar,centre,soir,Un verre au soleil couchant avec ceux qui finissent tôt.,6,oui
+Blind test entre saisonniers,soiree,bar,1800,soir,Des équipes de quatre et des chansons de toutes les saisons. Le perdant paie la tournée de chips.,12,oui
+Soirée jeux de société,soiree,bar,,soir,"Apporte ton jeu préféré, on trouve une table et on joue.",8,oui
+Soirée karaoké,soiree,bar,centre,soir,Personne ne chante juste et c'est très bien comme ça.,10,oui
+Première trace avant le service,ski,location,,jour,Rendez-vous à l'ouverture des pistes pour profiter de la neige fraîche avant d'embaucher.,6,oui
+Session ski entre saisonniers,ski,location,belleplagne,jour,Quelques descentes ensemble sur ton jour off. On s'adapte au niveau du groupe.,6,oui
+Initiation snowboard entre collègues,ski,location,1800,jour,Ceux qui savent montrent les bases aux autres. Pistes vertes et bonne humeur.,4,oui
+Louer son matos à plusieurs,ski,location,,jour,On compare les offres pour saisonniers et on y va ensemble.,4,oui
+Resto du jour de repos,resto,restaurant,,soir,"Un vrai repas assis pour ton jour off. On partage l'addition, pas la vaisselle.",6,oui
+Raclette entre collègues,resto,restaurant,centre,soir,Le fromage fondu se partage mieux à plusieurs.,6,oui
+Déjeuner sur les pistes,resto,restaurant,belleplagne,jour,On pose les skis à midi pour un plat chaud en terrasse.,6,oui
+Brunch du jour off,resto,restaurant,soleil,jour,Grasse matinée puis brunch tranquille. Personne ne parle boulot.,6,oui
+Balade au coucher du soleil,balade,point_de_vue,,jour,"On marche jusqu'à un beau point de vue pour la fin de journée. Prends une lampe.",8,oui
+Rando douce vers un belvédère,balade,point_de_vue,bellecote,jour,Une petite marche facile et une photo de groupe face aux sommets.,8,oui
+Raquettes au clair de lune,balade,location,aime2000,soir,Sortie raquettes de nuit sur un itinéraire facile. Frontale obligatoire.,6,oui
+Luge en nocturne,sport,autre,belleplagne,soir,Quelques descentes de luge pour se défouler après le service.,8,oui
+Foot ou basket en salle,sport,,aime2000,soir,On réserve un créneau et on fait des équipes sur place.,10,oui
+Footing du matin,sport,,,jour,Un petit tour à allure tranquille avant le service. Tous niveaux.,6,oui
+Courses groupées à l'épicerie,autre,magasin,soleil,jour,On fait les courses ensemble et on partage les gros paquets.,4,oui
+Lessive et café,autre,service,centre,jour,On lance une machine à plusieurs et on boit un café en attendant.,4,oui

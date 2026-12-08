@@ -782,7 +782,8 @@
     "stay_too_long": "Your stay is longer than 3 weeks.",
     "stay_in_past": "Your departure date has already passed.",
     "lieu_limit": "You already suggested 3 places today. Try again tomorrow.",
-    "duplicate": "That already exists."
+    "duplicate": "That already exists.",
+    "lieu_not_published": "This place is no longer available. Pick another one or type the place yourself."
   },
   "time": {
     "ago": {

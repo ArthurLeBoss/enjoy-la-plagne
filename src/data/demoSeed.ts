@@ -4,7 +4,7 @@
  */
 import { emptyState, type FakeState } from './fakeApi';
 import { addDays, localDay, zonedToUtc } from '../lib/dates';
-import type { Activity, Lieu, Profile, Question } from './types';
+import type { Activity, Idee, Lieu, Profile, Question } from './types';
 
 export function seedDemo(now: () => Date = () => new Date()): FakeState {
   const s = emptyState(now);
@@ -104,5 +104,19 @@ export function seedDemo(now: () => Date = () => new Date()): FakeState {
     lieu('l-vue', { nom: 'Belvédère de la Roche (exemple)', type: 'point_de_vue', zone_id: 'bellecote', latitude: 45.4931, longitude: 6.6902, description: 'Vue sur le Mont Blanc au coucher du soleil.', acces: 'Dix minutes à pied depuis le haut du télésiège.' }),
     lieu('l-luge', { nom: 'Piste de luge (exemple)', type: 'autre', zone_id: 'belleplagne', latitude: 45.4999, longitude: 6.6995, horaires: sem([['17:00', '20:00']], [['17:00', '20:00']], []) })
   );
+  // Idées d'activités (sous-ensemble d'idees.csv), dont une inactive qui ne doit jamais apparaître.
+  const idee = (id: string, titre: string, categorie: Idee['categorie'], type: Idee['type_lieu_suggere'], zone: string | null, moment: Idee['moment'], description: string, places: number | null, actif = true) =>
+    s.idees.push({ id, titre, categorie, type_lieu_suggere: type, zone_id: zone, moment, description, places_suggerees: places, actif });
+  idee('i-apero', 'Apéro après le service', 'bar', 'bar', null, 'soir', 'On se retrouve pour décompresser après le boulot. Simple, sans réservation.', 8);
+  idee('i-blind', 'Blind test entre saisonniers', 'soiree', 'bar', '1800', 'soir', 'Des équipes de quatre et des chansons de toutes les saisons.', 12);
+  idee('i-resto', 'Resto du jour de repos', 'resto', 'restaurant', null, 'soir', "Un vrai repas assis pour ton jour off. On partage l'addition, pas la vaisselle.", 6);
+  idee('i-raclette', 'Raclette entre collègues', 'resto', 'restaurant', 'centre', 'soir', 'Le fromage fondu se partage mieux à plusieurs.', 6);
+  idee('i-ski', 'Session ski entre saisonniers', 'ski', 'location', 'belleplagne', 'jour', "Quelques descentes ensemble sur ton jour off. On s'adapte au niveau du groupe.", 6);
+  idee('i-balade', 'Balade au coucher du soleil', 'balade', 'point_de_vue', null, 'jour', "On marche jusqu'à un beau point de vue pour la fin de journée.", 8);
+  idee('i-luge', 'Luge en nocturne', 'sport', 'autre', 'belleplagne', 'soir', 'Quelques descentes de luge pour se défouler après le service.', 8);
+  idee('i-courses', "Courses groupées à l'épicerie", 'autre', 'magasin', 'soleil', 'jour', 'On fait les courses ensemble et on partage les gros paquets.', 4);
+  idee('i-lessive', 'Lessive et café', 'autre', 'service', 'centre', 'jour', 'On lance une machine à plusieurs et on boit un café en attendant.', 4);
+  idee('i-footing', 'Footing du matin', 'sport', null, null, 'jour', 'Un petit tour à allure tranquille avant le service. Tous niveaux.', 6);
+  idee('i-off', 'Idée retirée (exemple)', 'bar', 'bar', null, 'soir', 'Cette idée est inactive : elle ne doit jamais apparaître.', null, false);
   return s;
 }

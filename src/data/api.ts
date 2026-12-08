@@ -1,7 +1,7 @@
 import type {
   Activity, ActivityFilter, Answer, BannedUser, ChatMessage, FaqItem, Lang, Membership, NewActivity, NewProfile,
   Participant, Profile, Question, QuestionFilter, QueueItem, RecoverResult, ReportTarget, Settings, SimilarQuestion, Subscription,
-  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion, Passkey, Lieu, NewLieu, LieuPatch
+  AppNotification, NotificationKind, CategoryRow, MyAvailability, FreePerson, Suggestion, Passkey, Idee, Lieu, NewLieu, LieuPatch
 } from './types';
 import type { ReportReason, ZoneId } from '../domain/catalog';
 
@@ -10,12 +10,12 @@ export type ErrorCode =
   | 'activity_limit' | 'question_limit' | 'answer_limit' | 'chat_rate_limit'
   | 'starts_in_past' | 'starts_too_far' | 'seasonal_only' | 'activity_cancelled' | 'activity_ended' | 'removed'
   | 'organizer_cannot_leave' | 'stay_too_long' | 'stay_in_past' | 'pseudo_taken' | 'not_allowed' | 'auth_required'
-  | 'not_found' | 'captcha' | 'network' | 'lieu_limit' | 'duplicate' | 'unknown';
+  | 'not_found' | 'captcha' | 'network' | 'lieu_limit' | 'duplicate' | 'lieu_not_published' | 'unknown';
 
 const KNOWN: ErrorCode[] = [
   'activity_limit', 'question_limit', 'answer_limit', 'chat_rate_limit', 'starts_in_past', 'starts_too_far', 'seasonal_only',
   'activity_cancelled', 'activity_ended', 'removed', 'organizer_cannot_leave', 'stay_too_long', 'stay_in_past', 'not_allowed',
-  'auth_required', 'not_found', 'lieu_limit'
+  'auth_required', 'not_found', 'lieu_limit', 'lieu_not_published'
 ];
 
 export class ApiError extends Error {
@@ -113,6 +113,10 @@ export interface Api {
   suggestions(): Promise<Suggestion[]>;
   // Bons plans (lot 2) : lieux publiés pour tous, propositions des saisonniers, administration
   lieux(): Promise<Lieu[]>;
+  /** Idées actives (lot 2, étape 3B). */
+  idees(): Promise<Idee[]>;
+  /** Les 3 prochaines activités liées à un lieu. */
+  activitiesAtLieu(lieuId: string): Promise<Activity[]>;
   lieu(id: string): Promise<Lieu | null>;
   proposerLieu(l: NewLieu): Promise<string>;
   lieuxAdmin(): Promise<Lieu[]>;

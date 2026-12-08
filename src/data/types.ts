@@ -53,6 +53,8 @@ export type Activity = {
   waitlist_count: number;
   hidden: boolean;
   created_at: string;
+  /** Lot 2 : lieu publié lié (vide si aucun, ou si le lieu a été masqué ou supprimé). */
+  lieu_id?: string | null;
 };
 
 export type NewActivity = {
@@ -68,6 +70,7 @@ export type NewActivity = {
   external_url: string | null;
   visitors_allowed: boolean;
   lang: Lang;
+  lieu_id?: string | null;
 };
 
 export type MemberState = 'going' | 'waitlist' | 'left' | 'removed';
@@ -201,3 +204,18 @@ export type Lieu = {
 };
 export type NewLieu = Pick<Lieu, 'nom' | 'type' | 'zone_id' | 'latitude' | 'longitude' | 'description' | 'lien' | 'acces' | 'horaires' | 'horaires_note'>;
 export type LieuPatch = Partial<Omit<Lieu, 'id' | 'created_at' | 'propose_par'>>;
+
+// Lot 2 · idées d'activités (table `idees`, importées depuis idees.csv)
+export const IDEE_CATEGORIES = ['ski', 'sport', 'bar', 'soiree', 'resto', 'balade', 'autre'] as const;
+export type IdeeCategorie = (typeof IDEE_CATEGORIES)[number];
+export type IdeeMoment = 'jour' | 'soir' | 'indifferent';
+export type Idee = {
+  id: string;
+  titre: string;
+  categorie: IdeeCategorie;
+  type_lieu_suggere: LieuType | null;
+  zone_id: string | null;
+  moment: IdeeMoment;
+  description: string;
+  places_suggerees: number | null;
+};

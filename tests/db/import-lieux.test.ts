@@ -14,3 +14,21 @@ describe('Lot 2 · SQL généré par l’import des lieux', () => {
     });
   });
 });
+
+describe('Lot 2 · SQL généré par l’import des idées', () => {
+  it('s’applique, se rejoue sans doublon, et une idée passée à « non » n’est plus renvoyée', async () => {
+    const { checkIdees, ideesToSql } = await import('../../scripts/import/idees');
+    const strip = (s: string) => s.replace(/^(begin|commit);$/gm, '');
+    const list = checkIdees(readFileSync('idees.csv', 'utf8')).ok;
+    await withDb(async (db) => {
+      await db.query(strip(ideesToSql(list)));
+      await db.query(strip(ideesToSql(list)));
+      expect((await db.query('select count(*)::int as n from public.idees')).rows[0].n).toBe(list.length);
+      const off = list.map((i, k) => (k === 0 ? { ...i, actif: false } : i));
+      await db.query(strip(ideesToSql(off)));
+      await db.query('set local role anon');
+      expect((await db.query('select count(*)::int as n from public.idees')).rows[0].n).toBe(list.length - 1);
+      await db.query('reset role');
+    });
+  });
+});
