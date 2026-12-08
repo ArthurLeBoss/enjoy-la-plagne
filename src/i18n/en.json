@@ -718,7 +718,10 @@
         "codeWho": "Nobody, not even us"
       },
       "hosting": "Where the data lives",
-      "hostingText": "In the European Union. Messages, sign-ups and inactive accounts are erased at the end of each season."
+      "hostingText": "In the European Union. Messages, sign-ups and inactive accounts are erased at the end of each season.",
+      "geo": "Your location (optional)",
+      "geoText": "On the Good spots tab, « Locate me » asks for your location only when you tap it. It is used to show distances and stays on your phone: it is never sent to us, never stored or logged, and it is forgotten when you close the page.",
+      "mapText": "The map background comes from OpenFreeMap (OpenStreetMap data). Like any website, this service sees your IP address and the part of the map on screen, never your location."
     },
     "mentions": {
       "title": "Legal notice",

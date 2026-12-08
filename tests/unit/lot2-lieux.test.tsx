@@ -330,3 +330,16 @@ describe('Lot 2 · Bons plans : éditeur d’horaires et admin', () => {
     expect(screen.queryByRole('tab', { name: 'Lieux' })).toBeNull();
   });
 });
+
+describe('Lot 2 · confidentialité', () => {
+  it('géolocalisation facultative, qui ne quitte pas l’appareil (avec le drapeau seulement)', async () => {
+    await mountV1({ path: '/confidentialite', flags: ON });
+    expect(await screen.findByRole('heading', { name: 'Ta position (facultatif)' })).toBeInTheDocument();
+    expect(screen.getByText(/reste sur ton téléphone/)).toBeInTheDocument();
+  });
+  it('drapeau éteint : pas de section position', async () => {
+    await mountV1({ path: '/confidentialite' });
+    await screen.findByRole('heading', { name: 'Confidentialité' });
+    expect(screen.queryByText('Ta position (facultatif)')).toBeNull();
+  });
+});

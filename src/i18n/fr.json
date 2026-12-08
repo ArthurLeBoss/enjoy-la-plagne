@@ -718,7 +718,10 @@
         "codeWho": "Personne, même pas nous"
       },
       "hosting": "Où sont les données",
-      "hostingText": "Dans l'Union européenne. Les messages, inscriptions et comptes inactifs sont effacés à la fin de chaque saison."
+      "hostingText": "Dans l'Union européenne. Les messages, inscriptions et comptes inactifs sont effacés à la fin de chaque saison.",
+      "geo": "Ta position (facultatif)",
+      "geoText": "Sur l'onglet Bons plans, « Me localiser » demande ta position seulement quand tu appuies dessus. Elle sert à afficher les distances et reste sur ton téléphone : elle ne nous est jamais envoyée, elle n'est ni stockée ni enregistrée, et elle est oubliée quand tu fermes la page.",
+      "mapText": "Le fond de carte vient d'OpenFreeMap (données OpenStreetMap). Comme pour tout site, ce service voit ton adresse IP et la partie de la carte affichée, jamais ta position."
     },
     "mentions": {
       "title": "Mentions légales",

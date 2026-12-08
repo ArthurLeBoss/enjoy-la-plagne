@@ -34,6 +34,13 @@ export function PrivacyPage() {
                 ))}
               </dl>
             </section>
+            {isEnabled('bonsPlans') ? (
+              <section className="stack stack--s">
+                <SectionTitle>{t('legal.privacy.geo')}</SectionTitle>
+                <p>{t('legal.privacy.geoText')}</p>
+                <p>{t('legal.privacy.mapText')}</p>
+              </section>
+            ) : null}
             <section className="stack stack--s">
               <SectionTitle>{t('legal.privacy.hosting')}</SectionTitle>
               <p>{t('legal.privacy.hostingText')}</p>
