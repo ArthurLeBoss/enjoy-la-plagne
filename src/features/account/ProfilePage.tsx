@@ -8,6 +8,9 @@ import { useSession } from '../../session/SessionProvider';
 import { isEnabled } from '../../flags';
 import { setLanguage } from '../../i18n';
 import { PasskeysSection } from './PasskeysSection';
+import { ZonePicker } from '../zones/ZonePicker';
+import { FollowZonesSheet } from '../zones/FollowZonesSheet';
+import { storeZone } from '../activities/filters';
 import { formatShortDate, formatTime, relativeDay, formatDay } from '../../lib/dates';
 import type { Activity, Membership, Subscription } from '../../data/types';
 
@@ -22,6 +25,7 @@ export function ProfilePage() {
   const [unread, setUnread] = useState<Record<string, number>>({});
   const [subs, setSubs] = useState<Subscription[]>([]);
   const [confirm, setConfirm] = useState<'delete' | 'code' | null>(null);
+  const [zoneSheet, setZoneSheet] = useState<'zone' | 'follow' | null>(null);
   const [busy, setBusy] = useState(false);
   const english = isEnabled('v15English');
 
@@ -127,9 +131,9 @@ export function ProfilePage() {
         <section className="stack stack--s">
           <SectionTitle>{t('profile.subscriptions._')}</SectionTitle>
           <div>
-            <ListRow icon="pin" label={t('profile.subscriptions.zones')} value={zones.length ? zones.join(', ') : t('profile.subscriptions.none')} to="/zones" />
+            <ListRow icon="pin" label={t('profile.subscriptions.zones')} value={zones.length ? zones.join(', ') : t('profile.subscriptions.none')} onClick={() => setZoneSheet('follow')} />
             <ListRow icon="q" label={t('profile.subscriptions.questions')} value={String(followedQ)} to="/questions?suivies=1" />
-            <ListRow icon="map" label={t('profile.zone')} value={t(`zone.${p.zone_id}`)} to="/zones" />
+            <ListRow icon="map" label={t('profile.zone')} value={t(`zone.${p.zone_id}`)} onClick={() => setZoneSheet('zone')} />
             {isEnabled('v2Availability') ? <ListRow icon="cal" label={t('dispos.title')} help={t('dispos.profileHelp')} to="/dispos" /> : null}
           </div>
         </section>
@@ -165,6 +169,17 @@ export function ProfilePage() {
         <Footer />
       </div>
 
+      {zoneSheet === 'zone' ? (
+        <ZonePicker value={p.zone_id} onClose={() => setZoneSheet(null)} onPick={(z) => {
+          if (!z || !s.canWrite) return;
+          storeZone(z);
+          void s.api.updateProfile({ zone_id: z }).then(s.refresh);
+        }} />
+      ) : null}
+      {zoneSheet === 'follow' ? (
+        <FollowZonesSheet followed={subs.filter((x) => x.kind === 'zone').map((x) => x.target)} onClose={() => setZoneSheet(null)}
+          onToggle={(z, on) => void s.api.follow('zone', z, on).then(() => s.api.subscriptions()).then(setSubs)} />
+      ) : null}
       {confirm === 'delete' ? (
         <Sheet title={t('profile.delete.confirmTitle')} onClose={() => setConfirm(null)}>
           <p>{t('profile.delete.confirmText')}</p>

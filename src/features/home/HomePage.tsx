@@ -7,7 +7,9 @@ import { Icon } from '../../ui/Icon';
 import { useSession } from '../../session/SessionProvider';
 import { ActivityCard, ActivityCardSkeleton } from '../activities/ActivityCard';
 import { useMine } from '../activities/useMine';
-import { storedZone } from '../activities/filters';
+import { storeZone, storedZone } from '../activities/filters';
+import { ZonePicker } from '../zones/ZonePicker';
+import type { ZoneId } from '../../domain/catalog';
 import type { Activity } from '../../data/types';
 import { SuggestionCard } from '../availability/SuggestionCard';
 
@@ -18,7 +20,8 @@ export function HomePage() {
   const { t } = useTranslation();
   const s = useSession();
   const mine = useMine();
-  const zone = storedZone() ?? s.profile?.zone_id ?? null;
+  const [zone, setZone] = useState<ZoneId | null>(() => storedZone() ?? s.profile?.zone_id ?? null);
+  const [picking, setPicking] = useState(false);
   const [today, setToday] = useState<Activity[] | null>(null);
   const [first, setFirst] = useState(() => { try { return !localStorage.getItem(FIRST); } catch { return false; } });
 
@@ -63,11 +66,11 @@ export function HomePage() {
             <span><span className="entry__label">{t('home.entry.questions')}</span><br /><span className="entry__help">{t('home.entry.questionsHelp')}</span></span>
           </Link>
           {next.length ? null : (
-            <Link to="/zones" className="entry entry--wide">
+            <button type="button" className="entry entry--wide" onClick={() => setPicking(true)}>
               <Icon name="pin" size={26} />
-              <span style={{ flex: 1 }}><span className="entry__label">{t('home.entry.zone')}</span><br /><span className="entry__help">{zone ? t(`zone.${zone}`) : t('home.entry.zoneEmpty')}</span></span>
-              <Icon name="chevR" size={22} />
-            </Link>
+              <span className="entry__grow"><span className="entry__label">{t('home.entry.zone')}</span><br /><span className="entry__help">{zone ? t(`zone.${zone}`) : t('home.entry.zoneEmpty')}</span></span>
+              <Icon name="chev" size={22} />
+            </button>
           )}
         </nav>
 
@@ -79,6 +82,7 @@ export function HomePage() {
         </section>
         <Footer />
       </div>
+      {picking ? <ZonePicker value={zone} allowAll onPick={(z) => { setZone(z); storeZone(z); }} onClose={() => setPicking(false)} /> : null}
     </Screen>
   );
 }

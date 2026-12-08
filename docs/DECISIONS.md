@@ -103,3 +103,13 @@ Format : date · jalon · choix · raison. Les plus récentes en bas.
 | 2026-12-07 | J13 | Passkeys par WebAuthn dans une fonction serveur `passkey` (SimpleWebAuthn 13), la session étant ouverte comme pour le code de récupération (identifiant technique + lien magique). Clés publiques et compteurs lisibles par le serveur seulement ; défis à usage unique (5 min) ; compteur qui recule = refus et ligne au journal ; compte banni refusé. Vérification de l'utilisateur (Face ID, empreinte, code de l'appareil) exigée. | Supabase n'offre pas de connexion principale par passkey pour un compte anonyme. **À vérifier par Arthur** avant activation (action humaine du plan). |
 | 2026-12-07 | J13 | Interface derrière `VITE_FLAG_V2_PASSKEYS` : section du profil (ajouter, retirer) et bouton sur « Retrouver mon compte », au-dessus du formulaire pseudo + code, qui reste toujours là. Bibliothèque navigateur chargée à la demande. | Plan : « le code reste disponible en secours ». |
 | 2026-12-07 | J13 | **Non vérifié ici** : cérémonie réelle sur un navigateur compatible (critère J13), faute de projet Supabase et de domaine. La logique est testée avec une vérification simulée, les règles en base sur Postgres. | Environnement de build. |
+
+## Lot 2 (8 décembre 2026)
+
+Note : il n'y a pas de fichier `PLAN.md` à la racine ; le plan de référence est `docs/plan-build.md`.
+
+| Date | Étape | Choix | Raison |
+|---|---|---|---|
+| 2026-12-08 | 1 | Carte (schéma) des zones retirée partout : composant `ZoneMap`, écran `/zones` (E02), styles et textes associés. Les zones sont choisies dans une simple liste en feuille (`ZonePicker`) : « Ma zone » de l'accueil, zone du profil, filtre de la liste. « Zones suivies » devient une liste d'interrupteurs dans le profil. | Demande d'Arthur. Une liste est aussi plus simple à une main. |
+| 2026-12-08 | 1 | V0 aiguilleur : la carte est remplacée par la liste des onze zones ; une zone avec un groupe ouvre l'avertissement « Tu quittes Enjoy », une zone sans groupe le dit. | Même service, sans carte. |
+| 2026-12-08 | 1 | « Ma zone » reste une préférence du téléphone (stockage local) ; changer la zone du profil la met aussi à jour. | Comportement V1 conservé. |

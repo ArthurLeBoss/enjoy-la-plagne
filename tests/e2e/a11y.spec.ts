@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = ['/', '/activites', '/activites/a-trace', '/activites/a-trace/chat', '/zones', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite', '/mentions-legales'];
+const PAGES = ['/', '/activites', '/activites/a-trace', '/activites/a-trace/chat', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite', '/mentions-legales'];
 
 for (const scheme of ['light', 'dark'] as const) {
   test.describe(`accessibilité WCAG 2.1 AA · ${scheme === 'light' ? 'clair' : 'sombre'}`, () => {

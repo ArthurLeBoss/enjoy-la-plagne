@@ -247,29 +247,6 @@ select.field__control { appearance: none; background-image: none; }
 .faq-item { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-s); padding: 14px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .faq-item__q { font-weight: var(--fw-bold); font-size: 18px; line-height: 1.3; }
 
-/* ---------- Zones ---------- */
-.zone-map { flex: none; position: relative; width: 100%; height: 440px; background: var(--color-surface-sunken); border-radius: var(--radius-s); overflow: hidden; }
-.zone-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.zone-map__ground { fill: var(--color-line); }
-.zone-map__link { stroke: var(--color-line-strong); stroke-width: 3; stroke-linecap: round; }
-.zone-map__link--tc { stroke-dasharray: 2 6; }
-.zone-pin {
-  position: absolute; transform: translate(-50%, -50%); min-height: 44px; min-width: 64px; padding: 4px 10px; border-radius: var(--radius-s);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.15; font-size: 16px; white-space: nowrap;
-  background: var(--color-surface); color: var(--color-ink); border: 1.5px solid var(--color-ink);
-}
-.zone-pin--tc { border: 1.5px dashed var(--color-line-strong); }
-.zone-pin[aria-pressed='true'] { background: var(--color-brand); color: var(--color-on-brand); border: 2px solid var(--color-brand); box-shadow: var(--focus-ring); }
-.zone-pin__l1 { font-weight: var(--fw-medium); }
-.zone-pin__l2 { font-weight: var(--fw-black); }
-.zone-pin__count { position: absolute; top: -11px; right: -11px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-full); background: var(--color-sun); color: var(--color-on-sun); font-size: 16px; font-weight: var(--fw-black); line-height: 24px; text-align: center; }
-.zone-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 16px; color: var(--color-ink-muted); }
-.zone-legend span { display: inline-flex; gap: 6px; align-items: center; }
-.zone-legend i { display: inline-block; width: 18px; height: 18px; border-radius: var(--radius-s); }
-.zone-legend .sel { background: var(--color-brand); }
-.zone-legend .act { background: var(--color-sun); border-radius: var(--radius-full); width: 20px; height: 20px; }
-.zone-legend .tc { border: 1.5px dashed var(--color-line-strong); }
-
 /* ---------- Feuilles ---------- */
 .sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: var(--color-overlay); display: flex; flex-direction: column; justify-content: flex-end; border: 0; }
 .sheet { width: 100%; max-width: 600px; margin: 0 auto; background: var(--color-surface); color: var(--color-ink); border-radius: 12px 12px 0 0; padding: 10px var(--gutter) calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-sheet); max-height: 90dvh; overflow-y: auto; }
@@ -332,3 +309,6 @@ select.field__control { appearance: none; background-image: none; }
 .nav-badge { position: absolute; top: -6px; right: -12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-full); background: var(--color-action); color: var(--color-on-action); font-size: 16px; font-weight: var(--fw-black); line-height: 22px; text-align: center; }
 /* Tag de langue posé sur l'en-tête bleu : couleurs « sur marque » pour garder le contraste AA. */
 .header .lang-tag { color: var(--color-on-brand); border-color: var(--color-on-brand-muted); }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+button.entry { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.entry__grow { flex: 1; }

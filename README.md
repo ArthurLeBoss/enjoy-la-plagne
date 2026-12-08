@@ -26,7 +26,7 @@ Pour brancher la vraie base : copier `.env.example` en `.env.local`, remplir les
 
 | Version | Contenu | Drapeau | Par défaut |
 |---|---|---|---|
-| V0 | Aiguilleur : schéma des zones, liens par zone (`public/config/links.json`), QR code (`/qr`) | (aucun) | servie si V1 est éteinte |
+| V0 | Aiguilleur : liste des zones, liens par zone (`public/config/links.json`), QR code (`/qr`) | (aucun) | servie si V1 est éteinte |
 | V1 | Comptes, activités et chat, Q&R et FAQ, admin, notifications | `VITE_FLAG_V1` | éteint |
 | V1.5 | Anglais (J9), catégories gérées par un admin (J10) | `VITE_FLAG_V15_ENGLISH`, `VITE_FLAG_V15_CATEGORIES` | **éteint, décision d'Arthur** |
 | V2 | Dispos (J11), suggestions (J12), passkeys (J13) | `VITE_FLAG_V2_*` | **éteint, décision d'Arthur** |
@@ -55,7 +55,7 @@ src/
   app/            Shell (barres, menu Créer, toasts), routes V1
   data/           api.ts (interface), supabaseApi.ts, fakeApi.ts (démo, tests), types
   features/       account, activities, chat, questions, moderation, notifications, zones, home
-  ui/             composants portés de design/build/lib.js (boutons, cartes, champs, feuilles, schéma des zones)
+  ui/             composants portés de design/build/lib.js (boutons, cartes, champs, feuilles)
   styles/         tokens.css (copie de design/tokens.css), base.css, components.css
   i18n/fr.json    tous les textes (react-i18next, variables entre accolades)
   v0/             page aiguilleur et QR code

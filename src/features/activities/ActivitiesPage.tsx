@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Header, Screen, Sheet } from '../../ui/layout';
 import { Banner, Button, CategoryTile, DaySeparator, EmptyState } from '../../ui/primitives';
 import { Icon } from '../../ui/Icon';
@@ -141,7 +141,6 @@ export function ActivitiesPage() {
               </button>
             ))}
           </div>
-          <Link to="/zones" className="btn btn--ghost btn--m" onClick={() => setSheet(null)}>{t('activities.filter.map')}</Link>
         </Sheet>
       ) : null}
       {sheet === 'date' ? (

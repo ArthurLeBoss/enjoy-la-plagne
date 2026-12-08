@@ -1,28 +1,22 @@
 import type { IconName } from '../ui/icon-paths';
 
-/** Zones de la station. Les positions du schéma viennent de design/build/lib.js (ZN, ZL). */
+/** Zones de la station, dans l'ordre d'affichage. Les zones « à confirmer » viennent du brief. */
 export const ZONES = [
-  { id: 'montalbert', l1: null, l2: 'Montalbert', x: 64, y: 38, toConfirm: true },
-  { id: 'aime2000', l1: null, l2: 'Aime 2000', x: 178, y: 88, toConfirm: false },
-  { id: 'montchavin', l1: null, l2: 'Montchavin', x: 286, y: 38, toConfirm: true },
-  { id: 'coches', l1: null, l2: 'Les Coches', x: 290, y: 126, toConfirm: true },
-  { id: '1800', l1: 'Plagne', l2: '1800', x: 60, y: 172, toConfirm: false },
-  { id: 'centre', l1: 'Plagne', l2: 'Centre', x: 178, y: 196, toConfirm: false },
-  { id: 'village', l1: 'Plagne', l2: 'Village', x: 292, y: 214, toConfirm: false },
-  { id: 'soleil', l1: 'Plagne', l2: 'Soleil', x: 286, y: 296, toConfirm: false },
-  { id: 'belleplagne', l1: null, l2: 'Belle Plagne', x: 94, y: 296, toConfirm: false },
-  { id: 'bellecote', l1: 'Plagne', l2: 'Bellecôte', x: 202, y: 362, toConfirm: false },
-  { id: 'champagny', l1: null, l2: 'Champagny', x: 80, y: 404, toConfirm: true }
+  { id: 'aime2000', toConfirm: false },
+  { id: 'centre', toConfirm: false },
+  { id: '1800', toConfirm: false },
+  { id: 'village', toConfirm: false },
+  { id: 'soleil', toConfirm: false },
+  { id: 'bellecote', toConfirm: false },
+  { id: 'belleplagne', toConfirm: false },
+  { id: 'montchavin', toConfirm: true },
+  { id: 'coches', toConfirm: true },
+  { id: 'montalbert', toConfirm: true },
+  { id: 'champagny', toConfirm: true }
 ] as const;
 
 export type ZoneId = (typeof ZONES)[number]['id'];
 export const ZONE_IDS = ZONES.map((z) => z.id) as ZoneId[];
-
-export const ZONE_LINKS: ReadonlyArray<readonly [ZoneId, ZoneId]> = [
-  ['montalbert', '1800'], ['montalbert', 'aime2000'], ['aime2000', 'centre'], ['1800', 'centre'],
-  ['centre', 'village'], ['village', 'soleil'], ['centre', 'belleplagne'], ['belleplagne', 'bellecote'],
-  ['bellecote', 'soleil'], ['coches', 'montchavin'], ['coches', 'village'], ['belleplagne', 'champagny']
-];
 
 export function isZoneId(v: unknown): v is ZoneId {
   return typeof v === 'string' && (ZONE_IDS as string[]).includes(v);

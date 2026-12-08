@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { mountV1 } from './harness';
@@ -154,12 +154,29 @@ describe('J3 · créer une activité', () => {
 });
 
 describe('J3 · zones et accueil', () => {
-  it('le schéma montre les activités à venir et filtre la liste', async () => {
+  it('« Ma zone » est un simple sélecteur : il filtre les sorties du jour', async () => {
     const u = userEvent.setup();
+    await mountV1({ path: '/' });
+    await u.click(await screen.findByRole('button', { name: /Ma zone/ }));
+    const sheet = screen.getByRole('dialog', { name: 'Ta zone' });
+    await u.click(within(sheet).getByRole('button', { name: /^Belle Plagne/ }));
+    expect(await screen.findByRole('heading', { name: 'Aujourd\'hui à Belle Plagne' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Luge de nuit/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Apéro de fin de service/ })).toBeNull();
+  });
+
+  it('plus de carte des zones : /zones n’existe plus', async () => {
     await mountV1({ path: '/zones' });
-    await u.click(await screen.findByRole('button', { name: /^Belle Plagne, 2 activités à venir/ }));
-    await u.click(screen.getByRole('button', { name: 'Voir Belle Plagne' }));
-    expect((await screen.findAllByRole('button', { name: /Belle Plagne/, pressed: true })).length).toBeGreaterThan(0);
+    expect(await screen.findByText("Cette page n'existe pas.")).toBeInTheDocument();
+    expect(document.querySelector('.zone-map, [aria-label*="Schéma"]')).toBeNull();
+  });
+
+  it('profil : la zone se change dans un sélecteur', async () => {
+    const u = userEvent.setup();
+    const { state } = await mountV1({ path: '/profil', as: 'marie.v' });
+    await u.click(await screen.findByRole('button', { name: /Ta zone/ }));
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^Plagne Centre/ }));
+    await vi.waitFor(() => expect(state.profiles.find((p) => p.id === 'u-marie')?.zone_id).toBe('centre'));
   });
 
   it('accueil connecté : prochaines sorties et non lus', async () => {

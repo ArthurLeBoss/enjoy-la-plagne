@@ -3,18 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Header, Footer, Screen } from '../ui/layout';
 import { Banner, Button } from '../ui/primitives';
-import { ZoneLegend, ZoneMap } from '../ui/ZoneMap';
+import { Icon } from '../ui/Icon';
 import { ExternalLinkSheet } from '../features/ExternalLinkSheet';
+import { ZONES } from '../domain/catalog';
 import { loadLinks, type ZoneLinks } from './links';
-import type { ZoneId } from '../domain/catalog';
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; links: ZoneLinks };
 
-/** V0 · Aiguilleur : schéma des zones, un lien de groupe par zone. Aucune donnée collectée, aucun cookie. */
+/** V0 · Aiguilleur : la liste des zones, un lien de groupe par zone. Aucune donnée collectée, aucun cookie. */
 export function AiguilleurPage() {
   const { t } = useTranslation();
   const [state, setState] = useState<State>({ status: 'loading' });
-  const [zone, setZone] = useState<ZoneId | null>(null);
   const [leaving, setLeaving] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -29,7 +28,6 @@ export function AiguilleurPage() {
   }, [attempt]);
 
   const links = state.status === 'ready' ? state.links : null;
-  const zoneUrl = zone && links ? links.zones[zone] ?? null : null;
 
   return (
     <Screen>
@@ -40,20 +38,33 @@ export function AiguilleurPage() {
             {t('v0.loadError')}
           </Banner>
         ) : null}
-        <ZoneMap selected={zone} onSelect={setZone} />
-        <ZoneLegend withActivities={false} />
-        {zone ? (
-          <div className="card" aria-live="polite">
-            <b style={{ fontSize: 22 }}>{t(`zone.${zone}`)}</b>
-            {zoneUrl ? (
-              <Button kind="primary" icon="users" onClick={() => setLeaving(zoneUrl)}>{t('v0.open', { zone: t(`zone.${zone}`) })}</Button>
-            ) : (
-              <p className="muted">{t('v0.noLink')}</p>
-            )}
-          </div>
-        ) : null}
+        <ul className="plain-list" aria-label={t('v0.zonesLabel')}>
+          {ZONES.map((z) => {
+            const url = links?.zones[z.id] ?? null;
+            const name = t(`zone.${z.id}`);
+            return (
+              <li key={z.id}>
+                {url ? (
+                  <button type="button" className="list-row" onClick={() => setLeaving(url)} aria-label={t('v0.open', { zone: name })}>
+                    <Icon name="users" size={22} />
+                    <span className="list-row__text"><span className="list-row__label">{name}</span></span>
+                    <Icon name="ext" size={20} />
+                  </button>
+                ) : (
+                  <div className="list-row">
+                    <Icon name="pin" size={22} />
+                    <span className="list-row__text">
+                      <span className="list-row__label">{name}</span>
+                      {links ? <span className="list-row__help">{t('v0.noLink')}</span> : null}
+                    </span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
         {links?.general ? (
-          <Button kind="secondary" icon="map" onClick={() => setLeaving(links.general)}>{t('v0.general')}</Button>
+          <Button kind="secondary" icon="users" onClick={() => setLeaving(links.general)}>{t('v0.general')}</Button>
         ) : null}
         <Banner kind="privacy">{t('v0.privacy')}</Banner>
         <p className="muted small">{t('v0.soon')}</p>

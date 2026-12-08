@@ -18,10 +18,10 @@ describe('V0 · aiguilleur', () => {
   it('chaque zone ouvre son lien, après avertissement', async () => {
     mockLinks({ general: '', zones: { belleplagne: 'https://chat.whatsapp.com/bp' } });
     renderAt(<App />);
-    const map = screen.getByRole('group', { name: 'Schéma des zones de la station' });
-    expect(within(map).getAllByRole('button')).toHaveLength(11);
-    await userEvent.click(within(map).getByRole('button', { name: /^Belle Plagne/ }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Rejoindre le groupe de Belle Plagne' }));
+    const list = screen.getByRole('list', { name: 'Zones de la station' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(11);
+    expect(document.querySelector('svg.zone-map, .zone-map')).toBeNull();
+    await userEvent.click(await within(list).findByRole('button', { name: 'Rejoindre le groupe de Belle Plagne' }));
     const dialog = screen.getByRole('dialog', { name: 'Tu quittes Enjoy' });
     expect(within(dialog).getByRole('link', { name: 'Ouvrir quand même' })).toHaveAttribute('href', 'https://chat.whatsapp.com/bp');
     expect(within(dialog).getByRole('link', { name: 'Ouvrir quand même' })).toHaveAttribute('rel', 'noopener noreferrer');
@@ -30,8 +30,7 @@ describe('V0 · aiguilleur', () => {
   it("dit honnêtement quand une zone n'a pas encore de groupe", async () => {
     mockLinks({ zones: {} });
     renderAt(<App />);
-    await userEvent.click(screen.getByRole('button', { name: /^Plagne Centre/ }));
-    expect(await screen.findByText('Pas encore de groupe pour cette zone.')).toBeInTheDocument();
+    expect((await screen.findAllByText('Pas encore de groupe pour cette zone.')).length).toBe(11);
   });
 
   it('propose de réessayer si la config ne charge pas', async () => {

@@ -132,22 +132,9 @@
   },
   "zones": {
     "title": "Ta zone",
-    "intro": "Touche ta zone pour voir ce qui se passe près de toi. Le reste de la station reste visible.",
-    "cta": {
-      "empty": "Choisis une zone",
-      "selected": "Voir {zone}"
-    },
-    "seeAll": "Voir toute la station",
-    "follow": "Suivre cette zone",
     "followHelp": "Ses activités et questions remontent en premier.",
-    "legend": {
-      "selected": "Ta zone",
-      "activities": "Activités à venir",
-      "toConfirm": "À confirmer"
-    },
     "upcoming_one": "{count} activité à venir",
-    "upcoming_other": "{count} activités à venir",
-    "mapLabel": "Schéma des zones de la station"
+    "upcoming_other": "{count} activités à venir"
   },
   "activities": {
     "title": "Activités",
@@ -156,8 +143,7 @@
       "date": "Date",
       "level": "Niveau",
       "all": "Tout",
-      "active": "{count} filtres actifs",
-      "map": "Voir le schéma des zones"
+      "active": "{count} filtres actifs"
     },
     "empty": {
       "title": "Rien de prévu ici pour l'instant.",
@@ -731,8 +717,6 @@
     "intro": "Touche ta zone pour rejoindre le groupe des saisonniers qui bossent et vivent là.",
     "noLink": "Pas encore de groupe pour cette zone.",
     "open": "Rejoindre le groupe de {zone}",
-    "selected": "{zone}",
-    "external": "Le lien s'ouvre dans une autre app. Dans un groupe WhatsApp, tout le monde voit les numéros des autres.",
     "general": "Le groupe de toute la station",
     "qr": {
       "title": "QR code à imprimer",
@@ -741,7 +725,8 @@
     },
     "loadError": "Les liens n'ont pas chargé. Vérifie ton réseau et réessaie.",
     "soon": "Bientôt : les sorties et les questions des saisonniers, ici même.",
-    "privacy": "Cette page ne collecte rien : pas de compte, pas de cookie, pas de mesure d'audience."
+    "privacy": "Cette page ne collecte rien : pas de compte, pas de cookie, pas de mesure d'audience.",
+    "zonesLabel": "Zones de la station"
   },
   "status": {
     "seasonal": "saisonnier",

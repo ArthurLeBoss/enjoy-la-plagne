@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // J9 : aucun libellé ne déborde avec les textes anglais, plus longs (390 px de large).
-const PAGES = ['/', '/activites', '/activites/a-trace', '/zones', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite'];
+const PAGES = ['/', '/activites', '/activites/a-trace', '/questions', '/questions/q-navette', '/faq', '/profil', '/compte/nouveau', '/compte/retrouver', '/confidentialite'];
 
 test.use({ locale: 'en-GB', viewport: { width: 390, height: 844 } });
 

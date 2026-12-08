@@ -21,7 +21,6 @@ const QrPage = lazy(() => import('../v0/QrPage').then((m) => ({ default: m.QrPag
 const ActivitiesPage = lazy(() => import('../features/activities/ActivitiesPage').then((m) => ({ default: m.ActivitiesPage })));
 const ActivityDetailPage = lazy(() => import('../features/activities/ActivityDetailPage').then((m) => ({ default: m.ActivityDetailPage })));
 const CreateActivityPage = lazy(() => import('../features/activities/CreateActivityPage').then((m) => ({ default: m.CreateActivityPage })));
-const ZonesPage = lazy(() => import('../features/zones/ZonesPage').then((m) => ({ default: m.ZonesPage })));
 const ChatPage = lazy(() => import('../features/chat/ChatPage').then((m) => ({ default: m.ChatPage })));
 const QuestionsPage = lazy(() => import('../features/questions/QuestionsPage').then((m) => ({ default: m.QuestionsPage })));
 const AskPage = lazy(() => import('../features/questions/AskPage').then((m) => ({ default: m.AskPage })));
@@ -57,7 +56,6 @@ export function AppV1({ api: given }: { api?: Api | null }) {
         <Suspense fallback={<div className="screen" role="status" aria-label={t('common.loading')} />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/zones" element={<ZonesPage />} />
           <Route path="/activites" element={<ActivitiesPage />} />
           <Route path="/activites/nouvelle" element={<CreateActivityPage />} />
           <Route path="/activites/:id" element={<ActivityDetailPage />} />

@@ -132,22 +132,9 @@
   },
   "zones": {
     "title": "Your area",
-    "intro": "Tap your area to see what's happening near you. The rest of the resort stays visible.",
-    "cta": {
-      "empty": "Pick an area",
-      "selected": "See {zone}"
-    },
-    "seeAll": "See the whole resort",
-    "follow": "Follow this area",
     "followHelp": "Its plans and questions show up first.",
-    "legend": {
-      "selected": "Your area",
-      "activities": "Upcoming plans",
-      "toConfirm": "To be confirmed"
-    },
     "upcoming_one": "{count} upcoming plan",
-    "upcoming_other": "{count} upcoming plans",
-    "mapLabel": "Map of the resort areas"
+    "upcoming_other": "{count} upcoming plans"
   },
   "activities": {
     "title": "Plans",
@@ -156,8 +143,7 @@
       "date": "Date",
       "level": "Level",
       "all": "All",
-      "active": "{count} active filters",
-      "map": "See the area map"
+      "active": "{count} active filters"
     },
     "empty": {
       "title": "Nothing planned here yet.",
@@ -731,8 +717,6 @@
     "intro": "Tap your area to join the group of seasonal workers who work and live there.",
     "noLink": "No group for this area yet.",
     "open": "Join the {zone} group",
-    "selected": "{zone}",
-    "external": "The link opens in another app. In a WhatsApp group, everyone can see everyone's phone number.",
     "general": "The whole-resort group",
     "qr": {
       "title": "QR code to print",
@@ -741,7 +725,8 @@
     },
     "loadError": "The links didn't load. Check your signal and try again.",
     "soon": "Coming soon: seasonal workers' plans and questions, right here.",
-    "privacy": "This page collects nothing: no account, no cookie, no analytics."
+    "privacy": "This page collects nothing: no account, no cookie, no analytics.",
+    "zonesLabel": "Resort areas"
   },
   "status": {
     "seasonal": "seasonal worker",
