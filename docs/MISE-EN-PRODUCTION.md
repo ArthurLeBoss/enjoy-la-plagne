@@ -14,11 +14,42 @@ Les drapeaux V1.5, V2, Bons plans et Idées restent éteints : les allumer est u
 
 ---
 
+## Le principe : deux environnements séparés
+
+| | **Production** | **Préproduction** |
+|---|---|---|
+| Pour qui | le public | toi (et les testeurs que tu invites) |
+| Branche Git | `main` | `preprod` |
+| Adresse | `<DOMAINE>` | `preprod.<DOMAINE>` |
+| Base Supabase | projet **enjoy-prod** | projet **enjoy-preprod** (une autre base) |
+| Drapeaux | V1 seulement | tout ce que tu veux essayer (Bons plans, Idées, V2…) |
+| Données | les vraies | des données de test, sans risque |
+
+**Le circuit d'une nouveauté :**
+1. Une branche de travail (par exemple `claude/...`) → pull request vers **`preprod`**.
+2. Vercel déploie `preprod` tout seul. Tu testes sur `preprod.<DOMAINE>`, avec les drapeaux allumés.
+3. Si une migration de base est incluse, elle est appliquée **d'abord** à la base de préprod.
+4. Quand tout est bon : pull request **`preprod` → `main`**, puis la même migration sur la base de prod.
+5. Le code est en prod, mais la fonctionnalité reste cachée tant que son drapeau est éteint dans Vercel (Production).
+   L'allumer est un geste séparé, que tu fais quand tu veux.
+
+**Ce qu'il faut savoir :**
+- Les deux bases sont **indépendantes**. Un lieu, une question de FAQ ou un compte admin créés en préprod
+  n'existent pas en prod. Pour les contenus à garder, passe par `lieux.csv` et `idees.csv`, qu'on importe dans l'une puis l'autre.
+- Ton compte admin est à créer dans chaque environnement (étape 6).
+- Jamais de test de charge ni de données farfelues en prod : c'est le rôle de la préprod.
+- En local, sans aucun compte : `npm run demo:full` (données d'exemple en mémoire).
+
+Les étapes 1 à 5 se font **deux fois** : une pour la prod, une pour la préprod (section « Mettre en place la préproduction » plus bas).
+Fais la préprod en premier : c'est une répétition générale sans risque.
+
+---
+
 ## Étape 0 · Avant de commencer
 
 1. **Le code de production doit être sur `main`.** Aujourd'hui `main` ne contient que les maquettes ;
    tout le travail est sur `claude/lot-2` (qui contient aussi `claude/build-v1`). Vercel déploie `main`.
-   Il faut donc fusionner `claude/lot-2` dans `main` (une pull request sur GitHub).
+   Il faut donc fusionner `claude/lot-2` dans `main` (une pull request sur GitHub), puis créer `preprod` à partir de `main`.
 2. **Mettre à jour les dépendances signalées par `npm install`** (6 alertes dans des dépendances de production).
    À faire sur une branche, tests verts, avant la fusion.
 3. **Remplir `A_COMPLETER.md`** : les mentions légales sont une obligation dès que le site est public.
@@ -186,6 +217,31 @@ Avec **deux vrais téléphones**, dont un iPhone :
 - [ ] Un compte vacancier ne peut pas créer d'activité.
 - [ ] Mentions légales et Confidentialité : **plus aucun crochet**.
 - [ ] Couper le réseau : le bandeau hors ligne s'affiche, l'app reste lisible.
+
+---
+
+## Mettre en place la préproduction
+
+Mêmes étapes que la prod, avec ces différences :
+
+1. **Branche** : sur GitHub, crée la branche `preprod` à partir de `main` (ou de la branche à tester).
+2. **Supabase** : un **second projet**, `enjoy-preprod`, en région UE, avec son propre mot de passe et ses propres clés.
+   Range-les dans une fiche « Enjoy préprod », séparée de la prod. L'offre gratuite accepte un nombre limité de projets actifs : vérifie-le sur supabase.com/pricing.
+   - Migrations : `npx supabase link --project-ref <REF PREPROD>` puis `npx supabase db push`.
+   - Réglages d'authentification, fonctions `recover` et `push-dispatch`, tâche planifiée : comme en prod, avec `ALLOWED_ORIGIN=https://preprod.<DOMAINE>`.
+   - Clés VAPID : génère une seconde paire pour la préprod.
+3. **Turnstile** : ajoute `preprod.<DOMAINE>` aux domaines du même widget (une seule clé de site suffit).
+4. **Vercel**, dans le **même projet** :
+   - Settings → Domains → ajoute `preprod.<DOMAINE>` et rattache-le à la branche **`preprod`** (champ « Git Branch »).
+   - Settings → Environment Variables : crée les variables pour l'environnement **Preview**, limitées à la branche `preprod` :
+     les valeurs du projet **enjoy-preprod**, `VITE_SITE_URL=https://preprod.<DOMAINE>`, `VITE_FLAG_V1=true`,
+     et les drapeaux à tester à `true` (`VITE_FLAG_BONS_PLANS`, `VITE_FLAG_IDEES`…).
+   - Settings → **Deployment Protection** : vérifie que la préprod n'est pas ouverte à tout le monde
+     (protection Vercel ou mot de passe, selon ton offre).
+5. **Ton compte admin** : crée-le sur `preprod.<DOMAINE>`, puis la requête SQL de l'étape 6 dans le projet `enjoy-preprod`.
+
+**Avant chaque `npx supabase db push`, vérifie sur quelle base tu es branché** :
+`npx supabase projects list` marque le projet lié. Lier la prod par erreur appliquerait une migration non testée.
 
 ---
 
