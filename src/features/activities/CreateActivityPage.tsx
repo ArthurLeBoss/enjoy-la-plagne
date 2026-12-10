@@ -17,6 +17,7 @@ import { ouvertA } from '../../lib/horaires';
 import { LieuChooser } from '../idees/LieuChooser';
 import { ideeToCategory, TYPE_TO_CATEGORY } from '../idees/logic';
 import { ActivityCard } from './ActivityCard';
+import { copyText } from '../../lib/clipboard';
 import { useMine } from './useMine';
 
 type Errors = Partial<Record<'title' | 'place' | 'time' | 'category' | 'link' | 'end', string>>;
@@ -131,7 +132,7 @@ export function CreateActivityPage() {
         <div className="screen__body">
           <ActivityCard a={created} />
           <ButtonLink to={`/activites/${created.id}`} kind="primary">{t('create.success.view')}</ButtonLink>
-          <Button kind="secondary" icon={copied ? 'check' : 'copy'} onClick={() => void navigator.clipboard?.writeText(url).then(() => setCopied(true)).catch(() => undefined)}>
+          <Button kind="secondary" icon={copied ? 'check' : 'copy'} onClick={() => void copyText(url).then(setCopied)}>
             {copied ? t('common.copied') : t('create.success.share')}
           </Button>
         </div>

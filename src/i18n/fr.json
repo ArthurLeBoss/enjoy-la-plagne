@@ -398,7 +398,15 @@
     "continue": "Continuer",
     "showOnce": "Ce code s'affiche une seule fois.",
     "codeLabel": "Ton code de récupération",
-    "copied": "Copié"
+    "copied": "Code copié",
+    "copiedText": "C'est dans ton presse-papiers. Colle-le dans tes notes, ou envoie-le-toi dans une conversation avec toi-même.",
+    "copyFailed": "La copie ne marche pas sur ce navigateur. Recopie le code à la main, ou fais une capture d'écran.",
+    "check": {
+      "label": "Vérifier mon code",
+      "help": "Colle ou tape ton code ici : on te dit si c'est le bon.",
+      "ok": "C'est le bon code. Garde-le bien.",
+      "wrong": "Ce n'est pas le même code. Vérifie chaque caractère."
+    }
   },
   "restore": {
     "title": "Retrouver mon compte",

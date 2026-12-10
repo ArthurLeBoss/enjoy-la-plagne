@@ -398,7 +398,15 @@
     "continue": "Continue",
     "showOnce": "This code is shown only once.",
     "codeLabel": "Your recovery code",
-    "copied": "Copied"
+    "copied": "Code copied",
+    "copiedText": "It's in your clipboard. Paste it into your notes, or send it to yourself in a chat.",
+    "copyFailed": "Copying doesn't work in this browser. Write the code down, or take a screenshot.",
+    "check": {
+      "label": "Check my code",
+      "help": "Paste or type your code here: we'll tell you if it's the right one.",
+      "ok": "That's the right code. Keep it safe.",
+      "wrong": "That's not the same code. Check each character."
+    }
   },
   "restore": {
     "title": "Get my account back",
