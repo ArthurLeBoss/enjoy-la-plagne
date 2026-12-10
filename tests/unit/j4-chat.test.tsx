@@ -19,7 +19,7 @@ function mountAs(state: ReturnType<typeof seedDemo>, uid: string) {
   const host = document.createElement('div');
   document.body.appendChild(host);
   const r = render(
-    <MemoryRouter initialEntries={['/activites/a-trace/chat']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter initialEntries={['/activites/a-trace/chat']}>
       <App api={inst} />
     </MemoryRouter>,
     { container: host }

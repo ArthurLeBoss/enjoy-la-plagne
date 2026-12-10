@@ -17,7 +17,7 @@ export async function mountV1(opts: { path?: string; as?: string; state?: FakeSt
   if (opts.as) state.me = state.profiles.find((p) => p.pseudo === opts.as)?.id ?? null;
   const api = createFakeApi(state);
   const utils = render(
-    <MemoryRouter initialEntries={[opts.path ?? '/']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter initialEntries={[opts.path ?? '/']}>
       <App api={api} />
     </MemoryRouter>
   );

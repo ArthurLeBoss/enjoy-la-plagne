@@ -17,6 +17,7 @@
     "build:demo": "vite build --mode e2e --outDir dist-demo",
     "demo": "vite --mode demo",
     "demo:full": "vite --mode demo-full",
+    "demo:phone": "vite --mode demo-full --host",
     "import:lieux": "vite-node scripts/import-lieux.ts --",
     "import:idees": "vite-node scripts/import-idees.ts --"
   },
@@ -24,13 +25,13 @@
     "@fontsource/archivo": "^5.1.0",
     "@simplewebauthn/browser": "^13.1.0",
     "@supabase/supabase-js": "^2.46.2",
-    "i18next": "^23.16.8",
-    "maplibre-gl": "^4.7.1",
+    "i18next": "^27.2.11",
+    "maplibre-gl": "^5.24.1",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-i18next": "^15.1.4",
-    "react-router-dom": "^6.28.0"
+    "react-i18next": "^18.0.3",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",

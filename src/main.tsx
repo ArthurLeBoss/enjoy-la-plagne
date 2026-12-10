@@ -12,7 +12,7 @@ if (root) {
   // La langue (V1.5) est réglée avant le premier rendu ; sans le drapeau, c'est immédiat.
   void initLanguage().catch(() => undefined).finally(() => createRoot(root).render(
     <StrictMode>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <BrowserRouter>
         <App />
       </BrowserRouter>
     </StrictMode>

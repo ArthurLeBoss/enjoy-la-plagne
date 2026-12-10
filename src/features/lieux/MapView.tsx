@@ -102,7 +102,7 @@ export function MapView({ label, points = [], me, selected, onSelect, pick, onPi
           const seen = new Set<string>();
           for (const f of m.querySourceFeatures('lieux')) {
             const p = f.properties as Record<string, unknown>;
-            const coords = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+            const coords = (f.geometry as unknown as { coordinates: [number, number] }).coordinates;
             const key = p.cluster ? `c:${String(p.cluster_id)}` : String(p.id);
             if (seen.has(key)) continue;
             seen.add(key);

@@ -14,34 +14,25 @@ Les drapeaux V1.5, V2, Bons plans et Idées restent éteints : les allumer est u
 
 ---
 
-## Le principe : deux environnements séparés
+## Le circuit choisi : tester en local, puis mettre en ligne
 
-| | **Production** | **Préproduction** |
-|---|---|---|
-| Pour qui | le public | toi (et les testeurs que tu invites) |
-| Branche Git | `main` | `preprod` |
-| Adresse | `<DOMAINE>` | `preprod.<DOMAINE>` |
-| Base Supabase | projet **enjoy-prod** | projet **enjoy-preprod** (une autre base) |
-| Drapeaux | V1 seulement | tout ce que tu veux essayer (Bons plans, Idées, V2…) |
-| Données | les vraies | des données de test, sans risque |
+Une seule production (`main`, ton domaine, un projet Supabase). Pas de préproduction pour l'instant.
 
 **Le circuit d'une nouveauté :**
-1. Une branche de travail (par exemple `claude/...`) → pull request vers **`preprod`**.
-2. Vercel déploie `preprod` tout seul. Tu testes sur `preprod.<DOMAINE>`, avec les drapeaux allumés.
-3. Si une migration de base est incluse, elle est appliquée **d'abord** à la base de préprod.
-4. Quand tout est bon : pull request **`preprod` → `main`**, puis la même migration sur la base de prod.
-5. Le code est en prod, mais la fonctionnalité reste cachée tant que son drapeau est éteint dans Vercel (Production).
-   L'allumer est un geste séparé, que tu fais quand tu veux.
+1. Le travail se fait sur une branche ; les tests automatiques passent (règles de sécurité sur une vraie base PostgreSQL, parcours dans un navigateur).
+2. Tu testes en local :
+   - `npm run demo:full` sur ton ordinateur (toutes les fonctionnalités, données d'exemple en mémoire) ;
+   - `npm run demo:phone` pour ton téléphone : ouvre l'adresse `http://192.168.x.x:5173` affichée (`Network`), sur le même wifi.
+     Sans https, le téléphone refuse la géolocalisation et les notifications ; tout le reste marche.
+3. C'est bon : pull request vers `main`, que tu relis et fusionnes. Vercel met en ligne tout seul.
+4. **La nouveauté arrive cachée** : son drapeau reste éteint en production. Tu l'allumes dans Vercel quand tu veux
+   (Settings → Environment Variables, puis Redeploy), et tu l'éteins de la même façon si quelque chose cloche.
+5. **Si la base change** (nouveau fichier dans `supabase/migrations`), c'est annoncé dans la pull request.
+   Avant `npx supabase db push`, vérifie qu'une sauvegarde récente existe (Database → Backups, automatique avec l'offre Pro).
 
-**Ce qu'il faut savoir :**
-- Les deux bases sont **indépendantes**. Un lieu, une question de FAQ ou un compte admin créés en préprod
-  n'existent pas en prod. Pour les contenus à garder, passe par `lieux.csv` et `idees.csv`, qu'on importe dans l'une puis l'autre.
-- Ton compte admin est à créer dans chaque environnement (étape 6).
-- Jamais de test de charge ni de données farfelues en prod : c'est le rôle de la préprod.
-- En local, sans aucun compte : `npm run demo:full` (données d'exemple en mémoire).
-
-Les étapes 1 à 5 se font **deux fois** : une pour la prod, une pour la préprod (section « Mettre en place la préproduction » plus bas).
-Fais la préprod en premier : c'est une répétition générale sans risque.
+**Ce que le local ne teste pas** : vrais comptes et « Retrouver mon compte », chat en direct entre deux téléphones,
+anti-robot, notifications push, migration appliquée au vrai projet. D'où la liste de vérifications de l'étape 7 au premier lancement,
+et la prudence sur les migrations.
 
 ---
 
@@ -49,7 +40,7 @@ Fais la préprod en premier : c'est une répétition générale sans risque.
 
 1. **Le code de production doit être sur `main`.** Aujourd'hui `main` ne contient que les maquettes ;
    tout le travail est sur `claude/lot-2` (qui contient aussi `claude/build-v1`). Vercel déploie `main`.
-   Il faut donc fusionner `claude/lot-2` dans `main` (une pull request sur GitHub), puis créer `preprod` à partir de `main`.
+   Il faut donc fusionner la branche de travail dans `main` (une pull request sur GitHub).
 2. **Mettre à jour les dépendances signalées par `npm install`** (6 alertes dans des dépendances de production).
    À faire sur une branche, tests verts, avant la fusion.
 3. **Remplir `A_COMPLETER.md`** : les mentions légales sont une obligation dès que le site est public.
@@ -220,7 +211,10 @@ Avec **deux vrais téléphones**, dont un iPhone :
 
 ---
 
-## Mettre en place la préproduction
+## Plus tard (facultatif) : une préproduction
+
+Utile si l'app grossit ou si une migration de base est lourde. Principe : une branche `preprod`, une adresse `preprod.<DOMAINE>`,
+un **second projet Supabase** (base séparée), les drapeaux à tester allumés. Les données ne passent pas d'un environnement à l'autre.
 
 Mêmes étapes que la prod, avec ces différences :
 
