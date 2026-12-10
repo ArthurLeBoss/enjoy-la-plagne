@@ -994,7 +994,8 @@
       "me": "Your position",
       "meShort": "You",
       "cluster_one": "{count} place, zoom in",
-      "cluster_other": "{count} places, zoom in"
+      "cluster_other": "{count} places, zoom in",
+      "closeSel": "Close this place and go back to the list"
     },
     "locate": {
       "cta": "Locate me",

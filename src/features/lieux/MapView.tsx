@@ -21,6 +21,10 @@ type Props = {
   /** Mode « placer un point » : un appui sur la carte place le point. */
   pick?: Pos | null;
   onPick?: (p: Pos) => void;
+  /** Appui sur la carte hors d'un marqueur (sert à fermer la sélection). */
+  onBackgroundClick?: () => void;
+  /** Hauteur (px) cachée en bas par la carte du lieu choisi : on décale la carte pour garder le marqueur visible. */
+  selectedOffset?: number;
   /** Donne accès au centre de la carte (bouton « Placer au centre », accessible au clavier). */
   centerRef?: MutableRefObject<(() => Pos) | null>;
   className?: string;
@@ -54,7 +58,7 @@ const toFc = (points: MapPoint[]) => ({
  * Marqueurs HTML (boutons accessibles) au-dessus d'une source GeoJSON regroupée :
  * pas besoin de polices ni d'images de style pour les marqueurs.
  */
-export function MapView({ label, points = [], me, selected, onSelect, pick, onPick, centerRef, className }: Props) {
+export function MapView({ label, points = [], me, selected, onSelect, pick, onPick, onBackgroundClick, selectedOffset = 0, centerRef, className }: Props) {
   const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
@@ -63,8 +67,8 @@ export function MapView({ label, points = [], me, selected, onSelect, pick, onPi
   const meMarker = useRef<Marker | null>(null);
   const pickMarker = useRef<Marker | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
-  const cb = useRef({ onSelect, onPick, selected, t });
-  cb.current = { onSelect, onPick, selected, t };
+  const cb = useRef({ onSelect, onPick, onBackgroundClick, selectedOffset, selected, t });
+  cb.current = { onSelect, onPick, onBackgroundClick, selectedOffset, selected, t };
   const data = useRef(points);
   data.current = points;
 
@@ -157,7 +161,10 @@ export function MapView({ label, points = [], me, selected, onSelect, pick, onPi
         m.on('sourcedata', (e) => { if (e.sourceId === 'lieux' && e.isSourceLoaded) sync(); });
         m.on('moveend', sync);
         m.on('idle', sync);
-        m.on('click', (e) => cb.current.onPick?.({ lat: e.lngLat.lat, lng: e.lngLat.lng }));
+        m.on('click', (e) => {
+          if (cb.current.onPick) cb.current.onPick({ lat: e.lngLat.lat, lng: e.lngLat.lng });
+          else cb.current.onBackgroundClick?.();
+        });
         m.on('error', () => { if (!m.isStyleLoaded()) setState((s) => (s === 'ready' ? s : 'failed')); });
       } catch {
         if (alive) setState('failed');
@@ -183,6 +190,16 @@ export function MapView({ label, points = [], me, selected, onSelect, pick, onPi
     for (const mk of markers.current.values()) {
       const el = mk.getElement();
       if (el.dataset.id) el.setAttribute('aria-pressed', String(el.dataset.id === selected));
+    }
+    // Le marqueur choisi reste visible au-dessus de la carte du lieu (sinon on décale la carte).
+    const m = map.current;
+    const pt = selected ? data.current.find((p) => p.id === selected) : null;
+    if (!m || !pt || state !== 'ready') return;
+    const px = m.project([pt.lng, pt.lat]);
+    const h = m.getContainer().clientHeight;
+    const off = cb.current.selectedOffset;
+    if (px.y > h - off - 40 || px.y < 60 || px.x < 30 || px.x > m.getContainer().clientWidth - 30) {
+      m.easeTo({ center: [pt.lng, pt.lat], offset: [0, -off / 2], duration: 300 });
     }
   }, [selected, state]);
 

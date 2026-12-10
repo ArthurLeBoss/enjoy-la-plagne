@@ -63,3 +63,27 @@ test('proposer un lieu : point posé en touchant la carte', async ({ page }) => 
   await page.getByRole('button', { name: 'Envoyer ma proposition' }).click();
   await expect(page.getByText('Merci ! Ton lieu sera visible après validation.')).toBeVisible();
 });
+
+test('lieu choisi sur la carte : carte compacte, marqueur toujours visible, appui sur la carte pour fermer', async ({ page }) => {
+  await page.goto('/bons-plans');
+  const panel = page.locator('.lieux-panel');
+  await page.locator('.map-pin').first().waitFor();
+  const before = (await panel.boundingBox())!;
+  // Un marqueur visible au-dessus du panneau.
+  let target = page.locator('.map-pin').first();
+  for (const pin of await page.locator('.map-pin').all()) {
+    const bb = await pin.boundingBox();
+    if (bb && bb.y + bb.height < before.y - 2) { target = pin; break; }
+  }
+  await target.click();
+  await expect(page.locator('.lieux-panel__sel')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Voir la liste/ })).toBeHidden();
+  const after = (await panel.boundingBox())!;
+  expect(after.height).toBeLessThan(180);
+  const pin = (await page.locator('.map-pin[aria-pressed="true"]').boundingBox())!;
+  expect(pin.y + pin.height).toBeLessThanOrEqual(after.y);
+  // Appui sur une zone vide : retour à la liste repliée.
+  await page.getByRole('region', { name: 'Carte des bons plans' }).click({ position: { x: 10, y: 120 } });
+  await expect(page.getByRole('button', { name: /Voir la liste/ })).toBeVisible();
+  await expect(page.locator('.lieux-panel__sel')).toHaveCount(0);
+});

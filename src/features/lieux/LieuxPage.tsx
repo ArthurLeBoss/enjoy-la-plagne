@@ -14,6 +14,9 @@ import { LieuRow, useGeoloc, useMinute } from './parts';
 import { LIEU_ICON } from './icons';
 import { LOIN_KM, STATION, distanceKm, formatDistance } from './geo';
 
+/** Hauteur approximative de la carte du lieu choisi, en bas de la carte. */
+const SEL_CARD_PX = 160;
+
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; items: Lieu[] };
 export type LieuFilter = { type: LieuType | null; zone: ZoneId | null; tarif: boolean; ouvert: boolean };
 
@@ -88,6 +91,7 @@ export function LieuxPage() {
   const sel = selected ? list.find((l) => l.id === selected) ?? null : null;
   const far = me ? distanceKm(me, STATION) > LOIN_KM : false;
   const canPropose = !profile || canPublish;
+  const selecting = !!sel && !open;
 
   return (
     <Screen nav wide className="lieux-screen">
@@ -113,13 +117,25 @@ export function LieuxPage() {
       </div>
 
       <div className="lieux-stage">
-        <MapView className="lieux-map" label={t('lieux.map.label')} points={points} me={far ? null : me} selected={selected} onSelect={(id) => { setSelected(id); setOpen(false); }} />
+        <MapView
+          className="lieux-map" label={t('lieux.map.label')} points={points} me={far ? null : me}
+          selected={selected} onSelect={(id) => { setSelected(id); setOpen(false); }}
+          onBackgroundClick={() => setSelected(null)} selectedOffset={SEL_CARD_PX}
+        />
         <button type="button" className="map-btn lieux-locate" onClick={locate} aria-busy={geo.status === 'locating' || undefined}>
           <Icon name={geo.status === 'locating' ? 'spinner' : 'locate'} size={22} className={geo.status === 'locating' ? 'spin' : undefined} />
           {geo.status === 'locating' ? t('lieux.locate.locating') : t('lieux.locate.cta')}
         </button>
 
-        <section className="lieux-panel" data-open={open} aria-label={t('lieux.list.label')}>
+        <section className="lieux-panel" data-open={open} data-sel={selecting} aria-label={t('lieux.list.label')}>
+          {selecting && sel ? (
+            // Lieu choisi sur la carte : une carte compacte remplace l'en-tête du panneau (la carte reste visible).
+            <div className="lieux-panel__sel">
+              <LieuRow l={sel} now={now} me={me} compact />
+              <IconButton icon="x" label={t('lieux.map.closeSel')} onClick={() => setSelected(null)} />
+            </div>
+          ) : (
+          <>
           <button type="button" className="lieux-panel__toggle" aria-expanded={open} aria-controls="lieux-list" onClick={() => setOpen(!open)}>
             <span className="lieux-panel__grip" aria-hidden="true" />
             <span className="lieux-panel__count">{load.status === 'ready' ? t('lieux.count', { count: list.length }) : t('common.loading')}</span>
@@ -131,13 +147,8 @@ export function LieuxPage() {
             {geo.status === 'unavailable' ? <Banner kind="warning">{t('lieux.locate.unavailable')}</Banner> : null}
             {me && far ? <Banner kind="info">{t('lieux.locate.far', { distance: formatDistance(distanceKm(me, STATION), i18n.language) })}</Banner> : null}
           </div>
-
-          {sel && !open ? (
-            <div className="lieux-panel__sel">
-              <LieuRow l={sel} now={now} me={me} />
-              <IconButton icon="x" label={t('common.close')} onClick={() => setSelected(null)} />
-            </div>
-          ) : null}
+          </>
+          )}
 
           <div id="lieux-list" className="lieux-panel__list" hidden={!open}>
             {me ? (
