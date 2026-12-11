@@ -1,0 +1,6 @@
+nom,type,zone,latitude,longitude,description,lien,acces,horaires,horaires_note,tarif_saisonnier,detail_tarif
+Le Chamois Givré (exemple fictif),bar,1800,45.5115,6.6990,Bar d'exemple pour tester l'import. À remplacer.,,Au bout de la galerie.,"lun-dim 17:00-02:00",,oui,-10 % avec le pass saisonnier (exemple)
+La Marmite d'Altitude (exemple fictif),restaurant,centre,45.5052,6.6770,Restaurant d'exemple. À remplacer.,https://example.com,,"lun-ven 12:00-14:30,19:00-22:30; sam 12:00-22:30; dim ferme",Fermé le 25 décembre (exemple),oui,Menu à 14 € (exemple)
+Glisse Exemple (exemple fictif),location de matériel,Belle Plagne,45.5004,6.7012,Location d'exemple. À remplacer.,,,"lun-dim 08:30-19:00",,non,
+Laverie Exemple (exemple fictif),service,centre,45.5060,6.6760,,,,"lun-sam 07:00-22:00; dim 09:00-20:00",,non,
+Belvédère Exemple (exemple fictif),point de vue,bellecote,45.4930,6.6900,Point de vue d'exemple. À remplacer.,,Dix minutes à pied depuis le télésiège.,,,non,

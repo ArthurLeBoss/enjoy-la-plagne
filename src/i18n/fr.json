@@ -1,0 +1,1138 @@
+{
+  "app": {
+    "name": "Enjoy",
+    "credit": "créé par Arthur",
+    "station": "La Plagne"
+  },
+  "nav": {
+    "home": "Accueil",
+    "activities": "Activités",
+    "questions": "Questions",
+    "profile": "Profil",
+    "create": "Créer",
+    "label": "Navigation principale",
+    "availability": "Dispos",
+    "bonsPlans": "Bons plans"
+  },
+  "common": {
+    "back": "Retour",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "continue": "Continuer",
+    "retry": "Réessayer",
+    "loading": "Un instant…",
+    "report": "Signaler",
+    "seeAll": "Tout voir",
+    "clearFilters": "Effacer les filtres",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "thisWeek": "Cette semaine",
+    "pickDate": "Choisir une date",
+    "copy": "Copier",
+    "copied": "Copié",
+    "optional": "facultatif",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "lang": {
+      "fr": "FR",
+      "en": "EN"
+    },
+    "offline": "Pas de réseau. Ce que tu vois peut dater un peu.",
+    "notFound": "Cette page n'existe pas.",
+    "home": "Retour à l'accueil",
+    "skip": "Aller au contenu",
+    "config": {
+      "title": "App pas encore branchée",
+      "text": "Il manque la connexion à la base. Les écrans arrivent dès qu'elle est réglée."
+    },
+    "demo": "Démo",
+    "yesterday": "Hier"
+  },
+  "create": {
+    "menu": {
+      "title": "Tu veux créer quoi ?",
+      "activity": "Une activité",
+      "activityHelp": "Une sortie, un apéro, une session.",
+      "question": "Une question",
+      "questionHelp": "Une info pratique à demander aux autres."
+    },
+    "limit": {
+      "title": "Limite atteinte",
+      "text": "Tu as déjà {count} activités en cours. Termine ou annule-en une pour en créer une autre.",
+      "manage": "Gérer mes activités"
+    },
+    "success": {
+      "title": "C'est en ligne !",
+      "text": "Le salon de ta sortie est ouvert. Il se remplit quand les gens cliquent sur « Je viens ».",
+      "share": "Copier le lien",
+      "view": "Voir mon activité"
+    }
+  },
+  "category": {
+    "ski": "Ski / snow",
+    "sport": "Sport",
+    "bar": "Bar",
+    "party": "Soirée",
+    "other": "Autre"
+  },
+  "level": {
+    "all": "Tous niveaux",
+    "intermediate": "Intermédiaire",
+    "confirmed": "Confirmé"
+  },
+  "zone": {
+    "1800": "Plagne 1800",
+    "all": "Toute la station",
+    "label": "Zone",
+    "aime2000": "Aime 2000",
+    "centre": "Plagne Centre",
+    "village": "Plagne Village",
+    "soleil": "Plagne Soleil",
+    "bellecote": "Plagne Bellecôte",
+    "belleplagne": "Belle Plagne",
+    "montchavin": "Montchavin",
+    "coches": "Les Coches",
+    "montalbert": "Montalbert",
+    "champagny": "Champagny",
+    "toConfirm": "Zone à confirmer"
+  },
+  "home": {
+    "hero": {
+      "title": "Seul·e ce soir ? Trouve ta session.",
+      "subtitle": "Les sorties et les bons plans des saisonniers de La Plagne, au même endroit."
+    },
+    "entry": {
+      "activities": "Activités",
+      "activitiesHelp": "Sorties, apéros, sessions",
+      "questions": "Questions",
+      "questionsHelp": "Infos pratiques et FAQ",
+      "zone": "Ma zone",
+      "zoneEmpty": "Choisis ta zone"
+    },
+    "firstVisit": {
+      "title": "Tout se lit sans compte.",
+      "text": "On te demande juste un pseudo quand tu veux participer.",
+      "dismiss": "Compris"
+    },
+    "today": {
+      "title": "Aujourd'hui",
+      "inZone": "Aujourd'hui à {zone}",
+      "empty": "Rien de prévu aujourd'hui pour l'instant."
+    },
+    "mine": {
+      "title": "Tes prochaines sorties"
+    },
+    "greeting": "Salut {pseudo}",
+    "unread_one": "{count} nouveau message",
+    "unread_other": "{count} nouveaux messages",
+    "entriesLabel": "Entrées principales"
+  },
+  "footer": {
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales"
+  },
+  "zones": {
+    "title": "Ta zone",
+    "followHelp": "Ses activités et questions remontent en premier.",
+    "upcoming_one": "{count} activité à venir",
+    "upcoming_other": "{count} activités à venir"
+  },
+  "activities": {
+    "title": "Activités",
+    "filter": {
+      "zone": "Zone",
+      "date": "Date",
+      "level": "Niveau",
+      "all": "Tout",
+      "active": "{count} filtres actifs"
+    },
+    "empty": {
+      "title": "Rien de prévu ici pour l'instant.",
+      "text": "Lance la première sortie !",
+      "cta": "Créer une activité"
+    },
+    "loading": "Chargement des sorties",
+    "offline": "Pas de réseau. Tu vois les sorties chargées à {time}.",
+    "count_one": "{count} sortie",
+    "count_other": "{count} sorties",
+    "error": "Les sorties n'ont pas chargé. Vérifie ton réseau et réessaie."
+  },
+  "card": {
+    "going": "Tu viens",
+    "full": "Complet",
+    "waitlistOpen": "Liste d'attente ouverte",
+    "cancelled": "Annulée",
+    "ended": "Terminée",
+    "seasonalOnly": "Saisonniers",
+    "waiting": "Liste d'attente",
+    "placesLeft_one": "{count} place restante",
+    "placesLeft_other": "{count} places restantes",
+    "places_one": "{count} place",
+    "places_other": "{count} places"
+  },
+  "activity": {
+    "proposedBy": "Proposée par {pseudo}",
+    "when": "Quand",
+    "where": "Où",
+    "level": "Niveau",
+    "places": "Places",
+    "fullValue": "Complet, {total} sur {total}",
+    "access": {
+      "lockedText": "Visibles seulement par les inscrits. Dis « Je viens » pour y accéder.",
+      "lockedTitle_one": "{count} inscrit · chat du groupe",
+      "lockedTitle_other": "{count} inscrits · chat du groupe"
+    },
+    "participants": "Qui vient",
+    "organizer": "organise",
+    "you": "toi",
+    "chat": {
+      "open": "Ouvrir le chat"
+    },
+    "external": {
+      "title": "Groupe WhatsApp",
+      "warning": "Dans un groupe WhatsApp, tout le monde voit les numéros des autres.",
+      "open": "Ouvrir le lien"
+    },
+    "cta": {
+      "join": "Je viens",
+      "joinHelp": "Juste un pseudo, rien d'autre.",
+      "leave": "Je ne viens plus",
+      "joinWaitlist": "Rejoindre la liste d'attente",
+      "leaveWaitlist": "Quitter la liste d'attente",
+      "going": "Tu viens",
+      "others": "Voir d'autres sorties"
+    },
+    "status": {
+      "waitlist_one": "Liste d'attente · tu es 1er",
+      "waitlist_other": "Liste d'attente · tu es {count}e"
+    },
+    "waitlist": {
+      "help": "Si une place se libère, tu passes inscrit tout seul. Tu le verras ici."
+    },
+    "full": {
+      "help_one": "{count} personne attend déjà.",
+      "help_other": "{count} personnes attendent déjà."
+    },
+    "cancelled": {
+      "title": "Sortie annulée",
+      "text": "{pseudo} l'a annulée : « {reason} »",
+      "noReason": "L'organisateur l'a annulée."
+    },
+    "ended": {
+      "title": "C'est passé.",
+      "text": "Le chat reste lisible {count} jours, puis il se ferme."
+    },
+    "seasonalOnly": {
+      "title": "Réservée aux saisonniers",
+      "text": "Ton compte vacancier peut la lire, pas la rejoindre."
+    },
+    "openToVisitors": "Ouverte aux vacanciers",
+    "report": "Signaler cette activité",
+    "placesValue_one": "{left} restante sur {total}",
+    "placesValue_other": "{left} restantes sur {total}",
+    "again": "Refaire cette sortie",
+    "cancel": {
+      "cta": "Annuler la sortie",
+      "title": "Annuler la sortie ?",
+      "text": "Les inscrits le verront sur la sortie et dans le chat. Tu ne pourras pas la rouvrir, mais tu pourras la refaire.",
+      "reason": "Un mot pour les inscrits",
+      "confirm": "Annuler la sortie"
+    },
+    "cancelledToast": "Sortie annulée. Les inscrits sont prévenus.",
+    "missing": {
+      "title": "Sortie introuvable",
+      "text": "Elle a peut-être été retirée par la modération."
+    },
+    "opening": "Ouverture",
+    "participantsCount": "{going} sur {total}",
+    "remove": "Retirer",
+    "removed": "Personne retirée de la sortie.",
+    "timeRange": "{from} à {to}",
+    "joined": "C'est noté, tu viens ! Le chat du groupe est ouvert.",
+    "joinedWaitlist": "Tu es sur la liste d'attente.",
+    "left": "C'est noté, tu ne viens plus."
+  },
+  "chat": {
+    "system": {
+      "opened": "Salon ouvert ! Les inscrits le rejoignent en cliquant sur « Je viens ».",
+      "joined": "{pseudo} vient.",
+      "cancelled": "Sortie annulée. Le salon est fermé."
+    },
+    "empty": "Dis bonjour, propose un point de rendez-vous.",
+    "input": {
+      "placeholder": "Écris au groupe",
+      "send": "Envoyer"
+    },
+    "masked": "Message masqué par la modération.",
+    "closed": "Salon fermé. Tu peux relire les messages, plus en écrire.",
+    "removed": {
+      "title": "Tu n'as plus accès à ce salon.",
+      "text": "Tu as quitté la sortie, ou la modération a retiré ton accès.",
+      "cta": "Retour à l'activité"
+    },
+    "report": "Signaler ce message",
+    "longPressHint": "Appui long sur un message pour le signaler.",
+    "privacy_one": "Visible seulement par l'inscrit.",
+    "privacy_other": "Visible seulement par les {count} inscrits.",
+    "members_one": "{count} inscrit",
+    "members_other": "{count} inscrits",
+    "participants": "Participants"
+  },
+  "form": {
+    "create": {
+      "title": "Nouvelle activité",
+      "subtitle": "30 secondes, promis.",
+      "submit": "Publier l'activité"
+    },
+    "title": {
+      "label": "Titre",
+      "placeholder": "Ex. Apéro après le service"
+    },
+    "category": {
+      "label": "Catégorie"
+    },
+    "zone": {
+      "label": "Zone"
+    },
+    "place": {
+      "label": "Lieu public",
+      "placeholder": "Ex. Terrasse de la galerie",
+      "help": "Un bar, un front de neige, un arrêt de navette. Jamais d'adresse perso."
+    },
+    "date": {
+      "label": "Date",
+      "other": "Autre jour"
+    },
+    "time": {
+      "label": "Heure"
+    },
+    "options": "Options",
+    "level": {
+      "label": "Niveau"
+    },
+    "places": {
+      "label": "Places",
+      "unlimited": "Sans limite",
+      "less": "Une place de moins",
+      "more": "Une place de plus"
+    },
+    "link": {
+      "label": "Lien externe",
+      "placeholder": "Lien WhatsApp, Instagram…",
+      "warning": "Dans un groupe WhatsApp, tout le monde voit les numéros des autres."
+    },
+    "visitors": {
+      "label": "Ouverte aux vacanciers",
+      "help": "Les vacanciers avec un compte pourront rejoindre."
+    },
+    "error": {
+      "required": "Il manque {field}.",
+      "title": "Donne un titre à ta sortie.",
+      "place": "Indique un lieu public.",
+      "time": "Cette heure est déjà passée.",
+      "summary_one": "{count} champ à corriger.",
+      "summary_other": "{count} champs à corriger.",
+      "category": "Choisis une catégorie.",
+      "end": "Une sortie dure 24 heures au plus.",
+      "link": "Le lien doit commencer par https://",
+      "timeMissing": "Indique une heure."
+    },
+    "description": {
+      "label": "Détails",
+      "placeholder": "Le programme, ce qu'il faut prévoir"
+    },
+    "end": {
+      "label": "Fin",
+      "help": "Sans heure de fin, la sortie dure 4 heures."
+    },
+    "privacyNote": "Le lieu, le titre et les détails sont visibles par tout le monde. Le lien externe, seulement par les inscrits."
+  },
+  "account": {
+    "title": "Ton compte",
+    "intro": "Un pseudo, ta zone, et c'est parti. Pas d'email, pas de numéro.",
+    "pseudo": {
+      "label": "Pseudo",
+      "help": "Visible par tout le monde. 3 à 20 caractères.",
+      "taken": "{pseudo} est déjà pris. Essaie {suggestion1} ou {suggestion2}.",
+      "invalid": "3 à 20 caractères : lettres, chiffres, point, tiret bas.",
+      "takenShort": "{pseudo} est déjà pris.",
+      "suggestions": "Pseudos libres"
+    },
+    "zone": {
+      "label": "Ta zone"
+    },
+    "status": {
+      "label": "Tu es",
+      "seasonal": "Saisonnier·e",
+      "visitor": "Vacancier·e"
+    },
+    "dates": {
+      "from": "Arrivée",
+      "to": "Départ",
+      "help": "Ton compte passe en lecture seule après ton départ.",
+      "tooLong": "Ton séjour dépasse 3 semaines. Raccourcis les dates.",
+      "order": "Le départ doit venir après l'arrivée.",
+      "past": "Ton départ est déjà passé."
+    },
+    "adult": {
+      "_": "J'ai 18 ans ou plus",
+      "error": "Coche cette case pour continuer. L'app est réservée aux adultes."
+    },
+    "never": "On ne te demande jamais : email, numéro, âge, employeur.",
+    "captcha": "Une vérification anti-robots tourne en silence.",
+    "submit": "Créer mon compte",
+    "error": {
+      "network": "Ça n'a pas marché. Vérifie ton réseau et réessaie."
+    },
+    "recover": {
+      "link": "J'ai déjà un compte"
+    },
+    "legalLinks": "Pour en savoir plus :"
+  },
+  "recovery": {
+    "title": "Ton code",
+    "intro": "Note bien ce code. C'est le seul moyen de retrouver ton compte si tu changes de téléphone.",
+    "warning": "On ne pourra pas te le renvoyer : on n'a ni ton email, ni ton numéro.",
+    "copy": "Copier le code",
+    "confirm": "Je l'ai noté",
+    "continue": "Continuer",
+    "showOnce": "Ce code s'affiche une seule fois.",
+    "codeLabel": "Ton code de récupération",
+    "copied": "Code copié",
+    "copiedText": "C'est dans ton presse-papiers. Colle-le dans tes notes, ou envoie-le-toi dans une conversation avec toi-même.",
+    "copyFailed": "La copie ne marche pas sur ce navigateur. Recopie le code à la main, ou fais une capture d'écran.",
+    "check": {
+      "label": "Vérifier mon code",
+      "help": "Colle ou tape ton code ici : on te dit si c'est le bon.",
+      "ok": "C'est le bon code. Garde-le bien.",
+      "wrong": "Ce n'est pas le même code. Vérifie chaque caractère."
+    }
+  },
+  "restore": {
+    "title": "Retrouver mon compte",
+    "intro": "Tape ton pseudo et les 8 caractères de ton code de récupération.",
+    "field": "Code de récupération",
+    "placeholder": "XXXX XXXX",
+    "submit": "Retrouver mon compte",
+    "error": "Ce pseudo et ce code ne vont pas ensemble. Vérifie chaque caractère.",
+    "honest": "Sans ce code, on ne peut pas récupérer ton compte. Tu peux en créer un nouveau.",
+    "new": "Créer un nouveau compte",
+    "pseudo": "Pseudo",
+    "help": "Pas de différence entre majuscules et minuscules. Les espaces ne comptent pas.",
+    "tooMany_one": "Trop d'essais. Réessaie dans {count} minute.",
+    "tooMany_other": "Trop d'essais. Réessaie dans {count} minutes.",
+    "success": "Compte retrouvé. Bon retour !"
+  },
+  "questions": {
+    "title": "Questions",
+    "search": "Cherche une info",
+    "tab": {
+      "recent": "Récentes",
+      "unanswered": "Sans réponse",
+      "resolved": "Résolues"
+    },
+    "faq": {
+      "entry": "FAQ",
+      "entryHelp": "Les réponses aux questions qui reviennent"
+    },
+    "empty": {
+      "title": "Aucune question sur « {query} ».",
+      "text": "Pose-la, quelqu'un saura.",
+      "cta": "Poser la question"
+    },
+    "ask": "Poser une question",
+    "results_one": "{count} résultat pour « {query} »",
+    "results_other": "{count} résultats pour « {query} »",
+    "emptyList": "Aucune question ici pour l'instant.",
+    "filters": "Filtres des questions",
+    "followedOnly": "Seulement les questions que tu suis."
+  },
+  "qcategory": {
+    "housing": "Logement",
+    "transport": "Transport",
+    "work": "Boulot",
+    "health": "Santé",
+    "daily": "Vie pratique",
+    "deals": "Bons plans"
+  },
+  "qcard": {
+    "noAnswer": "Sans réponse",
+    "resolved": "Résolue",
+    "answers_one": "{count} réponse",
+    "answers_other": "{count} réponses"
+  },
+  "ask": {
+    "title": {
+      "_": "Nouvelle question",
+      "label": "Ta question",
+      "placeholder": "Ex. Une laverie ouverte le dimanche ?"
+    },
+    "similar": "Ça ressemble à ces questions. La réponse est peut-être déjà là.",
+    "noSimilar": "Aucune question proche. Tu es le premier à la poser.",
+    "detail": {
+      "label": "Détails",
+      "placeholder": "Ce qui aide à te répondre"
+    },
+    "submit": "Publier la question",
+    "limit": {
+      "_": "Tu as posé {count} questions aujourd'hui. Reviens demain, ou cherche dans la FAQ.",
+      "faq": "Ouvrir la FAQ"
+    },
+    "error": {
+      "title": "Écris ta question en une phrase (8 caractères au moins)."
+    },
+    "seasonalOnly": "Poser une question est réservé aux saisonniers. Tu peux tout lire, et suivre les questions.",
+    "done": "Question publiée. Tu la suis : les réponses arrivent dans ton profil."
+  },
+  "question": {
+    "askedBy": "Posée par {pseudo}",
+    "follow": "Suivre",
+    "following": "Suivie",
+    "useful": "Utile",
+    "resolve": "Marquer comme résolu",
+    "resolvedBy": "Réponse choisie par {pseudo}",
+    "resolved": "Résolue",
+    "comment": "Commenter",
+    "answer": {
+      "placeholder": "Ta réponse",
+      "submit": "Répondre",
+      "masked": "Réponse masquée par la modération.",
+      "maskedReports": "Réponse masquée après plusieurs signalements."
+    },
+    "noAnswer": {
+      "title": "Pas encore de réponse.",
+      "text": "Suis la question pour la retrouver dans ton profil."
+    },
+    "answers_one": "{count} réponse",
+    "answers_other": "{count} réponses",
+    "chosen": "Réponse choisie",
+    "commentForm": {
+      "masked": "Commentaire masqué par la modération.",
+      "placeholder": "Ton commentaire",
+      "send": "Envoyer le commentaire"
+    },
+    "meta": "Posée par {pseudo} · {zone} · il y a {ago}",
+    "missing": "Question introuvable",
+    "visitorNoAnswer": "Répondre est réservé aux saisonniers. Tu peux voter « Utile » et suivre la question."
+  },
+  "faq": {
+    "title": "FAQ",
+    "intro": "Les réponses épinglées par la modération. Rien trouvé ? Pose ta question.",
+    "pinned": "Épinglée",
+    "updated": "Mise à jour le {date}"
+  },
+  "profile": {
+    "title": "Profil",
+    "zone": "Ta zone",
+    "status": {
+      "seasonal": "Saisonnier·e",
+      "visitor": "Vacancier·e jusqu'au {date}"
+    },
+    "visitor": {
+      "help": "Tu peux rejoindre des activités et discuter. Créer est réservé aux saisonniers."
+    },
+    "subscriptions": {
+      "_": "Abonnements",
+      "zones": "Zones suivies",
+      "questions": "Questions suivies",
+      "none": "Aucune"
+    },
+    "myActivities": {
+      "_": "Mes activités",
+      "limit": "{count} sur {max} en cours",
+      "empty": "Aucune sortie prévue pour l'instant.",
+      "organizer": "tu organises"
+    },
+    "language": {
+      "_": "Langue",
+      "soon": "English, bientôt",
+      "fr": "Français",
+      "en": "English"
+    },
+    "recovery": {
+      "_": "Code de récupération",
+      "help": "Il ne s'affiche plus. Si tu l'as perdu, garde ce téléphone.",
+      "newTitle": "Nouveau code ?",
+      "newText": "L'ancien code ne marchera plus. Le nouveau s'affiche une seule fois.",
+      "new": "Générer un nouveau code"
+    },
+    "delete": {
+      "_": "Supprimer mon compte",
+      "help": "Tout est effacé : pseudo, messages, réponses, sorties.",
+      "confirmTitle": "Supprimer ton compte ?",
+      "confirmText": "Ton pseudo, tes messages, tes réponses et les sorties que tu organises sont effacés pour de bon. On ne pourra rien récupérer.",
+      "confirm": "Supprimer pour de bon"
+    },
+    "guest": {
+      "title": "Tu n'as pas de compte",
+      "text": "Tout se lit sans compte. Il en faut un pour rejoindre, créer ou poser une question.",
+      "create": "Créer mon compte",
+      "restore": "Retrouver mon compte"
+    },
+    "banned": "Ton compte est suspendu par la modération. Tu peux tout lire, plus rien publier.",
+    "account": "Compte",
+    "notifications": {
+      "_": "Notifications",
+      "help": "Chat, réponses à tes questions, changements de sortie."
+    }
+  },
+  "expired": {
+    "banner": "Ton séjour est terminé : tu peux tout consulter, mais plus publier.",
+    "disabled": "Séjour terminé"
+  },
+  "report": {
+    "title": "Signaler",
+    "intro": "Dis-nous ce qui ne va pas. La personne ne saura pas que c'est toi.",
+    "reason": {
+      "spam": "Spam ou pub",
+      "offensive": "Insultant ou haineux",
+      "danger": "Dangereux ou illégal",
+      "private": "Infos personnelles",
+      "other": "Autre chose",
+      "wrong_info": "Info fausse (horaires, adresse, tarif)",
+      "closed": "Le lieu a fermé"
+    },
+    "submit": "Envoyer le signalement",
+    "done": "Merci. La modération regarde. Le contenu reste visible en attendant."
+  },
+  "external": {
+    "sheet": {
+      "title": "Tu quittes Enjoy",
+      "text": "Dans un groupe WhatsApp, tout le monde voit les numéros des autres.",
+      "open": "Ouvrir quand même"
+    }
+  },
+  "admin": {
+    "title": "Modération",
+    "tab": {
+      "reports": "Signalements",
+      "faq": "FAQ",
+      "banned": "Bannis",
+      "categories": "Catégories",
+      "lieux": "Lieux"
+    },
+    "report": {
+      "reason": "Motif : {reason}",
+      "count_one": "{count} signalement",
+      "count_other": "{count} signalements",
+      "gone": "contenu déjà supprimé",
+      "hidden": "Masqué"
+    },
+    "action": {
+      "hide": "Masquer",
+      "delete": "Supprimer",
+      "ban": "Bannir",
+      "unhide": "Démasquer",
+      "dismiss": "Rien à signaler, classer",
+      "unban": "Débannir"
+    },
+    "empty": {
+      "title": "Rien à modérer.",
+      "text": "Bonne nouvelle. Reviens plus tard."
+    },
+    "faq": {
+      "pin": "Épingler",
+      "unpin": "Désépingler",
+      "add": "Ajouter une entrée",
+      "adminOnly": "Seuls les admins modifient la FAQ.",
+      "question": "Question",
+      "answer": "Réponse",
+      "saved": "Entrée de FAQ enregistrée.",
+      "deleted": "Entrée de FAQ supprimée.",
+      "pinned": "Entrée épinglée.",
+      "unpinned": "Entrée désépinglée."
+    },
+    "type": {
+      "message": "Message",
+      "answer": "Réponse",
+      "activity": "Activité",
+      "question": "Question",
+      "comment": "Commentaire",
+      "lieu": "Lieu"
+    },
+    "forbidden": "Cette page est réservée à la modération.",
+    "done": {
+      "hide": "Contenu masqué. Il reste en base, invisible.",
+      "unhide": "Contenu de nouveau visible.",
+      "delete": "Contenu supprimé.",
+      "ban": "Compte banni. Il ne peut plus rien publier.",
+      "unban": "Compte débanni.",
+      "dismiss": "Signalement classé."
+    },
+    "confirm": {
+      "deleteTitle": "Supprimer ce contenu ?",
+      "deleteText": "Il disparaît pour de bon. Pour le garder en base sans l'afficher, choisis plutôt Masquer.",
+      "banTitle": "Bannir {pseudo} ?",
+      "banText": "Le compte pourra tout lire mais plus rien écrire. L'action est notée dans le journal."
+    },
+    "banned": {
+      "empty": "Aucun compte banni."
+    },
+    "categories": {
+      "add": "Ajouter une catégorie",
+      "adminOnly": "Seuls les admins modifient les catégories.",
+      "active": "Active",
+      "inactive": "Désactivée : plus proposée, les anciennes sorties la gardent",
+      "activeHelp": "Désactivée, elle n'est plus proposée. Les sorties existantes la gardent.",
+      "nameFr": "Nom en français",
+      "nameEn": "Nom en anglais",
+      "icon": "Icône",
+      "sort": "Ordre",
+      "saved": "Catégorie enregistrée."
+    },
+    "lieux": {
+      "add": "Ajouter un lieu",
+      "filter": "Statut des lieux",
+      "publish": "Valider",
+      "view": {
+        "propose": "À valider",
+        "publie": "Publiés",
+        "masque": "Masqués"
+      },
+      "empty": {
+        "propose": "Aucun lieu à valider.",
+        "publie": "Aucun lieu publié.",
+        "masque": "Aucun lieu masqué."
+      },
+      "edit": "Modifier {nom}",
+      "saved": "Lieu enregistré.",
+      "published": "Lieu publié.",
+      "deleteTitle": "Supprimer {nom} ?",
+      "deleteText": "Le lieu disparaît pour tout le monde. Pour le cacher sans le perdre, masque-le plutôt."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Confidentialité",
+      "intro": "La version courte, sans jargon.",
+      "keep": "Ce qu'on garde",
+      "keepText": "Ton pseudo, ta zone, ton statut (saisonnier ou vacancier), tes dates de séjour si tu es vacancier, ta langue, ton niveau si tu le donnes, la date de ta dernière visite, et ce que tu publies : activités, inscriptions, messages, questions, réponses, signalements.",
+      "never": "Ce qu'on ne demande jamais",
+      "neverText": "Ni email, ni numéro de téléphone, ni âge, ni employeur. On te demande juste de confirmer que tu as 18 ans ou plus, sans l'enregistrer.",
+      "who": "Qui voit quoi",
+      "delete": "Supprimer ton compte",
+      "deleteText": "Depuis ton profil, en un geste. Ton compte, tes activités, inscriptions, messages, questions, réponses et ton code de récupération sont effacés.",
+      "rows": {
+        "pseudo": "Ton pseudo",
+        "pseudoWho": "Tout le monde",
+        "posts": "Tes activités et questions",
+        "postsWho": "Tout le monde",
+        "participants": "Qui vient à une sortie",
+        "participantsWho": "Les inscrits connectés",
+        "chat": "Le chat d'une sortie",
+        "chatWho": "Les inscrits connectés",
+        "dates": "Tes dates de séjour",
+        "datesWho": "Toi seul",
+        "code": "Ton code de récupération",
+        "codeWho": "Personne, même pas nous"
+      },
+      "hosting": "Combien de temps",
+      "hostingText": "À la fin de chaque saison, on efface les messages, les inscriptions, les notifications, les activités passées et les comptes sans visite depuis plus de 30 jours. Les questions et réponses restent tant que le compte de leur auteur existe.",
+      "geo": "Ta position (facultatif)",
+      "geoText": "Sur l'onglet Bons plans, « Me localiser » demande ta position seulement quand tu appuies dessus. Elle sert à afficher les distances et reste sur ton téléphone : elle ne nous est jamais envoyée, elle n'est ni stockée ni enregistrée, et elle est oubliée quand tu fermes la page.",
+      "mapText": "Le fond de carte vient d'OpenFreeMap (données OpenStreetMap). Comme pour tout site, ce service voit ton adresse IP et la partie de la carte affichée, jamais ta position.",
+      "device": "Sur ton téléphone",
+      "deviceText": "Aucun cookie de suivi, aucune mesure d'audience. L'app garde seulement dans ton navigateur ce qui la fait marcher : ta session (pour rester connecté), ta langue, ta zone, l'heure du dernier chargement, le fait d'avoir déjà vu l'accueil, et une copie des pages pour fonctionner hors ligne. Vider les données du site efface tout.",
+      "services": "Les services utilisés",
+      "servicesText": "Le site est hébergé par Vercel. Les comptes et les données sont chez Supabase, dans l'Union européenne. À la création de compte, un contrôle anti-robot de Cloudflare (Turnstile) reçoit ton adresse IP et des informations techniques sur ton navigateur. Si tu actives les notifications, elles passent par le service de ton navigateur (Google, Apple ou Mozilla). Comme tout hébergeur, ces services gardent des journaux techniques (adresse IP, date) pour leur sécurité.",
+      "deleteLieux": "Les lieux que tu as proposés restent, sans ton nom.",
+      "rights": "Tes droits",
+      "rightsText": "Pour accéder à tes données, les corriger ou les effacer, écris à [EMAIL DE CONTACT] en donnant ton pseudo. Tu peux aussi saisir la CNIL (cnil.fr)."
+    },
+    "mentions": {
+      "title": "Mentions légales",
+      "intro": "Qui édite Enjoy, qui l'héberge, et qui répond de quoi.",
+      "editor": {
+        "title": "Éditeur",
+        "text": "[NOM DE L'ÉDITEUR], [STATUT : particulier, entrepreneur individuel ou société]. Adresse : [ADRESSE]. SIRET : [SIRET]."
+      },
+      "director": {
+        "title": "Directeur de la publication",
+        "text": "[DIRECTEUR DE LA PUBLICATION]."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "[EMAIL DE CONTACT]"
+      },
+      "host": {
+        "title": "Hébergeur",
+        "text": "Vercel Inc., [ADRESSE DE VERCEL], [TÉLÉPHONE DE VERCEL]."
+      },
+      "db": {
+        "title": "Base de données",
+        "text": "Supabase Inc. Les données sont stockées dans l'Union européenne ([RÉGION DU PROJET SUPABASE])."
+      },
+      "ip": {
+        "title": "Propriété intellectuelle",
+        "text": "Le nom Enjoy, les textes, les illustrations et le code de l'application appartiennent à [NOM DE L'ÉDITEUR], sauf mention contraire. Les contenus publiés par les utilisateurs restent à leurs auteurs. La police Archivo (licence SIL OFL) et les icônes inspirées de Lucide (licence ISC) gardent leur licence.",
+        "osm": "Fond de carte : © les contributeurs d'OpenStreetMap, servi par OpenFreeMap."
+      },
+      "resp": {
+        "title": "Responsabilité",
+        "text": "Les activités, messages, questions et réponses sont publiés par les utilisateurs, sous leur responsabilité, sans vérification préalable. Chaque contenu peut être signalé avec le bouton « Signaler ». La modération peut le masquer ou le supprimer et bannir un compte ; un contenu signalé par plusieurs personnes peut être masqué en attendant son examen. Les sorties se font sous la responsabilité de chacun.",
+        "lieux": "Les informations sur les lieux (horaires, tarifs saisonniers) sont données à titre indicatif : une erreur se signale depuis la fiche du lieu."
+      },
+      "data": {
+        "title": "Données personnelles",
+        "text": "Enjoy ne demande ni email, ni numéro de téléphone, ni âge, ni employeur. Un compte tient en un pseudo, une zone et un statut. Pas de cookie de suivi : seulement du stockage technique dans ton navigateur. Les messages, inscriptions, notifications, activités passées et comptes inactifs sont effacés à la fin de chaque saison."
+      },
+      "rights": {
+        "title": "Tes droits",
+        "text": "Tu peux supprimer ton compte à tout moment depuis ton profil. Pour exercer tes droits d'accès, de rectification ou d'effacement, écris à [EMAIL DE CONTACT] en donnant ton pseudo. Tu peux aussi saisir la CNIL (cnil.fr)."
+      }
+    }
+  },
+  "banner": {
+    "offline": "Pas de réseau. Ce que tu vois peut dater un peu.",
+    "success": {
+      "reported": "Merci. La modération regarde."
+    },
+    "privacy": "Ton pseudo est visible par tout le monde. Rien d'autre."
+  },
+  "v0": {
+    "title": "Trouve ton groupe",
+    "intro": "Touche ta zone pour rejoindre le groupe des saisonniers qui bossent et vivent là.",
+    "noLink": "Pas encore de groupe pour cette zone.",
+    "open": "Rejoindre le groupe de {zone}",
+    "general": "Le groupe de toute la station",
+    "qr": {
+      "title": "QR code à imprimer",
+      "text": "Scanne pour ouvrir Enjoy.",
+      "print": "Imprimer"
+    },
+    "loadError": "Les liens n'ont pas chargé. Vérifie ton réseau et réessaie.",
+    "soon": "Bientôt : les sorties et les questions des saisonniers, ici même.",
+    "privacy": "Cette page ne collecte rien : pas de compte, pas de cookie, pas de mesure d'audience.",
+    "zonesLabel": "Zones de la station"
+  },
+  "status": {
+    "seasonal": "saisonnier",
+    "visitor": "vacancier"
+  },
+  "errors": {
+    "unknown": "Ça n'a pas marché. Réessaie dans un instant.",
+    "network": "Pas de réseau. Réessaie quand ça capte.",
+    "activity_limit": "Tu as déjà {count} activités en cours. Termine ou annule-en une pour en créer une autre.",
+    "question_limit": "Tu as posé assez de questions pour aujourd'hui. Reviens demain, ou cherche dans la FAQ.",
+    "answer_limit": "Tu as beaucoup répondu aujourd'hui. Reviens demain.",
+    "chat_rate_limit": "Doucement : attends une minute avant d'envoyer d'autres messages.",
+    "starts_in_past": "Cette heure est déjà passée.",
+    "starts_too_far": "Une sortie se propose au plus 60 jours à l'avance.",
+    "seasonal_only": "Réservée aux saisonniers.",
+    "activity_cancelled": "Cette sortie est annulée.",
+    "activity_ended": "Cette sortie est terminée.",
+    "removed": "Tu n'as plus accès à cette sortie.",
+    "organizer_cannot_leave": "Tu organises : annule la sortie plutôt que de la quitter.",
+    "not_allowed": "Ton compte ne permet pas de faire ça.",
+    "auth_required": "Il te faut un compte pour faire ça.",
+    "not_found": "Introuvable. Ça a peut-être été retiré.",
+    "captcha": "La vérification anti-robots a échoué. Réessaie.",
+    "pseudo_taken": "Ce pseudo est déjà pris.",
+    "stay_too_long": "Ton séjour dépasse 3 semaines.",
+    "stay_in_past": "Ton départ est déjà passé.",
+    "lieu_limit": "Tu as déjà proposé 3 lieux aujourd'hui. Réessaie demain.",
+    "duplicate": "Ça existe déjà.",
+    "lieu_not_published": "Ce lieu n'est plus disponible. Choisis-en un autre ou écris le lieu à la main."
+  },
+  "time": {
+    "ago": {
+      "min_one": "{count} min",
+      "min_other": "{count} min",
+      "h_one": "{count} h",
+      "h_other": "{count} h",
+      "d_one": "{count} j",
+      "d_other": "{count} j"
+    }
+  },
+  "notif": {
+    "title": "Notifications",
+    "intro": "Les nouveautés de tes sorties et de tes questions.",
+    "push": {
+      "title": "Sur ton téléphone",
+      "enable": "Activer les notifications",
+      "disable": "Couper les notifications",
+      "install": "Sur iPhone, ajoute d'abord Enjoy à l'écran d'accueil (Partager, puis Sur l'écran d'accueil), puis ouvre-la depuis l'icône.",
+      "unsupported": "Ce navigateur ne reçoit pas les notifications. Les pastilles dans l'app te préviennent quand même.",
+      "denied": "Les notifications sont bloquées dans les réglages du navigateur. Les pastilles dans l'app te préviennent quand même.",
+      "privacy": "Une notification dit seulement le titre de la sortie ou de la question, jamais le texte des messages."
+    },
+    "inbox": "Nouveautés",
+    "markAll": "Tout marquer lu",
+    "empty": "Rien de neuf pour l'instant.",
+    "unread": "Non lu",
+    "unreadCount_one": "{count} nouveauté",
+    "unreadCount_other": "{count} nouveautés",
+    "kind": {
+      "chat_one": "Nouveau message",
+      "chat_other": "{count} nouveaux messages",
+      "answer_one": "Nouvelle réponse",
+      "answer_other": "{count} nouvelles réponses",
+      "cancelled": "Sortie annulée",
+      "changed": "Sortie modifiée",
+      "promoted": "Une place s'est libérée : tu viens !"
+    }
+  },
+  "dispos": {
+    "title": "Mes dispos",
+    "intro": "Coche les jours où tu es libre. Rien n'est visible tant que tu ne l'as pas décidé.",
+    "profileHelp": "Tes jours libres, visibles seulement si tu le veux.",
+    "visible": {
+      "label": "Me rendre visible les jours cochés",
+      "on": "Visible : ton pseudo, ta zone et ton niveau apparaissent dans « Qui est libre ».",
+      "off": "Privé : personne ne voit tes dispos."
+    },
+    "mine": "Mes jours libres",
+    "level": "Ton niveau",
+    "levelNone": "Pas précisé",
+    "who": "Qui est libre",
+    "whoPrivacy": "Seules les personnes qui ont choisi d'être visibles apparaissent ici.",
+    "nobody": "Personne de visible ce jour-là pour l'instant.",
+    "propose": "Proposer une sortie ce jour-là",
+    "consent": {
+      "title": "Te rendre visible ?",
+      "text": "Texte de consentement à faire valider avant la mise en ligne.",
+      "what": "Ton pseudo, ta zone et ton niveau s'affichent pour les jours que tu coches.",
+      "who": "Seuls les comptes connectés les voient.",
+      "undo": "Tu peux tout cacher d'un geste, et tout est effacé en fin de saison.",
+      "accept": "Oui, me rendre visible",
+      "refuse": "Non, rester privé"
+    }
+  },
+  "suggest": {
+    "text_one": "{count} personne de ton niveau est libre {day}",
+    "text_other": "{count} personnes de ton niveau sont libres {day}",
+    "cta": "Proposer une sortie"
+  },
+  "passkey": {
+    "title": "Face ID ou empreinte",
+    "intro": "Pour te reconnecter sans taper ton code. Ton code de récupération reste valable en secours.",
+    "unsupported": "Ce téléphone ou ce navigateur ne gère pas les passkeys. Ton code de récupération suffit.",
+    "error": "L'enregistrement n'a pas abouti. Réessaie, ou garde ton code.",
+    "device": "Cet appareil",
+    "added_on": "Ajoutée le {date}",
+    "remove": "Retirer cette passkey",
+    "add": "Ajouter Face ID ou empreinte",
+    "added": "C'est enregistré. Tu pourras te reconnecter d'un geste.",
+    "login": "Me reconnecter avec Face ID ou empreinte",
+    "loginFailed": "Pas de passkey reconnue ici. Utilise ton pseudo et ton code.",
+    "orCode": "ou avec ton pseudo et ton code"
+  },
+  "lieux": {
+    "title": "Bons plans",
+    "count_one": "{count} lieu",
+    "count_other": "{count} lieux",
+    "error": "Impossible de charger les lieux.",
+    "distance": "à {distance}",
+    "acces": "Accès",
+    "link": "Site du lieu",
+    "report": "Signaler une erreur",
+    "missing": {
+      "title": "Lieu introuvable",
+      "text": "Il a peut-être été retiré ou masqué."
+    },
+    "statut": {
+      "propose": "Proposé : visible par toi et la modération, en attente de validation.",
+      "masque": "Masqué : invisible pour les autres.",
+      "publie": "Publié"
+    },
+    "type": {
+      "all": "Tous les types",
+      "bar": "Bar",
+      "restaurant": "Restaurant",
+      "magasin": "Magasin",
+      "location": "Location de matériel",
+      "service": "Service",
+      "point_de_vue": "Point de vue",
+      "autre": "Autre"
+    },
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    },
+    "open": {
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "closesAt": "ferme à {heure}",
+      "opensAt": "ouvre à {heure}",
+      "opensTomorrow": "ouvre demain à {heure}",
+      "opensDay": "ouvre {jour} à {heure}"
+    },
+    "tarif": {
+      "badge": "Tarif saisonnier"
+    },
+    "filter": {
+      "label": "Filtres des lieux",
+      "type": "Type",
+      "zone": "Zone",
+      "tarif": "Tarif saisonnier",
+      "ouvert": "Ouvert maintenant"
+    },
+    "sort": {
+      "label": "Trier",
+      "near": "Les plus proches",
+      "name": "De A à Z"
+    },
+    "list": {
+      "label": "Liste des lieux",
+      "show": "Voir la liste",
+      "showMap": "Voir la carte"
+    },
+    "empty": {
+      "title": "Aucun lieu ici",
+      "text": "Les bons plans arrivent bientôt.",
+      "filtered": "Essaie avec moins de filtres."
+    },
+    "map": {
+      "label": "Carte des bons plans",
+      "loading": "Chargement de la carte…",
+      "failed": "La carte ne s'affiche pas sur cet appareil. La liste reste là.",
+      "me": "Ta position",
+      "meShort": "Toi",
+      "cluster_one": "{count} lieu, zoomer",
+      "cluster_other": "{count} lieux, zoomer",
+      "closeSel": "Fermer ce lieu et revenir à la liste"
+    },
+    "locate": {
+      "cta": "Me localiser",
+      "locating": "Recherche…",
+      "denied": "Localisation refusée. Tu peux l'autoriser dans les réglages du navigateur. La carte marche sans.",
+      "unavailable": "Position introuvable pour l'instant. La carte marche sans.",
+      "far": "Tu es à {distance} de la station. Les distances restent affichées."
+    },
+    "go": {
+      "cta": "Y aller",
+      "title": "Aller à {nom}",
+      "google": "Ouvrir dans Google Maps",
+      "apple": "Ouvrir dans Plans",
+      "walking": "Itinéraire à pied par défaut."
+    },
+    "hours": {
+      "title": "Horaires",
+      "closed": "Fermé",
+      "range": "{from} à {to}",
+      "to": "à",
+      "unknown": "Horaires non renseignés",
+      "note": "À savoir",
+      "from": "{day}, plage {n}, début",
+      "until": "{day}, plage {n}, fin",
+      "removeRange": "Retirer la plage {n} du {day}",
+      "addRange": "Ajouter une plage",
+      "overnight": "Finit après minuit",
+      "invalid": "Une plage a un début et une fin identiques ou vides.",
+      "copy": "Copier",
+      "copyLabel": "Copier les horaires du {day}",
+      "copyTitle": "Copier les horaires du {day}",
+      "copyAll": "Copier sur tous les jours",
+      "copyWeek": "Copier sur la semaine (lundi à vendredi)"
+    },
+    "propose": {
+      "cta": "Proposer",
+      "title": "Proposer un lieu",
+      "sub": "Un bar, un resto, une adresse utile ? Partage-la.",
+      "submit": "Envoyer ma proposition",
+      "help": "Ton lieu sera visible après validation. 3 propositions par jour au plus.",
+      "done": "Merci ! Ton lieu sera visible après validation.",
+      "limit": "Tu as déjà proposé 3 lieux aujourd'hui. Réessaie demain.",
+      "duplicate": "Un lieu porte déjà ce nom dans cette zone.",
+      "needAccount": "Crée ton compte saisonnier pour proposer un lieu.",
+      "createAccount": "Créer mon compte",
+      "seasonalOnly": "Seuls les saisonniers proposent des lieux. Tu peux quand même tous les consulter."
+    },
+    "form": {
+      "nom": "Nom du lieu",
+      "type": "Type",
+      "zone": "Zone",
+      "zonePick": "Choisis une zone",
+      "pos": "Emplacement",
+      "posHelp": "Touche la carte pour placer le point.",
+      "posMap": "Carte : touche pour placer le lieu",
+      "posCenter": "Placer au centre de la carte",
+      "posMe": "Utiliser ma position",
+      "posSet": "Point placé.",
+      "description": "Description courte",
+      "lien": "Lien",
+      "acces": "Accès",
+      "accesHelp": "Par exemple : entrée côté galerie, au niveau -1.",
+      "hours": "Ajouter les horaires",
+      "hoursHelp": "Facultatif. Heure de Paris.",
+      "hoursNote": "Note sur les horaires",
+      "hoursNoteHelp": "Par exemple : fermé le 25 décembre.",
+      "tarif": "Tarif saisonnier",
+      "detail": "Détail du tarif",
+      "detailHelp": "80 caractères. Par exemple : -10 % avec le pass saisonnier.",
+      "error": {
+        "nom": "Donne un nom (2 caractères au moins).",
+        "zone": "Choisis une zone.",
+        "pos": "Place le point sur la carte.",
+        "posOut": "Ce point est en dehors de La Plagne.",
+        "lien": "Le lien doit commencer par https://",
+        "detail": "80 caractères au plus."
+      }
+    }
+  },
+  "idees": {
+    "title": "Idées",
+    "sub": "Pas d'inspiration ? Pioche une idée pour ta zone.",
+    "entry": "Je ne sais pas quoi organiser",
+    "error": "Impossible de charger les idées.",
+    "cta": "Organiser ça",
+    "lieux_one": "Un lieu pour ça",
+    "lieux_other": "{count} lieux pour ça",
+    "filter": {
+      "moment": "Quand",
+      "categorie": "Catégorie"
+    },
+    "moment": {
+      "aujourdhui": "Aujourd'hui",
+      "soir": "Ce soir",
+      "weekend": "Ce week-end"
+    },
+    "when": {
+      "jour": "En journée",
+      "soir": "Le soir"
+    },
+    "cat": {
+      "ski": "Ski / snow",
+      "sport": "Sport",
+      "bar": "Bar",
+      "soiree": "Soirée",
+      "resto": "Resto",
+      "balade": "Balade",
+      "autre": "Autre"
+    },
+    "empty": {
+      "title": "Aucune idée avec ces filtres",
+      "text": "Lance ta propre activité, ou change de zone.",
+      "cta": "Créer sans idée"
+    },
+    "emptyList": {
+      "title": "Rien de prévu dans ta zone, lance quelque chose"
+    },
+    "form": {
+      "lieu": "Lieu de la station",
+      "lieuHelp": "Facultatif. Choisis un lieu des Bons plans, ou écris le lieu ci-dessous.",
+      "choose": "Choisir un lieu",
+      "change": "Changer de lieu",
+      "other": "Autre lieu (je l'écris)",
+      "search": "Chercher par nom",
+      "inZone": "Dans la zone {zone}",
+      "noneInZone": "Aucun lieu ici avec ces filtres.",
+      "otherZones": "Autres zones",
+      "closed": "D'après ses horaires, {nom} est fermé à ce moment-là. Tu peux quand même créer l'activité."
+    },
+    "linked": {
+      "title": "Le lieu",
+      "atStart": "À l'heure de la sortie :"
+    },
+    "atLieu": {
+      "title": "Prochaines activités ici",
+      "none": "Rien de prévu ici pour l'instant.",
+      "cta": "Organiser une activité ici"
+    }
+  }
+}

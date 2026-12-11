@@ -1,0 +1,17 @@
+{
+  "_aide": "Liens des groupes par zone. Remplace les valeurs vides par des liens https (WhatsApp, Instagram...). Pas besoin de toucher au code : le fichier est relu à chaque visite.",
+  "general": "",
+  "zones": {
+    "aime2000": "",
+    "centre": "",
+    "1800": "",
+    "village": "",
+    "soleil": "",
+    "bellecote": "",
+    "belleplagne": "",
+    "montchavin": "",
+    "coches": "",
+    "montalbert": "",
+    "champagny": ""
+  }
+}
