@@ -92,7 +92,8 @@ npx supabase db push --remote
 - Sign In / Providers : active **Anonymous sign-ins** (« Allow anonymous sign-ins »).
 - Fournisseur **Email** : désactive les inscriptions par email. Laisse le réglage général « Allow new users to sign up » **activé** :
   les comptes anonymes en ont besoin. C'est la configuration décrite dans `supabase/config.toml`.
-- URL Configuration : **Site URL** = `https://<DOMAINE>` (ou l'adresse `vercel.app` pour commencer).
+- **Site URL : plus tard.** Tu n'as pas encore d'adresse : on la règle à l'étape 4.4, une fois le site en ligne sur Vercel.
+  Emplacement : Authentication → section **Configuration** → **URL Configuration** → champ **Site URL**.
 
 **1.5 Temps réel (chat)**
 - Database → Publications → `supabase_realtime` : la table `chat_messages` doit y être (la migration l'ajoute).
@@ -168,6 +169,10 @@ npx supabase functions deploy push-dispatch
 - Les variables `VITE_` sont lues **au moment du build** : après toute modification, refais un déploiement (Deployments → Redeploy).
 
 **4.3 Déployer** : Deploy. **Vérifier** : l'adresse `xxx.vercel.app` affiche l'accueil, **sans** bandeau jaune « Démo ».
+
+**4.4 Donner l'adresse du site à Supabase**
+- Supabase → Authentication → **URL Configuration** → **Site URL** : `https://xxx.vercel.app` (l'adresse affichée par Vercel), puis Save.
+- Tu la remplaceras par ton domaine à l'étape 5.
 
 ---
 
