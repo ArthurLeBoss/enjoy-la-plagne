@@ -15,7 +15,7 @@ lance l'app sur les données d'exemple.
 
 ## J1 · Supabase (région UE)
 1. Créer le projet dans une région européenne (Francfort, Paris, Irlande ou Stockholm).
-2. Appliquer les migrations : `npx supabase link --project-ref <ref>` puis `npx supabase db push`.
+2. Appliquer les migrations : `npx supabase link --project-ref <ref>` puis `npx supabase db push --remote`.
 3. Authentication → Providers : activer **Anonymous sign-ins**. Désactiver les inscriptions par email.
 4. Poser `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans Vercel (clé publique, protégée par la RLS).
 5. Vérifier les limites de l'offre gratuite (connexions Realtime simultanées, mise en pause après inactivité).

@@ -28,7 +28,7 @@ Une seule production (`main`, ton domaine, un projet Supabase). Pas de préprodu
 4. **La nouveauté arrive cachée** : son drapeau reste éteint en production. Tu l'allumes dans Vercel quand tu veux
    (Settings → Environment Variables, puis Redeploy), et tu l'éteins de la même façon si quelque chose cloche.
 5. **Si la base change** (nouveau fichier dans `supabase/migrations`), c'est annoncé dans la pull request.
-   Avant `npx supabase db push`, vérifie qu'une sauvegarde récente existe (Database → Backups, automatique avec l'offre Pro).
+   Avant `npx supabase db push --remote`, vérifie qu'une sauvegarde récente existe (Database → Backups, automatique avec l'offre Pro).
 
 **Ce que le local ne teste pas** : vrais comptes et « Retrouver mon compte », chat en direct entre deux téléphones,
 anti-robot, notifications push, migration appliquée au vrai projet. D'où la liste de vérifications de l'étape 7 au premier lancement,
@@ -79,9 +79,11 @@ et la prudence sur les migrations.
 ```powershell
 npx supabase login
 npx supabase link --project-ref <REF>
-npx supabase db push
+npx supabase db push --remote
 ```
-- `login` ouvre le navigateur ; `link` demande le mot de passe de la base ; `db push` applique les 11 fichiers de `supabase/migrations`.
+- `login` ouvre le navigateur ; `link` demande le mot de passe de la base ; `db push --remote` applique les 11 fichiers de `supabase/migrations`.
+- **`--remote` est indispensable** : depuis la version 3 du CLI Supabase, `db push` vise par défaut une base locale (Docker).
+  Sans lui, tu obtiens « failed to connect to postgres … 127.0.0.1:54322 ». Les commandes `functions deploy` et `secrets set` visent déjà le projet lié.
 - **Vérifier** : Table Editor → tu dois voir `profiles`, `activities`, `chat_messages`, `questions`, `lieux`, `idees`…
 - Les migrations ont été testées sur PostgreSQL 16, pas encore sur un vrai projet Supabase.
   Si `db push` s'arrête sur une erreur, copie le message complet : c'est à corriger avant d'aller plus loin.
@@ -221,7 +223,7 @@ Mêmes étapes que la prod, avec ces différences :
 1. **Branche** : sur GitHub, crée la branche `preprod` à partir de `main` (ou de la branche à tester).
 2. **Supabase** : un **second projet**, `enjoy-preprod`, en région UE, avec son propre mot de passe et ses propres clés.
    Range-les dans une fiche « Enjoy préprod », séparée de la prod. L'offre gratuite accepte un nombre limité de projets actifs : vérifie-le sur supabase.com/pricing.
-   - Migrations : `npx supabase link --project-ref <REF PREPROD>` puis `npx supabase db push`.
+   - Migrations : `npx supabase link --project-ref <REF PREPROD>` puis `npx supabase db push --remote`.
    - Réglages d'authentification, fonctions `recover` et `push-dispatch`, tâche planifiée : comme en prod, avec `ALLOWED_ORIGIN=https://preprod.<DOMAINE>`.
    - Clés VAPID : génère une seconde paire pour la préprod.
 3. **Turnstile** : ajoute `preprod.<DOMAINE>` aux domaines du même widget (une seule clé de site suffit).
@@ -234,7 +236,7 @@ Mêmes étapes que la prod, avec ces différences :
      (protection Vercel ou mot de passe, selon ton offre).
 5. **Ton compte admin** : crée-le sur `preprod.<DOMAINE>`, puis la requête SQL de l'étape 6 dans le projet `enjoy-preprod`.
 
-**Avant chaque `npx supabase db push`, vérifie sur quelle base tu es branché** :
+**Avant chaque `npx supabase db push --remote`, vérifie sur quelle base tu es branché** :
 `npx supabase projects list` marque le projet lié. Lier la prod par erreur appliquerait une migration non testée.
 
 ---

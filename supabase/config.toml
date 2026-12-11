@@ -15,7 +15,7 @@ jwt_expiry = 3600
 
 [auth.email]
 # Pas d'email réel : les identifiants techniques de récupération ne reçoivent jamais de courrier.
-enable_signup = false
+enabled = false
 enable_confirmations = false
 
 [auth.captcha]
